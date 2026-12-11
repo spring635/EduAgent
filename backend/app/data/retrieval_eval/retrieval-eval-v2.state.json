@@ -1,0 +1,58 @@
+{
+  "active_development_attempt": 2,
+  "candidate_signature": "sha256:fef9f9b7eff780b5b750d518076484269c7474086e88b2f7499c2e39ce2f117d",
+  "contract_version": "knowledge.retrieval-eval-state.v2",
+  "dataset_id": "retrieval-eval-v2",
+  "dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+  "dataset_version": "2",
+  "development_attempts": [
+    {
+      "attempt_number": 1,
+      "baseline_sha256": "61047897d3e5f3143ae66ddceec86d8b279c11bb48405cea14aaae062c0e924c",
+      "baseline_split_canonical_sha256": "070e8aa768eb97ba3d613f9a042dc6fe40f594a37b602ca573b8472038b61fc2",
+      "candidate_signature": "sha256:20acd986e59302219014df73f5da710ee0c8bd23d411a4f2970755d47490ce19",
+      "index_build_seconds": 10.963,
+      "prior_state_sha256": "234011d9b5c493a18ff75feda32368f00c03ad49c66a11b33b7f6fda1f48b0a3",
+      "report_canonical_json_sha256": "d5c96622403880ad68fc3ca72dbcd84837001f431b6c894e4d6561da68370543",
+      "report_path": "evidence/retrieval-eval-v2-development-attempt-01.json",
+      "report_raw_sha256": "04f6e06f194b563d8b6138ea20882c18a70ec303dc041d0df897c7e2ff5c8986",
+      "report_sha256": "d5c96622403880ad68fc3ca72dbcd84837001f431b6c894e4d6561da68370543",
+      "reservation_id": "1d6bdadfdf221fb68dfc6dd1b871d7c4fa18800e53fb7175c7d45efe2e5fa0e8",
+      "status": "FAIL"
+    },
+    {
+      "attempt_number": 2,
+      "baseline_sha256": "61047897d3e5f3143ae66ddceec86d8b279c11bb48405cea14aaae062c0e924c",
+      "baseline_split_canonical_sha256": "070e8aa768eb97ba3d613f9a042dc6fe40f594a37b602ca573b8472038b61fc2",
+      "candidate_signature": "sha256:fef9f9b7eff780b5b750d518076484269c7474086e88b2f7499c2e39ce2f117d",
+      "index_build_seconds": 11.525,
+      "prior_state_sha256": "52adce511098bce2aa6f64c0c7b575f2551c40ba8a07f7ba8182671a72c95909",
+      "report_canonical_json_sha256": "14305b9b16c37651fe9b7dd85af882b0c0b3a97d1f0ad799efc451d78eb46e20",
+      "report_path": "evidence/retrieval-eval-v2-development-attempt-02.json",
+      "report_raw_sha256": "3b31b2f95d2c52f03ef6f0deaff06cba384f64b75cb5965fb8323e8428f5453a",
+      "report_sha256": "14305b9b16c37651fe9b7dd85af882b0c0b3a97d1f0ad799efc451d78eb46e20",
+      "reservation_id": "b60aa54fe236e4d942fead7bd5b5e8bd06eac3733d458dd28f5d7e7aa0c42ac8",
+      "status": "PASS"
+    }
+  ],
+  "development_report_sha256": "14305b9b16c37651fe9b7dd85af882b0c0b3a97d1f0ad799efc451d78eb46e20",
+  "development_status": "PASS",
+  "evaluation_definition_sha256": "7aab5a0a94c18eadb76d61b8da2d85dc6f381db4ce8f409292d19f0a510c9463",
+  "holdout": {
+    "baseline_sha256": "61047897d3e5f3143ae66ddceec86d8b279c11bb48405cea14aaae062c0e924c",
+    "baseline_split_canonical_sha256": "7a7a2ef7555c1a942f034c404838dd3d067c3cbfcfa508547ba77a8570ae3894",
+    "candidate_signature": "sha256:fef9f9b7eff780b5b750d518076484269c7474086e88b2f7499c2e39ce2f117d",
+    "development_attempt_number": 2,
+    "index_build_seconds": 11.077,
+    "prior_state_sha256": "939a56c8a7efb346b5a27bb4f1a15a7f0542768ce76adc886f485228d8863427",
+    "report_canonical_json_sha256": "be5489edd061d17591473947c7a3195d599e9e1ef7cae40e1b4fea5c61a7a9c2",
+    "report_path": "evidence/retrieval-eval-v2-holdout-once.json",
+    "report_raw_sha256": "ab453abb9545f7e7a8e40118f2f215c2678ad23cd91f85bc8882cd004e94df78",
+    "report_sha256": "be5489edd061d17591473947c7a3195d599e9e1ef7cae40e1b4fea5c61a7a9c2",
+    "reservation_id": "ac4599572ccde759210d34ea37d195b106f3703a8b1088fb89626f9bbf0c5b2d",
+    "status": "FAIL"
+  },
+  "holdout_report_sha256": "be5489edd061d17591473947c7a3195d599e9e1ef7cae40e1b4fea5c61a7a9c2",
+  "holdout_reservation": "ac4599572ccde759210d34ea37d195b106f3703a8b1088fb89626f9bbf0c5b2d",
+  "holdout_status": "FAIL"
+}

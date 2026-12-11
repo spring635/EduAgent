@@ -1,0 +1,292 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:bc268bac-21a0-50ee-a70d-b947332ea4b2",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-31T00:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "EduAGent-stage6-local-retrieval",
+      "version": "retrieval-eval-v1"
+    },
+    "properties": [
+      {
+        "name": "eduagent:runtime-network-policy",
+        "value": "local-files-only"
+      },
+      {
+        "name": "eduagent:acceptance-device",
+        "value": "cpu"
+      },
+      {
+        "name": "eduagent:acceptance-dtype",
+        "value": "float32"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "pkg:huggingface/BAAI/bge-small-zh-v1.5@7999e1d3359715c523056ef9478215996d62a620",
+      "group": "BAAI",
+      "name": "bge-small-zh-v1.5",
+      "version": "7999e1d3359715c523056ef9478215996d62a620",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:huggingface/BAAI/bge-small-zh-v1.5@7999e1d3359715c523056ef9478215996d62a620",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/tree/7999e1d3359715c523056ef9478215996d62a620"
+        }
+      ],
+      "properties": [
+        {
+          "name": "eduagent:dimensions",
+          "value": "512"
+        },
+        {
+          "name": "eduagent:parameter-count",
+          "value": "24M"
+        },
+        {
+          "name": "eduagent:pooling",
+          "value": "CLS"
+        },
+        {
+          "name": "eduagent:normalization",
+          "value": "L2"
+        },
+        {
+          "name": "eduagent:query-instruction",
+          "value": "为这个句子生成表示以用于检索相关文章："
+        },
+        {
+          "name": "eduagent:trust-remote-code",
+          "value": "false"
+        },
+        {
+          "name": "eduagent:local-files-only",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "revision",
+          "confidence": 1,
+          "methods": [
+            {
+              "technique": "instrumentation",
+              "confidence": 1,
+              "value": "huggingface metadata commit hash"
+            }
+          ]
+        },
+        "occurrences": [
+          {
+            "location": "external-user-cache-only"
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "name": "torch",
+      "version": "2.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/torch@2.9.1",
+      "properties": [
+        {
+          "name": "eduagent:observed-local-version",
+          "value": "2.9.1+cu126"
+        },
+        {
+          "name": "eduagent:acceptance-device",
+          "value": "cpu"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "transformers",
+      "version": "4.57.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/transformers@4.57.3"
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/numpy@2.3.3"
+    },
+    {
+      "type": "library",
+      "name": "huggingface-hub",
+      "version": "0.36.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/huggingface-hub@0.36.0"
+    },
+    {
+      "type": "library",
+      "name": "safetensors",
+      "version": "0.7.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/safetensors@0.7.0"
+    },
+    {
+      "type": "library",
+      "name": "tokenizers",
+      "version": "0.22.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/tokenizers@0.22.1"
+    }
+  ],
+  "formulation": [
+    {
+      "components": [
+        {
+          "type": "file",
+          "name": "config.json",
+          "version": "776-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "model.safetensors",
+          "version": "95827648-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "modules.json",
+          "version": "349-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "README.md",
+          "version": "27670-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "sentence_bert_config.json",
+          "version": "52-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "special_tokens_map.json",
+          "version": "125-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "tokenizer.json",
+          "version": "439125-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "tokenizer_config.json",
+          "version": "367-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "name": "vocab.txt",
+          "version": "109540-bytes",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

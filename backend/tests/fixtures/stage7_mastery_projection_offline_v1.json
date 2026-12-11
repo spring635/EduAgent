@@ -1,0 +1,40 @@
+{
+  "fixture_id": "stage7-mastery-projection-offline-v1",
+  "contract_version": "mastery.projection.v1",
+  "algorithm_version": "mastery.rules.v1",
+  "data_scope": "demo",
+  "knowledge_key": "rag_overview",
+  "events": [
+    {
+      "stable_event_key": "fixture-demo-submission-01-question-01",
+      "occurred_at": "2026-08-02T08:00:00Z",
+      "submission_ref": "submission-01",
+      "question_ref": "question-01",
+      "is_correct": true
+    },
+    {
+      "stable_event_key": "fixture-demo-submission-02-question-02",
+      "occurred_at": "2026-08-02T08:05:00Z",
+      "submission_ref": "submission-02",
+      "question_ref": "question-02",
+      "is_correct": true
+    },
+    {
+      "stable_event_key": "fixture-demo-correction-02-question-02",
+      "occurred_at": "2026-08-02T08:10:00Z",
+      "supersedes_stable_event_key": "fixture-demo-submission-02-question-02",
+      "is_correct": false
+    }
+  ],
+  "expected": {
+    "status_after_full_replay": "needs_reassessment",
+    "dedupe_identity": "submission_id+question_id+knowledge_point_id",
+    "stable_order": "occurred_at+stable_event_key",
+    "provider_dispatches": 0
+  },
+  "privacy": {
+    "contains_raw_answers": false,
+    "contains_reference_answers": false,
+    "contains_prompts": false
+  }
+}

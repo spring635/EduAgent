@@ -1,0 +1,51 @@
+{
+  "contract_version": "eduagent.eval-set.freeze.v1",
+  "dataset_id": "eval-set-v1",
+  "dataset_version": "1",
+  "dataset_path": "backend/app/data/eval_sets/eval-set-v1.json",
+  "dataset_sha256": "408a0f95dbc2c13c766fb69d1bded2055f364a2f2571cba4fba944df1bab3e68",
+  "dataset_bytes": 76634,
+  "frozen_at": "2026-08-05",
+  "frozen_by": "codex/stage13-evaluation @ 3fef20231231d4f508fc01d79d2b2ff9defd2424",
+  "data_scope": "test",
+  "human_authored": true,
+  "case_counts": {
+    "total": 90,
+    "development": 60,
+    "holdout": 30,
+    "by_persona": {
+      "beginner": {"development": 20, "holdout": 10},
+      "backend_developer": {"development": 20, "holdout": 10},
+      "knowledge_operator": {"development": 20, "holdout": 10}
+    },
+    "knowledge_insufficient": {
+      "beginner": {"development": 2, "holdout": 2},
+      "backend_developer": {"development": 3, "holdout": 2},
+      "knowledge_operator": {"development": 2, "holdout": 2}
+    }
+  },
+  "frozen_thresholds": {
+    "citation_coverage": 0.8,
+    "core_knowledge_point_coverage": 0.8,
+    "difficulty_match_rate": 0.8,
+    "invalid_citation_rate": 0.0,
+    "knowledge_insufficient_accuracy": "6/6 strict abstention (retrieval layer); 100% abstention on eval-set no-answer cases",
+    "schema_pass_rate": 1.0,
+    "denominator_rule": "passed + failed + timeout + fallback + aborted + skipped"
+  },
+  "source_authorizations": {
+    "eduagent-rag-demo-derived": {
+      "authority": "explicit user authorization in the Stage 13 implementation request",
+      "derivation": "manual authored evaluation questions by the implementing agent (human_authored)",
+      "source_path": "rag_knowledge_base_demo.md",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "allowed_use": "offline development and test evaluation only",
+      "prohibited_claim": "formal knowledge-base quality or competition-scale quality"
+    }
+  },
+  "notes": [
+    "Holdout split is single-use for competition acceptance and must not participate in tuning.",
+    "Any dataset change requires bumping dataset_version and re-freezing; old freeze remains archived.",
+    "real_provider evaluation of this set requires independent authorization and a fresh Session (FORMAL_PROVIDER_GATE)."
+  ]
+}

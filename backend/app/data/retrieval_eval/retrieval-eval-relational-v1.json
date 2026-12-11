@@ -1,0 +1,44 @@
+{
+  "contract_version": "retrieval.eval.relational.v1",
+  "dataset_id": "retrieval-eval-relational",
+  "dataset_version": "v1",
+  "data_scope": "test",
+  "synthetic": true,
+  "description": "Stage 14D 关系型缺口确认子集：跨 2+ 章节（多跳）问题，验证关键词+向量基线是否足以覆盖跨文档关系型查询；无答案负例验证 abstention。",
+  "canonical_selectors": {
+    "rag-boundary": {"chunk_id": "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"},
+    "markdown-chunking": {"chunk_id": "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"},
+    "embedding-vector": {"chunk_id": "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8"},
+    "prompt-citation": {"chunk_id": "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"},
+    "fastapi-acceptance": {"chunk_id": "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"}
+  },
+  "cases": [
+    {"case_id": "rel-01", "group": "cross_chapter_multi_hop", "query": "为什么在生成或问答前要先从知识库检索相关片段，再把它作为上下文交给模型？", "canonical_selector_ids": ["rag-boundary", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-02", "group": "cross_chapter_multi_hop", "query": "Markdown 切分时保留标题和摘要，对后续 Prompt 组装有什么作用？", "canonical_selector_ids": ["markdown-chunking", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-03", "group": "cross_chapter_multi_hop", "query": "向量检索成熟版与当前轻量关键词验证链路是什么关系？", "canonical_selector_ids": ["embedding-vector", "rag-boundary"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-04", "group": "cross_chapter_multi_hop", "query": "FastAPI 接口验收时如何检查引用返回与检索为空时的降级提示？", "canonical_selector_ids": ["fastapi-acceptance", "embedding-vector"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-05", "group": "cross_chapter_multi_hop", "query": "降低模型自由发挥造成幻觉风险的机制有哪些？", "canonical_selector_ids": ["rag-boundary", "embedding-vector"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-06", "group": "cross_chapter_multi_hop", "query": "课程内容、实操任务和测评题应优先围绕什么生成？", "canonical_selector_ids": ["prompt-citation", "markdown-chunking"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-07", "group": "cross_chapter_multi_hop", "query": "审核报告中知识覆盖率被降低并给出缺失点的条件是什么？", "canonical_selector_ids": ["prompt-citation", "markdown-chunking"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-08", "group": "cross_chapter_multi_hop", "query": "知识库问答 Demo 的后端接口需要接收什么、执行什么、返回什么？", "canonical_selector_ids": ["fastapi-acceptance", "rag-boundary"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-09", "group": "cross_chapter_multi_hop", "query": "当知识库不足时系统应输出什么而不是伪造引用？", "canonical_selector_ids": ["embedding-vector", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-10", "group": "cross_chapter_multi_hop", "query": "生成课件、测评题和审核报告时应保留使用过的什么标识？", "canonical_selector_ids": ["markdown-chunking", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-11", "group": "cross_chapter_multi_hop", "query": "检索为空时接口应给出什么提示，这对应知识链的哪个机制？", "canonical_selector_ids": ["fastapi-acceptance", "embedding-vector"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-12", "group": "cross_chapter_multi_hop", "query": "让关键结论追溯到具体来源，需要检索与引用的哪两个环节配合？", "canonical_selector_ids": ["rag-boundary", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-13", "group": "cross_chapter_multi_hop", "query": "为什么测评题要优先围绕与学习目标相关的检索片段展开？", "canonical_selector_ids": ["prompt-citation", "rag-boundary"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-14", "group": "cross_chapter_multi_hop", "query": "Top-K、召回片段、知识标签和缺失点在哪个阶段被记录？", "canonical_selector_ids": ["embedding-vector", "markdown-chunking"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-15", "group": "cross_chapter_multi_hop", "query": "接口验收时如何说明回答依据来自哪些片段？", "canonical_selector_ids": ["fastapi-acceptance", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-16", "group": "cross_chapter_multi_hop", "query": "课件生成时保留 chunk id 与审核报告缺失点有什么关联？", "canonical_selector_ids": ["markdown-chunking", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-17", "group": "cross_chapter_multi_hop", "query": "相似度检索与关键词检索在验证链路中的关系如何？", "canonical_selector_ids": ["embedding-vector", "rag-boundary"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-18", "group": "cross_chapter_multi_hop", "query": "接口执行知识检索后如何组装上下文并返回回答？", "canonical_selector_ids": ["fastapi-acceptance", "prompt-citation"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-19", "group": "cross_chapter_multi_hop", "query": "缺失点如何从知识不足场景进入审核报告？", "canonical_selector_ids": ["prompt-citation", "embedding-vector"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-20", "group": "cross_chapter_multi_hop", "query": "按标题生成 chunk 与知识覆盖率降低条件之间的关系？", "canonical_selector_ids": ["markdown-chunking", "embedding-vector"], "expected_knowledge_insufficient": false},
+    {"case_id": "rel-21", "group": "no_answer", "query": "量子计算在 RAG 课程中的具体应用步骤是什么？", "canonical_selector_ids": [], "expected_knowledge_insufficient": true},
+    {"case_id": "rel-22", "group": "no_answer", "query": "全国高考数学卷的设计原则是什么？", "canonical_selector_ids": [], "expected_knowledge_insufficient": true}
+  ],
+  "freeze": {
+    "frozen_date": "2026-08-05",
+    "threshold": {"recall_at_3": 0.7, "min_missing_cases": 3},
+    "judgement": "recall_at_3 < 0.7 AND >=3 multi-hop cases with zero expected hits in top-3 => relational gap confirmed"
+  }
+}

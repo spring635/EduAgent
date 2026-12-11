@@ -1,0 +1,69 @@
+{
+  "contract_version": "eduagent.eval-report.v1",
+  "config_contract_version": "eduagent.eval-config.v1",
+  "config_frozen_date": "2026-08-05",
+  "run_id": "s13-development-retrieval-9f642390c09a",
+  "dataset_id": "eval-set-v1",
+  "dataset_version": "1",
+  "dataset_sha256": "408a0f95dbc2c13c766fb69d1bded2055f364a2f2571cba4fba944df1bab3e68",
+  "split": "development",
+  "dimension": "retrieval",
+  "truth_quadrants": {
+    "execution_mode": "offline_rule",
+    "provider_role": "none",
+    "participant_authenticity": "fixed_sample",
+    "data_scope": "test"
+  },
+  "outcomes": {
+    "passed": 60,
+    "failed": 0,
+    "timeout": 0,
+    "fallback": 0,
+    "aborted": 0,
+    "skipped": 0
+  },
+  "denominator": 60,
+  "metrics": {
+    "citation_accuracy": {
+      "value": 1.0,
+      "denominator": 53,
+      "gate_passed": null,
+      "reason": "no numeric gate (informational)"
+    },
+    "citation_coverage": {
+      "value": 1.0,
+      "denominator": 53,
+      "gate_passed": true,
+      "reason": "pass"
+    },
+    "invalid_citation_rate": {
+      "value": 0.0,
+      "denominator": 57,
+      "gate_passed": true,
+      "reason": "pass"
+    },
+    "knowledge_insufficient_accuracy": {
+      "value": 1.0,
+      "denominator": 60,
+      "gate_passed": true,
+      "reason": "pass"
+    },
+    "mrr_at_5": {
+      "value": 1.0,
+      "denominator": 53,
+      "gate_passed": null,
+      "reason": "no numeric gate (informational)"
+    },
+    "recall_at_3": {
+      "value": 1.0,
+      "denominator": 53,
+      "gate_passed": null,
+      "reason": "no numeric gate (informational)"
+    }
+  },
+  "failed_cases": [],
+  "trace_id": null,
+  "report_path": "app\\data\\eval_sets\\evidence\\stage13-retrieval-dev.json",
+  "generated_at": "2026-08-05T04:56:07Z",
+  "unmeasured_explanation": "Metrics reported as 'unmeasured' lack the required evidence (real provider / human learner / formal chain) and MUST NOT be claimed as passed."
+}

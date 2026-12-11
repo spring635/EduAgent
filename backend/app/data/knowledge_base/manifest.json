@@ -1,0 +1,13 @@
+{
+  "contract_version": "phase6.evidence.v1",
+  "knowledge_base_id": "eduagent-rag-demo",
+  "manifest_version": "rag-demo-kb-v1",
+  "parser_version": "markdown-heading-v2",
+  "sources": [
+    {
+      "source_path": "rag_knowledge_base_demo.md",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "source_sha256": "d332aac920c59d02efb8101654b5ed793c97fd608620a8556f1189f2139aad9d"
+    }
+  ]
+}

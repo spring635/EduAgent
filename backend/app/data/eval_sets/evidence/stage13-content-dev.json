@@ -1,0 +1,63 @@
+{
+  "contract_version": "eduagent.eval-report.v1",
+  "config_contract_version": "eduagent.eval-config.v1",
+  "config_frozen_date": "2026-08-05",
+  "run_id": "s13-development-content-7c8844d1a8d3",
+  "dataset_id": "eval-set-v1",
+  "dataset_version": "1",
+  "dataset_sha256": "408a0f95dbc2c13c766fb69d1bded2055f364a2f2571cba4fba944df1bab3e68",
+  "split": "development",
+  "dimension": "content",
+  "truth_quadrants": {
+    "execution_mode": "offline_rule",
+    "provider_role": "none",
+    "participant_authenticity": "fixed_sample",
+    "data_scope": "test"
+  },
+  "outcomes": {
+    "passed": 60,
+    "failed": 0,
+    "timeout": 0,
+    "fallback": 0,
+    "aborted": 0,
+    "skipped": 0
+  },
+  "denominator": 60,
+  "metrics": {
+    "core_knowledge_point_coverage": {
+      "value": 1.0,
+      "denominator": 53,
+      "gate_passed": true,
+      "reason": "pass"
+    },
+    "difficulty_match_rate": {
+      "value": 1.0,
+      "denominator": 53,
+      "gate_passed": true,
+      "reason": "pass"
+    },
+    "formal_completion_rate": {
+      "value": "unmeasured",
+      "denominator": 60,
+      "gate_passed": null,
+      "reason": "unmeasured"
+    },
+    "knowledge_insufficient_truth": {
+      "value": 0.0,
+      "denominator": 53,
+      "gate_passed": true,
+      "reason": "pass"
+    },
+    "schema_pass_rate": {
+      "value": 1.0,
+      "denominator": 53,
+      "gate_passed": true,
+      "reason": "pass"
+    }
+  },
+  "failed_cases": [],
+  "trace_id": null,
+  "report_path": "app\\data\\eval_sets\\evidence\\stage13-content-dev.json",
+  "generated_at": "2026-08-05T04:35:49Z",
+  "unmeasured_explanation": "Metrics reported as 'unmeasured' lack the required evidence (real provider / human learner / formal chain) and MUST NOT be claimed as passed."
+}

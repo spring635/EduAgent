@@ -1,0 +1,141 @@
+{
+  "contract_version": "knowledge.retrieval-eval-pre-holdout-gate-receipt.v1",
+  "purpose": "Record the completed non-holdout gates that authorize the one-time v5 candidate holdout reservation.",
+  "evaluation": {
+    "dataset_id": "retrieval-eval-v5",
+    "dataset_version": "5",
+    "dataset_sha256": "e5dd439224b4a650b1f6ea5dc90f62ac90179f99ceb998a5231f5c3dad0ad19c",
+    "baseline_path": "retrieval-eval-v5-keyword-baseline.json",
+    "baseline_sha256": "27c2cfc252fc6a0b75c1019e837ab2e0a60b4732df127aa2be8e2308e67ce05c",
+    "evaluation_definition_sha256": "73885eeefb9aa5404ce54b3ed7ab06ca2b557f727bd297f4b13b174c87962626"
+  },
+  "candidate": {
+    "commit": "a4227e9daa7aacee0bd25b8e54de97f26ea14c01",
+    "signature": "sha256:f21f61a2d1aa3f8cb60ccfb79e282671689f29fc14734f7e94786506c7425fb3",
+    "implementation_diff_from_commit": 0,
+    "implementation_change_after_candidate_freeze_allowed": false
+  },
+  "development_freeze": {
+    "freeze_commit": "f06c71d656492e7ab671004a5feadd16f57759b7",
+    "freeze_path": "retrieval-eval-v5.freeze.json",
+    "freeze_raw_sha256": "ee913e39c3d6b30c3b9e8977f187709511ca198394406a16e428c2dfac8101d5",
+    "freeze_canonical_json_sha256": "dfa530ed4735fb777e63a15b48fcba77683cac98774b0bd2c9a69123e698094c",
+    "state_path": "retrieval-eval-v5.state.json",
+    "state_raw_sha256": "1bab61422bd1d7c32512fea07e0492df5845d439709317eb708e91bddb30b2de",
+    "state_canonical_json_sha256": "3316d5b5f0159a1379621b759a6224c459702affb35bcafaf23c7fec0a7f1379",
+    "development_attempt": 1,
+    "development_report_path": "evidence/retrieval-eval-v5-development-attempt-01.json",
+    "development_report_raw_sha256": "96ff623756222bccb0313700d2e73483a8a4ca597167f877ccfd633de5b211e4",
+    "development_report_canonical_json_sha256": "0a48d9695e842e71b541d63274353cf5f9ebb256fa34e909c5e4cf22ddad38ac",
+    "development_status": "PASS",
+    "development_case_count": 150,
+    "development_answerable_not_false_insufficient": "120/120",
+    "development_no_answer_strict_abstention": "30/30",
+    "development_gate_count": 22,
+    "development_passed_gate_count": 22
+  },
+  "frozen_identity": {
+    "retrieval_config_canonical_sha256": "bf89c7a118951b9bb547b9609730ecd930207c7f71457c9921f8b01f9cfa843c",
+    "active_index_signature_sha256": "c7c6773aa2b04e18da68e389ef9306ac6ee36a9e3dbf307d6322a0c850880ac8",
+    "dependency_sbom_path": "retrieval-sbom-v1.json",
+    "vector_representation_sha256": "04be24f8eaef616876e792e96a7eae00e551e7bedddff3b1c628ee16e44843d2",
+    "dependency_sbom_sha256": "1d63dc80897cc868c02f91ae405a237e5d524be443af12c41e415ac74eff5772",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "embedding_weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+    "document_serialization_version": "eduagent-bge-document-v3",
+    "evaluation_definition_sha256": "73885eeefb9aa5404ce54b3ed7ab06ca2b557f727bd297f4b13b174c87962626",
+    "query_code_token_emphasis": "repeat-inline-code-literals-twice-v1",
+    "query_serialization_version": "eduagent-bge-query-v2",
+    "vector_score_space": "bge-cls-sha256-anchor-projection-v1"
+  },
+  "holdout_precondition": {
+    "status": "NOT_RUN",
+    "consumed": false,
+    "reservation_exists": false,
+    "report_exists": false,
+    "one_time_execution_authorized_after_this_receipt": true
+  },
+  "gates": [
+    {
+      "id": "stage5_6_focused_regression",
+      "command": "python -m pytest -q -p no:cacheprovider [stage5-stage6 regression files]",
+      "environment": "temporary SQLite; Provider-disabled; offline dependencies",
+      "result": "PASS",
+      "detail": "300 passed in 76.08s; no warnings"
+    },
+    {
+      "id": "backend_full_provider_disabled",
+      "command": "python -m pytest -q -p no:cacheprovider tests --deselect tests/test_course_generation_thinking_ab.py::test_python_i_preflight_starts_from_unrelated_cwd_with_shadow_module",
+      "environment": "temporary SQLite; LLM/Tutor/Voice providers none; keyword retrieval; embedding none; offline dependencies; proxies disabled",
+      "result": "PASS",
+      "detail": "1860 passed, 1 deselected, 3 non-failing warnings in 313.48s"
+    },
+    {
+      "id": "provider_configuration_zero_dispatch",
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_course_generation_thinking_ab.py::test_python_i_preflight_starts_from_unrelated_cwd_with_shadow_module",
+      "environment": "independent process with outer Provider variables cleared",
+      "result": "PASS",
+      "detail": "1 passed in 2.81s; test asserts provider_called=false and http_dispatches=0"
+    },
+    {
+      "id": "retrieval_dependency_and_sbom",
+      "command": "python -m pip check; python -m pip install --dry-run --no-index -r requirements-retrieval.txt; targeted SBOM test",
+      "environment": "offline dependency resolution with no index and no cache",
+      "result": "PASS",
+      "detail": "pip check found no broken requirements; six pinned retrieval packages satisfied; SBOM test 1 passed in 2.05s"
+    },
+    {
+      "id": "python_compile_and_dataset_generators",
+      "command": "python -m compileall -q app scripts tests; python scripts/generate_retrieval_eval_v4.py --check; python scripts/generate_retrieval_eval_v5.py --check",
+      "environment": "bytecode redirected outside repository; generator checks are read-only",
+      "result": "PASS",
+      "detail": "compileall completed; both frozen dataset generators reported PASS"
+    },
+    {
+      "id": "local_bge_socket_forbidden",
+      "command": "local BGE document and query embedding smoke test under socket connect/connect_ex/create_connection denial",
+      "environment": "CPU; float32; local cache only; HF/Transformers offline; local_files_only=true; trust_remote_code=false",
+      "result": "PASS",
+      "detail": "512 dimensions; L2-normalized document/query vectors; revision, weights and representation matched; 0 network attempts"
+    },
+    {
+      "id": "temporary_sqlite_migration_roundtrip",
+      "command": "python -m pytest -q -p no:cacheprovider tests/test_retrieval_models.py::test_stage6_migration_roundtrip_and_sqlite_immutability",
+      "environment": "fresh temporary SQLite only",
+      "result": "PASS",
+      "detail": "1 passed in 10.09s; verifies 1300 to 1200 to 1300, foreign keys, quick check and immutable constraints"
+    },
+    {
+      "id": "frontend_full_gates",
+      "command": "npm test; vue-tsc -b --pretty false; vite build",
+      "environment": "existing locked frontend dependency tree; external temporary build output",
+      "result": "PASS",
+      "detail": "174 tests in 35 files passed in 18.11s; type check passed; production build passed in 20.42s (non-failing chunk-size and PURE annotation warnings only)"
+    },
+    {
+      "id": "git_and_root_protection",
+      "command": "candidate implementation diff; git diff --check; worktree status; root SHA-256 verification",
+      "environment": "isolated remediation worktree",
+      "result": "PASS",
+      "detail": "candidate implementation diff=0; worktree clean before receipt; root LearningCenter.vue and both planning documents matched protected hashes; root backups untouched"
+    }
+  ],
+  "protected_root_tree": {
+    "learning_center_vue_sha256": "47874D2A6EF131A810F34F7D7C07505A5E9FB3A9C457033F32761899ADDF0AE2",
+    "subsequent_development_plan_sha256": "F36F0A7389BD50D7228D23C72CB7B34F910227939024C384A55B78511D02E10E",
+    "subsequent_development_implementation_plan_sha256": "467AB072EC21A5DC119B59589A8CA4738ADDC6FB7B9D52C9C92C64834D35B7F9",
+    "backups_untouched": true
+  },
+  "scope_and_boundaries": {
+    "document_count": 1,
+    "canonical_chunk_count": 5,
+    "synthetic_test_evaluation": true,
+    "production_quality_claim_allowed": false,
+    "competition_scale_claim_allowed": false,
+    "real_llm": "NOT_VERIFIED",
+    "phase4_6_exit_gate": "FAIL",
+    "task7_formal_gate": "BLOCKED"
+  },
+  "overall_status": "PASS"
+}

@@ -1,0 +1,41 @@
+{
+  "active_development_attempt": 2,
+  "candidate_signature": "sha256:09444328ce59468fe0920cd7134aa5dba9974a9eef3c3686028bcc588718a8e2",
+  "contract_version": "knowledge.retrieval-eval-state.v2",
+  "dataset_id": "retrieval-eval-v6",
+  "dataset_sha256": "ffa46abedf169b919c6926043efca8b97b02012c8afc916bd2498f50ced883a6",
+  "dataset_version": "6",
+  "development_attempts": [
+    {
+      "attempt_number": 1,
+      "baseline_sha256": "db807739813c93981809b8275ccd02046d623ecfa51f5b05ab098da4396fbc35",
+      "baseline_split_canonical_sha256": "12f3f57612c33c28c6592d67e9bd813962ea2f1924e11eb72e3b65b739e8a6ad",
+      "candidate_signature": "sha256:72b118f924bad74958dae220c131f0f95cc80ad349fb1a5a15c0c12bda1d7cb3",
+      "index_build_seconds": 113.682,
+      "prior_state_sha256": "28313ff0e3351fae67cbb3235a220e66105f7f92527a5db6c2e38c74639e1e68",
+      "report_canonical_json_sha256": "f27983ae4db7e18b299041448ac5a0db22ee5ec0844ded77d4bc2028e93ca4b7",
+      "report_path": "evidence/retrieval-eval-v6-development-attempt-01.json",
+      "report_raw_sha256": "8cbf227b056957413dc9002e841112e13047dc6d5f32fd3f72e1389c66978777",
+      "report_sha256": "f27983ae4db7e18b299041448ac5a0db22ee5ec0844ded77d4bc2028e93ca4b7",
+      "reservation_id": "d4353f1011ef6f89e55e38e365aa475dc4d1061c44cb63d7c3f702260a3d952b",
+      "status": "FAIL"
+    },
+    {
+      "attempt_number": 2,
+      "baseline_sha256": "db807739813c93981809b8275ccd02046d623ecfa51f5b05ab098da4396fbc35",
+      "baseline_split_canonical_sha256": "12f3f57612c33c28c6592d67e9bd813962ea2f1924e11eb72e3b65b739e8a6ad",
+      "candidate_signature": "sha256:09444328ce59468fe0920cd7134aa5dba9974a9eef3c3686028bcc588718a8e2",
+      "index_build_seconds": 0.182,
+      "prior_state_sha256": "6e55fbf2dafdcde82310d109abd7f6db2bf36ba28177f34edeae023313407924",
+      "report_canonical_json_sha256": "584d5d802b6b44b3263b5c53898e7393f1673d5f0dc0e746ccdf09dabccd72cf",
+      "report_path": "evidence/retrieval-eval-v6-development-attempt-02.json",
+      "report_raw_sha256": "9f4ce175f62abd1f2c0aadeb969fc8525bdf475154c669eb69ce89036afaf254",
+      "report_sha256": "584d5d802b6b44b3263b5c53898e7393f1673d5f0dc0e746ccdf09dabccd72cf",
+      "reservation_id": "ed65084105ef6a8f4fc60bbda8e38c49d1df408ef714e69e6fefd86923002d13",
+      "status": "PASS"
+    }
+  ],
+  "development_report_sha256": "584d5d802b6b44b3263b5c53898e7393f1673d5f0dc0e746ccdf09dabccd72cf",
+  "development_status": "PASS",
+  "evaluation_definition_sha256": "e27554144001af39ebd1572cf8120d821f837ee2e72f1c147990fc0772d00f46"
+}

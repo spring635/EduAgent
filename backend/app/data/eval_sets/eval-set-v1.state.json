@@ -1,0 +1,84 @@
+{
+  "contract_version": "eduagent.eval-set.state.v1",
+  "dataset_id": "eval-set-v1",
+  "dataset_version": "1",
+  "consumption": {
+    "development": {
+      "status": "IN_PROGRESS",
+      "first_consumed_at": "2026-08-05",
+      "run_ids": [
+        "s13-development-retrieval-adcd0a61f4be",
+        "s13-development-retrieval-dfe5af63651c",
+        "s13-development-retrieval-90a300f7c973",
+        "s13-development-retrieval-b34a6031296e",
+        "s13-development-retrieval-57882eb8b1c8",
+        "s13-development-retrieval-602638a92b4c",
+        "s13-development-retrieval-bfc27fadb280",
+        "s13-development-retrieval-057d98ade684",
+        "s13-development-retrieval-0401cb1698f8",
+        "s13-development-retrieval-2589cb146ac3",
+        "s13-development-content-7c8844d1a8d3",
+        "s13-development-cost-428a513c98d0",
+        "s13-development-retrieval-fd4241d8d056",
+        "s13-development-retrieval-b52c01a26537",
+        "s13-development-retrieval-697daac5864b",
+        "s13-development-retrieval-55e039fa454b",
+        "s13-development-retrieval-0a9741070b18",
+        "s13-development-retrieval-0d257bdfc692",
+        "s13-development-retrieval-9f642390c09a",
+        "s13-development-retrieval-2d870d6bd00f",
+        "s13-development-retrieval-cd900e1fd208",
+        "s13-development-retrieval-e26813fd2be1",
+        "s13-development-retrieval-b2eb9e1728d6",
+        "s13-development-retrieval-9f57881b148f",
+        "s13-development-retrieval-4f1d41bc6bba",
+        "s13-development-retrieval-e0ef70746719",
+        "s13-development-retrieval-777f581aa0fb",
+        "s13-development-retrieval-017a710888d0",
+        "s13-development-retrieval-ae161e27d178",
+        "s13-development-retrieval-a2f8fc3e8cb6",
+        "s13-development-retrieval-a8f6c7c7dc79",
+        "s13-development-retrieval-ec25ba0ae604",
+        "s13-development-retrieval-29fe27d7fc1b",
+        "s13-development-retrieval-6985de3c95a5",
+        "s13-development-retrieval-ad190f6b2be5",
+        "s13-development-retrieval-bf6cc4da9b42",
+        "s13-development-retrieval-6d9111c87f91",
+        "s13-development-retrieval-ca49c98debfa",
+        "s13-development-retrieval-b25a762c462b",
+        "s13-development-retrieval-06190114a15c",
+        "s13-development-retrieval-da851d91c228",
+        "s13-development-retrieval-03d13ebadec8",
+        "s13-development-retrieval-928746bdc9e1",
+        "s13-development-retrieval-0bf654d5968a",
+        "s13-development-retrieval-d24ca0709f43",
+        "s13-development-retrieval-7acd4427cfb9",
+        "s13-development-retrieval-4b8f04c8bcdf",
+        "s13-development-retrieval-29e862422e9a",
+        "s13-development-retrieval-ba8d47b97792"
+      ]
+    },
+    "holdout": {
+      "status": "TAINTED",
+      "first_consumed_at": "2026-08-08T00:00:00Z",
+      "run_ids": [
+        "unauthorized-holdout-self-check"
+      ],
+      "single_use": true,
+      "taint_event": {
+        "event_id": "eval-set-v1-holdout-taint-20260808",
+        "reason": "holdout cases were opened by an unauthorized self-check; prior output and restored state are not valid evidence",
+        "candidate_sha": "642054b62fadb91c29f74d99be1c2b9f5f646f77",
+        "command_category": "unauthorized_holdout_self_check",
+        "recorded_at": "2026-08-08T00:00:00Z"
+      },
+      "reuse_policy": "TAINTED is terminal: never reset, reproduce, or consume eval-set-v1 holdout. A separately authored private v2 holdout is required."
+    }
+  },
+  "updated_at": "2026-08-08T00:00:00Z",
+  "notes": [
+    "state.json is append-only audit metadata for split consumption; it never influences evaluation logic.",
+    "development consumption is permitted for isolated iteration; every mutable runner invocation must receive an explicit state path.",
+    "eval-set-v1 holdout is TAINTED and permanently unavailable; it cannot be reset or reproduced."
+  ]
+}

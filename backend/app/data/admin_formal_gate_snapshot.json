@@ -1,0 +1,44 @@
+{
+  "schema_version": "admin.formal-gate-snapshot.v1",
+  "snapshot_status": "historical",
+  "is_live": false,
+  "captured_at": "2026-07-27T19:09:59+08:00",
+  "report_date": "2026-07-27",
+  "run_id": "Run53",
+  "session_id": "full-formal-live-accept-20260726-53",
+  "document_baseline_commit": "a45171f72fdf1cbe908fc82d3fdec1b503b49047",
+  "candidate_commit": "c0599bff3038176c07b2f149014c4dfbf1e685fd",
+  "source_report_path": "docs/reviews/2026-07-27-full-formal-live-acceptance-run-53.md",
+  "source_report_sha256": "cf519f7ad16522a9415b0469286ab60b21b1ffd50b94718afa784ef73956eb25",
+  "runner_sha256": "72b49442e826cc7bb17b878af834880b6aae84b6470358d182f7ea3abd7eb155",
+  "fixture_sha256": "70404f2f66f62d93c87fb4c242218341ee89ff608394022066d63a56ec5206da",
+  "provider_summary": {
+    "provider_type": "openai_compatible",
+    "model": "deepseek-v4-flash"
+  },
+  "gate_state": {
+    "goal_mode": "GOAL_MODE_BLOCKED",
+    "block_reason": "PROVIDER_OUTPUT_NON_ADHERENCE_REPEATED",
+    "real_llm": "NOT_VERIFIED",
+    "phase4_6_exit_gate": "FAIL",
+    "task7_formal_gate": "BLOCKED"
+  },
+  "run_summary": {
+    "logical_dispatches": 31,
+    "physical_dispatches": 31,
+    "http_status_counts": {
+      "200": 31
+    },
+    "transport_retries": 0,
+    "model_repairs": 5,
+    "first_failed_stage": "practice_test",
+    "fallback_stages": [
+      "practice_test",
+      "decision"
+    ],
+    "formal_artifact_count": 0,
+    "task7_row_count": 0,
+    "actual_cost_cny": "0.131175"
+  },
+  "superseded_by": null
+}

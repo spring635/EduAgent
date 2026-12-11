@@ -1,0 +1,78 @@
+{
+  "contract_version": "knowledge.retrieval-eval-pre-holdout-plan-gate.v1",
+  "purpose": "Record the v6 plan-level eligibility failure without redefining the immutable programmatic development report or reserving the v6 holdout.",
+  "evaluation": {
+    "dataset_id": "retrieval-eval-v6",
+    "dataset_version": "6",
+    "dataset_sha256": "ffa46abedf169b919c6926043efca8b97b02012c8afc916bd2498f50ced883a6",
+    "baseline_path": "retrieval-eval-v6-keyword-baseline.json",
+    "baseline_sha256": "db807739813c93981809b8275ccd02046d623ecfa51f5b05ab098da4396fbc35",
+    "evaluation_definition_sha256": "e27554144001af39ebd1572cf8120d821f837ee2e72f1c147990fc0772d00f46"
+  },
+  "development_attempt": {
+    "attempt_number": 2,
+    "status": "PASS_AS_EXECUTED",
+    "candidate_signature": "sha256:09444328ce59468fe0920cd7134aa5dba9974a9eef3c3686028bcc588718a8e2",
+    "report_path": "evidence/retrieval-eval-v6-development-attempt-02.json",
+    "report_sha256": "9f4ce175f62abd1f2c0aadeb969fc8525bdf475154c669eb69ce89036afaf254",
+    "report_canonical_json_sha256": "584d5d802b6b44b3263b5c53898e7393f1673d5f0dc0e746ccdf09dabccd72cf",
+    "calibration_receipt_path": "evidence/retrieval-eval-v6-development-attempt-02-calibration.json",
+    "calibration_receipt_sha256": "abd31555014b303dcb4bb08841dbbcaae00da042261bc688d9e305df2eccff43",
+    "calibration_receipt_canonical_json_sha256": "9b1c738e15106886530f26dc0b1139d9b02370ebf8c885cacf1d011bc5c3f9a4",
+    "state_path": "retrieval-eval-v6.state.json",
+    "state_sha256": "15b80e7b0ef3d60998eeb98311a4281a347ef49420f7c051b303f42199048c13",
+    "state_canonical_json_sha256": "50a193402c584be3a69fb6a28f974f265278abaf6d5199aa28d158c242e9f20c",
+    "programmatic_gate_count": 22,
+    "programmatic_passed_gate_count": 22
+  },
+  "frozen_candidate": {
+    "candidate_implementation_commit": "702fe5aefbbd636c1a74c38b9ff94854dc929aff",
+    "retrieval_config_canonical_sha256": "a1b93f9f187605dc08368fc2806fcf35d90fd49aa9c07147815093f50e691161",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "embedding_weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+    "document_serialization_version": "eduagent-bge-document-v3",
+    "query_serialization_version": "eduagent-bge-query-v2",
+    "query_code_token_emphasis": "repeat-inline-code-literals-twice-v1",
+    "vector_score_space": "bge-cls-sha256-anchor-projection-v1",
+    "vector_representation_sha256": "04be24f8eaef616876e792e96a7eae00e551e7bedddff3b1c628ee16e44843d2",
+    "dependency_sbom_path": "retrieval-sbom-v1.json",
+    "dependency_sbom_sha256": "1d63dc80897cc868c02f91ae405a237e5d524be443af12c41e415ac74eff5772",
+    "active_index_signature_sha256": "b7b06ddda45f6c6cddd016abd0143013862759a94bc47303c81125f95345fdcd",
+    "evaluation_definition_sha256": "e27554144001af39ebd1572cf8120d821f837ee2e72f1c147990fc0772d00f46"
+  },
+  "plan_level_pre_holdout_gate": {
+    "id": "development_answerable_completeness",
+    "status": "FAIL",
+    "reason_code": "V6_DEVELOPMENT_ANSWERABLE_COMPLETENESS_REQUIRED",
+    "expected": "144 of 144 answerable cases must not be knowledge_insufficient",
+    "actual": "143 of 144 answerable cases were not knowledge_insufficient",
+    "report_programmatic_gate": "at least 143 of 144",
+    "report_programmatic_status": "PASS",
+    "interpretation": "The plan-level eligibility rule is stricter than the immutable programmatic report gate; it does not alter that report or its state-machine PASS.",
+    "holdout_authorized": false
+  },
+  "holdout": {
+    "status": "NOT_RUN",
+    "reservation_created": false,
+    "execution_started": false,
+    "report_created": false,
+    "consumed": false
+  },
+  "version_disposition": {
+    "development": "PASS_AS_EXECUTED",
+    "candidate": "DISQUALIFIED_PRE_HOLDOUT",
+    "status": "CLOSED_PRE_HOLDOUT",
+    "next_dataset_id": "retrieval-eval-v7"
+  },
+  "scope_and_boundaries": {
+    "document_count": 1,
+    "canonical_chunk_count": 5,
+    "synthetic_test_evaluation": true,
+    "holdout_truth_accessed": false,
+    "holdout_state_mutated": false,
+    "real_llm": "NOT_VERIFIED",
+    "phase4_6_exit_gate": "FAIL",
+    "task7_formal_gate": "BLOCKED"
+  }
+}

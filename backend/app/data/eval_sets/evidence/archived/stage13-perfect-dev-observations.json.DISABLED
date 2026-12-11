@@ -1,0 +1,747 @@
+{
+  "contract_version": "eduagent.observation.v1",
+  "observations": [
+    {
+      "case_id": "s13-beginner-dev-001",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "RAG 指检索增强生成。 生成或问答前应先从知识库检索相关片段，再把片段作为上下文交给模型。 这样可以降低模型自由发挥造成的幻觉风险，并让每个关键结论追溯到具体来源。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-002",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "生成前先从知识库检索相关片段，把片段作为上下文交给模型。 模型输出被检索到的内容约束，而不是自由发挥。 关键结论可以追溯到具体来源。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-003",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "回答前从知识库检索相关片段，并把片段作为上下文交给模型。 每个关键结论可以追溯到具体来源。 来源来自知识库中被检索到的内容。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-004",
+      "knowledge_insufficient": true,
+      "latency_ms": 8.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-005",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "保留标题、领域、难度、知识点和正文结构。 这些信息用于后续检索与生成。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-006",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "按二级或三级标题生成 chunk。 记录文件路径、片段序号、标题和摘要。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-007",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "生成课件、测评题和审核报告时应保留使用过的 chunk id。 这样内容可以追溯到知识库中的具体片段。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-008",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "chunk 是按标题切分出的知识片段。 切分时记录文件路径、片段序号、标题和摘要。 知识文件保留标题、领域、难度、知识点和正文结构。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-009",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "成熟版使用 Embedding 和向量库做相似度检索。 当前阶段先使用轻量关键词检索验证链路。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-010",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "记录 Top-K、召回片段、知识标签和缺失点。 仍然需要保留这些观测用于验证链路。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-011",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "系统应输出 knowledge_insufficient。 不能伪造引用。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-012",
+      "knowledge_insufficient": true,
+      "latency_ms": 8.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-013",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "只放入与学习目标和章节知识点相关的检索片段。 课程内容、实操任务和测评题应优先围绕这些片段展开。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-014",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "应优先围绕检索到的相关片段展开。 只放入与学习目标和章节知识点相关的片段。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-015",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "在审核报告中降低知识覆盖率。 给出缺失点。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-016",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "Prompt 只放入与学习目标和章节知识点相关的检索片段。 课程、实操和测评优先围绕相关片段展开。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-017",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "接收用户问题。 执行知识检索。 组装上下文并返回回答。 检索为空时给出清晰降级提示。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-018",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "检查接口是否返回引用片段。 检查是否能说明回答依据。 检查检索为空时是否有清晰降级提示。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-019",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "应给出清晰的降级提示。 提示知识库没有匹配内容，而不是伪造引用。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-beginner-dev-020",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "输入一个问题，接口能返回回答。 接口返回引用片段并能说明回答依据。 检索为空时给出清晰降级提示。",
+      "difficulty": "beginner",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-001",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "生成或问答前先从知识库检索相关片段。 检索结果作为上下文交给生成器。 生成器不自由发挥，结论追溯到检索来源。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-002",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "响应中返回引用片段（chunk 来源）。 关键结论与检索到的片段对应。 生成前先检索，把片段作为上下文交给模型。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-003",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "模型自由发挥时存在幻觉风险。 RAG 通过先检索相关片段并作为上下文缓解。 关键结论追溯到具体来源。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-004",
+      "knowledge_insufficient": true,
+      "latency_ms": 8.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-005",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "文件路径。 片段序号。 标题。 摘要。 按二级或三级标题切分。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-006",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "切分时给每个 chunk 分配稳定 id。 生成课件、测评题和审核报告时保留使用过的 chunk id。 记录文件路径、片段序号、标题和摘要。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-007",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "保留标题、领域、难度、知识点和正文结构。 按二级或三级标题生成 chunk。 记录文件路径、片段序号、标题和摘要。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-008",
+      "knowledge_insufficient": true,
+      "latency_ms": 8.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-009",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "成熟版用 Embedding 和向量库做相似度检索。 当前阶段用轻量关键词检索验证链路。 两者都要记录 Top-K、召回片段、知识标签和缺失点。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-010",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "Top-K。 召回片段。 知识标签。 缺失点。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-011",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "输出 knowledge_insufficient。 不伪造引用。 knowledge_insufficient 作为显式状态而非空回答。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-012",
+      "knowledge_insufficient": true,
+      "latency_ms": 8.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-013",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "只放入与学习目标和章节知识点相关的检索片段。 课程内容、实操任务和测评题优先围绕这些片段展开。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-014",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "Prompt 只放入与学习目标和章节知识点相关的检索片段。 课程内容、实操任务和测评题优先围绕这些片段展开。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-015",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "关键知识点没有检索依据时降低知识覆盖率。 给出缺失点。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-016",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "只放入与学习目标和章节知识点相关的检索片段。 围绕这些片段组织课程内容、实操和测评。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-017",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "接收用户问题。 执行知识检索。 组装上下文。 返回回答。 返回引用片段并在空检索时给出降级提示。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-018",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "构造一个知识库无法匹配的问题。 断言接口返回清晰降级提示。 断言不伪造引用。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-019",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "回答内容。 引用片段。 回答依据说明。 空检索时的降级提示。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-backend_developer-dev-020",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "断言响应返回引用片段。 断言回答内容与引用片段对应。 检索为空时断言降级提示存在。",
+      "difficulty": "intermediate",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-001",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "生成前先从知识库检索相关片段，把片段作为上下文交给模型。 每个关键结论可以追溯到具体来源。 降低模型自由发挥造成的幻觉风险。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-002",
+      "returned_selectors": [
+        "rag-boundary",
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "检查回答是否基于检索到的知识片段。 每个关键结论应可追溯到具体来源。 知识不足时系统应输出 knowledge_insufficient。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-003",
+      "returned_selectors": [
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "模型自由发挥会产生幻觉。 通过先检索相关片段并作为上下文降低风险。 让关键结论追溯到具体来源。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-004",
+      "knowledge_insufficient": true,
+      "latency_ms": 8.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-005",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "标题、领域、难度、知识点和正文结构。 这些信息支撑后续检索与运营。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-006",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "按二级或三级标题生成 chunk。 记录文件路径、片段序号、标题和摘要。 保留使用过的 chunk id 以便审核追溯。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-007",
+      "returned_selectors": [
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "生成课件、测评题和审核报告时应保留使用过的 chunk id。 这样每次生成的内容都能追溯到知识库具体片段。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-008",
+      "knowledge_insufficient": true,
+      "latency_ms": 8.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-009",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "系统输出 knowledge_insufficient。 不伪造引用。 记录缺失点并安排补充资料。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-010",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "Top-K。 召回片段。 知识标签。 缺失点。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-011",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "问题对应的关键知识点没有检索依据时。 系统输出 knowledge_insufficient 而不是伪造引用。 补充资料后让相关片段可被检索到。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-012",
+      "returned_selectors": [
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "成熟版使用 Embedding 和向量库做相似度检索。 仍然需要记录 Top-K、召回片段、知识标签和缺失点。 知识不足时仍输出 knowledge_insufficient。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-013",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "生成内容只基于与学习目标和章节知识点相关的检索片段。 关键知识点没有检索依据时降低知识覆盖率。 给出缺失点。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-014",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "查看报告中给出的缺失点。 安排补充对应知识资料。 补充后重新生成并审核。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-015",
+      "returned_selectors": [
+        "prompt-citation",
+        "markdown-chunking"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "都优先围绕与学习目标和章节知识点相关的检索片段展开。 Prompt 只放入相关片段。 生成时保留使用过的 chunk id。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-016",
+      "returned_selectors": [
+        "prompt-citation"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "Prompt 只放入与学习目标和章节知识点相关的检索片段。 课程、实操和测评优先围绕相关片段展开。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-017",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "接口接收用户问题并执行知识检索。 返回引用片段。 能说明回答依据。 检索为空时有清晰降级提示。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-018",
+      "returned_selectors": [
+        "fastapi-acceptance"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "输入知识库无法匹配的问题。 展示接口给出清晰降级提示。 展示不伪造引用的行为。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-019",
+      "returned_selectors": [
+        "fastapi-acceptance",
+        "embedding-vector"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "用业务问题集逐条提问。 检查回答是否返回引用片段并能说明依据。 把无法回答的问题记入知识缺口清单。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-020",
+      "returned_selectors": [
+        "fastapi-acceptance",
+        "rag-boundary"
+      ],
+      "knowledge_insufficient": false,
+      "answer": "对照回答引用的片段检查断言。 确认回答基于检索片段而非自由发挥。 无依据结论标记为风险并进入改进队列。",
+      "difficulty": "business_applied",
+      "schema_valid": true,
+      "latency_ms": 12.0,
+      "external_call_count": 0,
+      "external_cost_usd": 0.0
+    }
+  ]
+}

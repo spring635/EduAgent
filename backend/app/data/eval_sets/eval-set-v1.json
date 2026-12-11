@@ -1,0 +1,2026 @@
+{
+  "contract_version": "eduagent.eval-set.v1",
+  "dataset_id": "eval-set-v1",
+  "dataset_version": "1",
+  "data_scope": "test",
+  "synthetic": false,
+  "human_authored": true,
+  "description": "Stage 13 versioned three-persona evaluation set v1. Authored manually from the RAG demo knowledge base (rag_knowledge_base_demo.md v1). development split is for iteration; holdout split is single-use for competition acceptance and must not participate in tuning.",
+  "source_authorizations": {
+    "eduagent-rag-demo-derived": {
+      "authority": "explicit user authorization in the Stage 13 implementation request",
+      "derivation": "manual authored evaluation questions by the implementing agent (human_authored)",
+      "source_path": "rag_knowledge_base_demo.md",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "allowed_use": "offline development and test evaluation only",
+      "prohibited_claim": "formal knowledge-base quality or competition-scale quality"
+    }
+  },
+  "canonical_selectors": {
+    "rag-boundary": {
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": ["RAG 知识库问答 Demo 基础", "RAG 基础边界"],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1"
+    },
+    "markdown-chunking": {
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": ["RAG 知识库问答 Demo 基础", "Markdown 文档切分"],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1"
+    },
+    "embedding-vector": {
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": ["RAG 知识库问答 Demo 基础", "Embedding 与向量检索"],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1"
+    },
+    "prompt-citation": {
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": ["RAG 知识库问答 Demo 基础", "Prompt 组装与引用"],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1"
+    },
+    "fastapi-acceptance": {
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": ["RAG 知识库问答 Demo 基础", "FastAPI 问答接口验收"],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1"
+    }
+  },
+  "field_semantics": {
+    "case_id": "Stable unique opaque identifier; encodes persona/split/group only for human readability, never for evaluation logic.",
+    "persona": "One of beginner | backend_developer | knowledge_operator, aligned with backend/app/data/rag_demo_profiles.py seed_key.",
+    "split": "development (iteration, may tune) or holdout (single-use acceptance, must not tune).",
+    "group": "Knowledge chapter group: rag_boundary | markdown_chunking | embedding_vector | prompt_citation | fastapi_acceptance.",
+    "difficulty": "beginner | intermediate | business_applied, aligned with persona recommended_difficulty.",
+    "query": "Question phrased in the persona's language; never leaks expected answer points.",
+    "expected_answer_points": "2-4 claims that must be supported by the knowledge base; evaluator-only, never supplied to candidates.",
+    "knowledge_points": "Knowledge tags from the knowledge base frontmatter; evaluator-only.",
+    "acceptable_citation_selectors": "Foreign keys into canonical_selectors that may legitimately support the answer; empty for expected_knowledge_insufficient=true cases.",
+    "expected_knowledge_insufficient": "true only when the knowledge base cannot support the question (abstention case).",
+    "data_scope": "Always test for this dataset; demo/formal scope is out of scope.",
+    "lineage": "Audit metadata only: authored_by=human_authored and source_authorization_id."
+  },
+  "cases": [
+    {
+      "case_id": "s13-beginner-dev-001",
+      "persona": "beginner",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "beginner",
+      "query": "什么是 RAG？为什么在回答前要先做知识检索？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "RAG 指检索增强生成。",
+        "生成或问答前应先从知识库检索相关片段，再把片段作为上下文交给模型。",
+        "这样可以降低模型自由发挥造成的幻觉风险，并让每个关键结论追溯到具体来源。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-002",
+      "persona": "beginner",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "beginner",
+      "query": "RAG 是怎么降低幻觉风险的？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成前先从知识库检索相关片段，把片段作为上下文交给模型。",
+        "模型输出被检索到的内容约束，而不是自由发挥。",
+        "关键结论可以追溯到具体来源。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-003",
+      "persona": "beginner",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "beginner",
+      "query": "为什么说 RAG 的回答是\"有来源\"的？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "回答前从知识库检索相关片段，并把片段作为上下文交给模型。",
+        "每个关键结论可以追溯到具体来源。",
+        "来源来自知识库中被检索到的内容。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-004",
+      "persona": "beginner",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "beginner",
+      "query": "RAG 中使用的 Embedding 模型具体有多少个参数？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出 Embedding 模型的参数量。",
+        "不应伪造引用或编造数字。"
+      ],
+      "knowledge_points": ["Embedding"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-005",
+      "persona": "beginner",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "beginner",
+      "query": "Markdown 知识文件里应该保留哪些信息？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "保留标题、领域、难度、知识点和正文结构。",
+        "这些信息用于后续检索与生成。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-006",
+      "persona": "beginner",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "beginner",
+      "query": "Markdown 文档是怎么切成一块一块的（chunk）？要记录哪些信息？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "按二级或三级标题生成 chunk。",
+        "记录文件路径、片段序号、标题和摘要。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-007",
+      "persona": "beginner",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "beginner",
+      "query": "生成课件和测评题的时候，为什么要记住用过的 chunk 编号？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成课件、测评题和审核报告时应保留使用过的 chunk id。",
+        "这样内容可以追溯到知识库中的具体片段。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-008",
+      "persona": "beginner",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "beginner",
+      "query": "什么是 chunk？切分后的一段内容应该包含什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "chunk 是按标题切分出的知识片段。",
+        "切分时记录文件路径、片段序号、标题和摘要。",
+        "知识文件保留标题、领域、难度、知识点和正文结构。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-009",
+      "persona": "beginner",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "beginner",
+      "query": "成熟版的 RAG 用什么方式做相似度检索？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "成熟版使用 Embedding 和向量库做相似度检索。",
+        "当前阶段先使用轻量关键词检索验证链路。"
+      ],
+      "knowledge_points": ["Embedding", "向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-010",
+      "persona": "beginner",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "beginner",
+      "query": "先用关键词检索验证链路的时候，要记录哪些东西？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "记录 Top-K、召回片段、知识标签和缺失点。",
+        "仍然需要保留这些观测用于验证链路。"
+      ],
+      "knowledge_points": ["向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-011",
+      "persona": "beginner",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "beginner",
+      "query": "知识库里的内容不够回答问题时，系统应该怎么做？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "系统应输出 knowledge_insufficient。",
+        "不能伪造引用。"
+      ],
+      "knowledge_points": ["向量检索", "RAG"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-012",
+      "persona": "beginner",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "beginner",
+      "query": "关键词检索的 BM25 算法里 k1 参数默认取多少？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出检索算法参数。",
+        "不应伪造参数值。"
+      ],
+      "knowledge_points": ["向量检索"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-013",
+      "persona": "beginner",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "beginner",
+      "query": "组装 Prompt 的时候，应该把哪些检索片段放进去？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "只放入与学习目标和章节知识点相关的检索片段。",
+        "课程内容、实操任务和测评题应优先围绕这些片段展开。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-014",
+      "persona": "beginner",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "beginner",
+      "query": "课程内容、实操任务和测评题应该围绕什么来展开？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "应优先围绕检索到的相关片段展开。",
+        "只放入与学习目标和章节知识点相关的片段。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-015",
+      "persona": "beginner",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "beginner",
+      "query": "如果某个关键知识点没有检索依据，审核报告会怎么写？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "在审核报告中降低知识覆盖率。",
+        "给出缺失点。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-016",
+      "persona": "beginner",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "beginner",
+      "query": "为什么不能把不相关的片段放进生成内容的 Prompt 里？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "Prompt 只放入与学习目标和章节知识点相关的检索片段。",
+        "课程、实操和测评优先围绕相关片段展开。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-017",
+      "persona": "beginner",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "beginner",
+      "query": "一个最小的 RAG 问答接口，至少要做哪些事？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "接收用户问题。",
+        "执行知识检索。",
+        "组装上下文并返回回答。",
+        "检索为空时给出清晰降级提示。"
+      ],
+      "knowledge_points": ["FastAPI", "RAG"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-018",
+      "persona": "beginner",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "beginner",
+      "query": "验收 RAG 问答接口时，要检查哪些东西？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "检查接口是否返回引用片段。",
+        "检查是否能说明回答依据。",
+        "检查检索为空时是否有清晰降级提示。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-019",
+      "persona": "beginner",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "beginner",
+      "query": "检索结果为空的时候，接口应该给出什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "应给出清晰的降级提示。",
+        "提示知识库没有匹配内容，而不是伪造引用。"
+      ],
+      "knowledge_points": ["FastAPI", "RAG"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-dev-020",
+      "persona": "beginner",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "beginner",
+      "query": "怎么判断我跑通了一个最小可用的 RAG 问答 Demo？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "输入一个问题，接口能返回回答。",
+        "接口返回引用片段并能说明回答依据。",
+        "检索为空时给出清晰降级提示。"
+      ],
+      "knowledge_points": ["FastAPI", "RAG"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-001",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "rag_boundary",
+      "difficulty": "beginner",
+      "query": "用一句话描述 RAG 的完整工作流程。",
+      "query_tags": [],
+      "expected_answer_points": [
+        "先从知识库检索相关片段。",
+        "把片段作为上下文交给模型。",
+        "生成带来源的回答。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-002",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "rag_boundary",
+      "difficulty": "beginner",
+      "query": "为什么叫\"检索增强生成\"？\"增强\"体现在哪里？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成前先从知识库检索相关片段，把片段作为上下文交给模型。",
+        "检索结果增强了模型的输入内容。",
+        "降低幻觉风险并让结论有来源。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-003",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "markdown_chunking",
+      "difficulty": "beginner",
+      "query": "切分出来的每一段（chunk）要记录哪些信息，方便以后找到它？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "记录文件路径、片段序号、标题和摘要。",
+        "按二级或三级标题生成 chunk。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-004",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "markdown_chunking",
+      "difficulty": "beginner",
+      "query": "每个 chunk 最多允许包含多少个字符？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出字符数限制。",
+        "不应编造切分长度规则。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-005",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "embedding_vector",
+      "difficulty": "beginner",
+      "query": "关键词检索和向量检索，它们分别在什么阶段用？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "当前阶段先使用轻量关键词检索验证链路。",
+        "成熟版使用 Embedding 和向量库做相似度检索。",
+        "都要记录 Top-K、召回片段、知识标签和缺失点。"
+      ],
+      "knowledge_points": ["Embedding", "向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-006",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "embedding_vector",
+      "difficulty": "beginner",
+      "query": "知识不够的时候，为什么不能随便编一个引用？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库不足时系统应输出 knowledge_insufficient。",
+        "而不是伪造引用。",
+        "伪造引用会破坏结论的来源可信度。"
+      ],
+      "knowledge_points": ["向量检索", "RAG"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-007",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "prompt_citation",
+      "difficulty": "beginner",
+      "query": "给模型生成课程内容时，Prompt 里放什么、不放什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "只放与学习目标和章节知识点相关的检索片段。",
+        "不放与学习目标无关的内容。",
+        "课程内容、实操任务和测评题优先围绕片段展开。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-008",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "prompt_citation",
+      "difficulty": "beginner",
+      "query": "审核时发现某个知识点没有检索依据，接下来报告里要写什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "降低知识覆盖率。",
+        "给出缺失点。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-009",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "fastapi_acceptance",
+      "difficulty": "beginner",
+      "query": "给一个刚写完的 RAG 接口做验收，检查清单是什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "接口能接收用户问题并执行知识检索。",
+        "返回回答并附引用片段。",
+        "能说明回答依据。",
+        "检索为空时有清晰降级提示。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-beginner-ho-010",
+      "persona": "beginner",
+      "split": "holdout",
+      "group": "fastapi_acceptance",
+      "difficulty": "beginner",
+      "query": "这个 RAG 问答接口应该部署在哪个端口上？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出部署端口。",
+        "不应编造端口号。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-001",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "intermediate",
+      "query": "设计 RAG 问答 API 时，检索与生成的边界应该怎么划分？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成或问答前先从知识库检索相关片段。",
+        "检索结果作为上下文交给生成器。",
+        "生成器不自由发挥，结论追溯到检索来源。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-002",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "intermediate",
+      "query": "如何用响应契约保证\"每个关键结论可追溯到具体来源\"？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "响应中返回引用片段（chunk 来源）。",
+        "关键结论与检索到的片段对应。",
+        "生成前先检索，把片段作为上下文交给模型。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-003",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "intermediate",
+      "query": "什么情况下生成器最容易产生幻觉？RAG 如何缓解？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "模型自由发挥时存在幻觉风险。",
+        "RAG 通过先检索相关片段并作为上下文缓解。",
+        "关键结论追溯到具体来源。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-004",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "intermediate",
+      "query": "RAG 相比模型微调，准确率提升的具体数值是多少？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出对比数据。",
+        "不应编造准确率数字。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-005",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "intermediate",
+      "query": "实现 Markdown 切分器时，每个 chunk 至少需要输出哪些字段？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "文件路径。",
+        "片段序号。",
+        "标题。",
+        "摘要。",
+        "按二级或三级标题切分。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-006",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "intermediate",
+      "query": "如何让课件、测评题和审核报告都带上知识溯源？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "切分时给每个 chunk 分配稳定 id。",
+        "生成课件、测评题和审核报告时保留使用过的 chunk id。",
+        "记录文件路径、片段序号、标题和摘要。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-007",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "intermediate",
+      "query": "按标题切分 chunk 相比按固定长度切分，保留了哪些结构信息？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "保留标题、领域、难度、知识点和正文结构。",
+        "按二级或三级标题生成 chunk。",
+        "记录文件路径、片段序号、标题和摘要。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-008",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "intermediate",
+      "query": "Markdown 切分时 chunk 之间默认的重叠率应该是多少？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出重叠率参数。",
+        "不应编造切分参数。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-009",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "intermediate",
+      "query": "当前阶段用关键词检索验证链路，与成熟版向量检索在观测上有什么共同要求？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "成熟版用 Embedding 和向量库做相似度检索。",
+        "当前阶段用轻量关键词检索验证链路。",
+        "两者都要记录 Top-K、召回片段、知识标签和缺失点。"
+      ],
+      "knowledge_points": ["Embedding", "向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-010",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "intermediate",
+      "query": "关键词检索实现中，需要记录哪些观测数据来评估链路？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "Top-K。",
+        "召回片段。",
+        "知识标签。",
+        "缺失点。"
+      ],
+      "knowledge_points": ["向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-011",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "intermediate",
+      "query": "知识不足时，检索/生成链路的正确分支行为是什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "输出 knowledge_insufficient。",
+        "不伪造引用。",
+        "knowledge_insufficient 作为显式状态而非空回答。"
+      ],
+      "knowledge_points": ["向量检索", "RAG"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-012",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "intermediate",
+      "query": "默认应该使用哪个 Embedding 模型做向量检索？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有指定具体 Embedding 模型。",
+        "不应编造模型名。"
+      ],
+      "knowledge_points": ["Embedding"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-013",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "intermediate",
+      "query": "如何控制上下文预算，让 Prompt 只包含必要内容？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "只放入与学习目标和章节知识点相关的检索片段。",
+        "课程内容、实操任务和测评题优先围绕这些片段展开。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-014",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "intermediate",
+      "query": "课程内容生成服务如何保证内容与检索片段同源？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "Prompt 只放入与学习目标和章节知识点相关的检索片段。",
+        "课程内容、实操任务和测评题优先围绕这些片段展开。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-015",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "intermediate",
+      "query": "审核报告如何量化知识覆盖率下降的情况？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "关键知识点没有检索依据时降低知识覆盖率。",
+        "给出缺失点。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-016",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "intermediate",
+      "query": "Prompt 中检索片段与学习目标的关系如何约束？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "只放入与学习目标和章节知识点相关的检索片段。",
+        "围绕这些片段组织课程内容、实操和测评。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-017",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "intermediate",
+      "query": "实现一个可测试的 RAG 问答端点，核心处理步骤有哪些？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "接收用户问题。",
+        "执行知识检索。",
+        "组装上下文。",
+        "返回回答。",
+        "返回引用片段并在空检索时给出降级提示。"
+      ],
+      "knowledge_points": ["FastAPI", "RAG"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-018",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "intermediate",
+      "query": "如何用测试覆盖\"检索为空\"的降级场景？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "构造一个知识库无法匹配的问题。",
+        "断言接口返回清晰降级提示。",
+        "断言不伪造引用。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-019",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "intermediate",
+      "query": "RAG 问答 API 的响应中至少应包含哪些字段？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "回答内容。",
+        "引用片段。",
+        "回答依据说明。",
+        "空检索时的降级提示。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-dev-020",
+      "persona": "backend_developer",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "intermediate",
+      "query": "验收\"能说明回答依据\"这条标准，自动化测试怎么断言？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "断言响应返回引用片段。",
+        "断言回答内容与引用片段对应。",
+        "检索为空时断言降级提示存在。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-001",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "rag_boundary",
+      "difficulty": "intermediate",
+      "query": "检索链路失败（无结果）时，问答接口应如何表现？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "输出 knowledge_insufficient 或清晰降级提示。",
+        "不伪造引用。",
+        "不把空结果包装成正式回答。"
+      ],
+      "knowledge_points": ["RAG", "FastAPI"],
+      "acceptable_citation_selectors": ["rag-boundary", "embedding-vector", "fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-002",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "rag_boundary",
+      "difficulty": "intermediate",
+      "query": "生成器解码时推荐的 temperature 值是多少？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出采样参数。",
+        "不应编造数值。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-003",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "markdown_chunking",
+      "difficulty": "intermediate",
+      "query": "切分 Markdown 时如何避免丢失知识点等元数据？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识文件保留标题、领域、难度、知识点和正文结构。",
+        "按二级或三级标题生成 chunk。",
+        "记录文件路径、片段序号、标题和摘要。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-004",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "markdown_chunking",
+      "difficulty": "intermediate",
+      "query": "测评题生成时为什么要携带 chunk id？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成测评题时保留使用过的 chunk id。",
+        "让每道题的依据可追溯到知识库具体片段。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-005",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "embedding_vector",
+      "difficulty": "intermediate",
+      "query": "当前用关键词检索，未来升级向量检索时哪些契约可以不变？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "记录 Top-K、召回片段、知识标签和缺失点的观测契约。",
+        "knowledge_insufficient 语义不变。",
+        "成熟版使用 Embedding 和向量库做相似度检索。"
+      ],
+      "knowledge_points": ["Embedding", "向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-006",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "embedding_vector",
+      "difficulty": "intermediate",
+      "query": "知识标签在检索结果中承担什么职责？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "检索需要记录知识标签。",
+        "知识标签用于链路观测与评估。"
+      ],
+      "knowledge_points": ["向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-007",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "prompt_citation",
+      "difficulty": "intermediate",
+      "query": "上下文组装影响审核结果的具体机制是什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "只放与学习目标和章节知识点相关的检索片段。",
+        "关键知识点没有检索依据时，审核报告降低知识覆盖率并给出缺失点。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-008",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "prompt_citation",
+      "difficulty": "intermediate",
+      "query": "实操任务生成如何保证围绕检索片段展开？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "实操任务优先围绕与学习目标和章节知识点相关的检索片段展开。",
+        "Prompt 只放入相关片段。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-009",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "fastapi_acceptance",
+      "difficulty": "intermediate",
+      "query": "一个最小可测试的 RAG API 契约包含哪些要素？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "接收用户问题。",
+        "执行知识检索并组装上下文。",
+        "返回回答和引用片段。",
+        "空检索时返回降级提示。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-backend_developer-ho-010",
+      "persona": "backend_developer",
+      "split": "holdout",
+      "group": "fastapi_acceptance",
+      "difficulty": "intermediate",
+      "query": "这个 RAG API 应该支持多少并发请求？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出并发能力数据。",
+        "不应编造并发数。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-001",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "business_applied",
+      "query": "给业务方解释 RAG 的价值时，\"结论有来源\"应该怎么讲？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成前先从知识库检索相关片段，把片段作为上下文交给模型。",
+        "每个关键结论可以追溯到具体来源。",
+        "降低模型自由发挥造成的幻觉风险。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-002",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "business_applied",
+      "query": "运营上如何确认一个回答是\"有据可依\"而不是模型编的？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "检查回答是否基于检索到的知识片段。",
+        "每个关键结论应可追溯到具体来源。",
+        "知识不足时系统应输出 knowledge_insufficient。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary", "embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-003",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "business_applied",
+      "query": "幻觉风险对知识运营意味着什么？怎么控制？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "模型自由发挥会产生幻觉。",
+        "通过先检索相关片段并作为上下文降低风险。",
+        "让关键结论追溯到具体来源。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-004",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "rag_boundary",
+      "difficulty": "business_applied",
+      "query": "我们的 RAG 系统在这个业务场景下准确率是多少？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出准确率数据。",
+        "未测量指标应显示\"未测量\"，不应编造数字。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-005",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "business_applied",
+      "query": "业务文档入库前，运营需要确保 Markdown 文件保留哪些信息？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "标题、领域、难度、知识点和正文结构。",
+        "这些信息支撑后续检索与运营。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-006",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "business_applied",
+      "query": "如何判断切分粒度是否合理、审核时能否定位到原文？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "按二级或三级标题生成 chunk。",
+        "记录文件路径、片段序号、标题和摘要。",
+        "保留使用过的 chunk id 以便审核追溯。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-007",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "business_applied",
+      "query": "为什么审核报告要能定位到 chunk id？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成课件、测评题和审核报告时应保留使用过的 chunk id。",
+        "这样每次生成的内容都能追溯到知识库具体片段。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-008",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "markdown_chunking",
+      "difficulty": "business_applied",
+      "query": "知识库需要达到多少条文档才能上线运营？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出文档数量标准。",
+        "不应编造数量门槛。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-009",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "business_applied",
+      "query": "知识不足时，运营上应该怎么标识和跟进？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "系统输出 knowledge_insufficient。",
+        "不伪造引用。",
+        "记录缺失点并安排补充资料。"
+      ],
+      "knowledge_points": ["向量检索", "RAG"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-010",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "business_applied",
+      "query": "当前用关键词检索的阶段，运营需要记录哪些检索观测？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "Top-K。",
+        "召回片段。",
+        "知识标签。",
+        "缺失点。"
+      ],
+      "knowledge_points": ["向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-011",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "business_applied",
+      "query": "什么情况下应该给系统补充知识资料？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "问题对应的关键知识点没有检索依据时。",
+        "系统输出 knowledge_insufficient 而不是伪造引用。",
+        "补充资料后让相关片段可被检索到。"
+      ],
+      "knowledge_points": ["向量检索", "RAG"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-012",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "embedding_vector",
+      "difficulty": "business_applied",
+      "query": "向量检索升级到成熟版后，运营要额外准备什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "成熟版使用 Embedding 和向量库做相似度检索。",
+        "仍然需要记录 Top-K、召回片段、知识标签和缺失点。",
+        "知识不足时仍输出 knowledge_insufficient。"
+      ],
+      "knowledge_points": ["Embedding", "向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-013",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "business_applied",
+      "query": "设计引用与知识覆盖的验收量表时，核心检查项是什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "生成内容只基于与学习目标和章节知识点相关的检索片段。",
+        "关键知识点没有检索依据时降低知识覆盖率。",
+        "给出缺失点。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-014",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "business_applied",
+      "query": "审核报告显示知识覆盖率下降，运营下一步做什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "查看报告中给出的缺失点。",
+        "安排补充对应知识资料。",
+        "补充后重新生成并审核。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-015",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "business_applied",
+      "query": "课程内容、实操和测评题如何做到来源一致？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "都优先围绕与学习目标和章节知识点相关的检索片段展开。",
+        "Prompt 只放入相关片段。",
+        "生成时保留使用过的 chunk id。"
+      ],
+      "knowledge_points": ["Prompt", "文档切分"],
+      "acceptable_citation_selectors": ["prompt-citation", "markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-016",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "prompt_citation",
+      "difficulty": "business_applied",
+      "query": "怎么避免把无关业务内容带进生成上下文？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "Prompt 只放入与学习目标和章节知识点相关的检索片段。",
+        "课程、实操和测评优先围绕相关片段展开。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-017",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "business_applied",
+      "query": "运营验收 RAG 问答接口，验收清单包含什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "接口接收用户问题并执行知识检索。",
+        "返回引用片段。",
+        "能说明回答依据。",
+        "检索为空时有清晰降级提示。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-018",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "business_applied",
+      "query": "向业务用户演示\"空检索降级\"场景，应该演示什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "输入知识库无法匹配的问题。",
+        "展示接口给出清晰降级提示。",
+        "展示不伪造引用的行为。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-019",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "business_applied",
+      "query": "业务问题集验收时，怎么把问题、引用检查和知识缺口串起来？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "用业务问题集逐条提问。",
+        "检查回答是否返回引用片段并能说明依据。",
+        "把无法回答的问题记入知识缺口清单。"
+      ],
+      "knowledge_points": ["FastAPI", "RAG"],
+      "acceptable_citation_selectors": ["fastapi-acceptance", "embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-dev-020",
+      "persona": "knowledge_operator",
+      "split": "development",
+      "group": "fastapi_acceptance",
+      "difficulty": "business_applied",
+      "query": "如何抽检回答的忠实度（回答是否忠于知识库）？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "对照回答引用的片段检查断言。",
+        "确认回答基于检索片段而非自由发挥。",
+        "无依据结论标记为风险并进入改进队列。"
+      ],
+      "knowledge_points": ["FastAPI", "RAG"],
+      "acceptable_citation_selectors": ["fastapi-acceptance", "rag-boundary"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-001",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "rag_boundary",
+      "difficulty": "business_applied",
+      "query": "新业务接入 RAG 前，运营需要确认哪些前提？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库能支撑目标业务问题。",
+        "回答可追溯到具体来源。",
+        "知识不足时有 knowledge_insufficient 标识。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": ["rag-boundary", "embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-002",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "rag_boundary",
+      "difficulty": "business_applied",
+      "query": "这套 RAG 系统的年度总体拥有成本（TCO）是多少？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出成本数据。",
+        "不应编造成本数字。"
+      ],
+      "knowledge_points": ["RAG"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-003",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "markdown_chunking",
+      "difficulty": "business_applied",
+      "query": "文档治理中\"保留知识点\"这一字段有什么用？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识点作为文档元数据保留。",
+        "用于检索、生成与审核的标签。",
+        "支撑生成内容围绕相关片段展开。"
+      ],
+      "knowledge_points": ["Markdown", "文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-004",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "markdown_chunking",
+      "difficulty": "business_applied",
+      "query": "切分粒度不当会给审核和溯源带来什么风险？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "无法按标题定位到具体片段。",
+        "chunk 元数据（路径/序号/标题/摘要）缺失时无法追溯。",
+        "生成内容无法保留使用过的 chunk id。"
+      ],
+      "knowledge_points": ["文档切分"],
+      "acceptable_citation_selectors": ["markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-005",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "embedding_vector",
+      "difficulty": "business_applied",
+      "query": "知识缺口清单应该怎么形成和维护？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "系统输出 knowledge_insufficient 时记录缺失点。",
+        "不伪造引用。",
+        "补充资料后重新验证。"
+      ],
+      "knowledge_points": ["向量检索", "RAG"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-006",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "embedding_vector",
+      "difficulty": "business_applied",
+      "query": "升级向量检索后，运营观测口径有什么变化？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "成熟版使用 Embedding 和向量库做相似度检索。",
+        "Top-K、召回片段、知识标签和缺失点的观测继续保留。",
+        "knowledge_insufficient 语义不变。"
+      ],
+      "knowledge_points": ["Embedding", "向量检索"],
+      "acceptable_citation_selectors": ["embedding-vector"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-007",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "prompt_citation",
+      "difficulty": "business_applied",
+      "query": "审核报告给出缺失点之后，运营的完整处理流程是什么？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "审核报告降低知识覆盖率并给出缺失点。",
+        "根据缺失点补充知识资料。",
+        "重新生成并审核确认覆盖。"
+      ],
+      "knowledge_points": ["Prompt"],
+      "acceptable_citation_selectors": ["prompt-citation"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-008",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "prompt_citation",
+      "difficulty": "business_applied",
+      "query": "如何保证测评题有据可依、可追溯到知识库？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "测评题优先围绕相关检索片段展开。",
+        "生成时保留使用过的 chunk id。",
+        "关键知识点无依据时降低覆盖率并给出缺失点。"
+      ],
+      "knowledge_points": ["Prompt", "文档切分"],
+      "acceptable_citation_selectors": ["prompt-citation", "markdown-chunking"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-009",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "fastapi_acceptance",
+      "difficulty": "business_applied",
+      "query": "业务验收时，怎么检查\"能说明回答依据\"？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "检查接口返回引用片段。",
+        "检查回答内容与引用对应。",
+        "检索为空时检查降级提示。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": ["fastapi-acceptance"],
+      "expected_knowledge_insufficient": false,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    },
+    {
+      "case_id": "s13-knowledge_operator-ho-010",
+      "persona": "knowledge_operator",
+      "split": "holdout",
+      "group": "fastapi_acceptance",
+      "difficulty": "business_applied",
+      "query": "这个问答接口承诺的可用性 SLA 是多少（例如 99.9%）？",
+      "query_tags": [],
+      "expected_answer_points": [
+        "知识库没有给出 SLA。",
+        "不应编造可用性承诺。"
+      ],
+      "knowledge_points": ["FastAPI"],
+      "acceptable_citation_selectors": [],
+      "expected_knowledge_insufficient": true,
+      "data_scope": "test",
+      "lineage": {
+        "authored_by": "human_authored",
+        "source_authorization_id": "eduagent-rag-demo-derived"
+      }
+    }
+  ]
+}

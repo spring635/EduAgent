@@ -1,0 +1,28 @@
+{
+  "contract_version": "phase6.evidence.v1",
+  "knowledge_base_id": "eduagent-competition-rag-demo",
+  "manifest_version": "competition-rag-v1",
+  "parser_version": "markdown-heading-v2",
+  "sources": [
+    {
+      "source_path": "01-rag-foundations-and-citations.md",
+      "source_version": "competition-rag-v1:01",
+      "source_sha256": "13b47b9e71b0ddf41d2b6dd28c1b6fc42a6d920c0c87204f162ae4d2e1e0d39a"
+    },
+    {
+      "source_path": "02-fastapi-rag-practice.md",
+      "source_version": "competition-rag-v1:02",
+      "source_sha256": "2f9bcf03991b60236504f61aec0f6f75fd167b946aba2fed447018f97502fdc0"
+    },
+    {
+      "source_path": "03-knowledge-base-operations.md",
+      "source_version": "competition-rag-v1:03",
+      "source_sha256": "e8939472718593980fffee6c00317fb4cc92f50a5447adc5558ae2d44005a46d"
+    },
+    {
+      "source_path": "04-evaluation-and-three-persona-acceptance.md",
+      "source_version": "competition-rag-v1:04",
+      "source_sha256": "f8133ba568783267ddb1b2cc5a41dc6685b2b5eacb51bb566c3a1c6a564749cf"
+    }
+  ]
+}

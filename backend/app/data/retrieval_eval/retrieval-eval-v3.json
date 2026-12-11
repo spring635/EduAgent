@@ -1,0 +1,4329 @@
+{
+  "contract_version": "knowledge.retrieval-eval.v1",
+  "dataset_id": "retrieval-eval-v3",
+  "dataset_version": "3",
+  "data_scope": "test",
+  "synthetic": true,
+  "formal_knowledge_quality_evidence": false,
+  "description": "Synthetic, test-scope retrieval-eval-v3. Development inherits every v2 development and consumed holdout case without query or truth changes. The new 30-case holdout is programmatic and single-use, not cryptographically sealed or independently blind.",
+  "source_authorizations": {
+    "eduagent-rag-demo-derived": {
+      "authority": "explicit user authorization in the Stage 6 implementation request",
+      "derivation": "manual synthetic queries and relevance judgments",
+      "source_path": "rag_knowledge_base_demo.md",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "source_sha256": "d332aac920c59d02efb8101654b5ed793c97fd608620a8556f1189f2139aad9d",
+      "allowed_use": "offline development and test evaluation only",
+      "prohibited_claim": "formal knowledge-base quality or competition-scale quality"
+    }
+  },
+  "canonical_selectors": {
+    "rag-boundary": {
+      "chunk_id": "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+      "chunk_version": "46bf1e1cfd622206233509a87844a517bb2878e37bc1894cc00037875c407cf1",
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": [
+        "RAG 知识库问答 Demo 基础",
+        "RAG 基础边界"
+      ],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "content_sha256": "286ae30ce9776d7ce3a9825d7ae46295b6c52e3b306a68f6c17fa485ba8f46ea"
+    },
+    "markdown-chunking": {
+      "chunk_id": "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+      "chunk_version": "8ebfd2ad9c007f3ba7ea60bab67ee29ba4a906d16a4f1f44d22868222468345e",
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": [
+        "RAG 知识库问答 Demo 基础",
+        "Markdown 文档切分"
+      ],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "content_sha256": "f4f5f707307c868316aa04bce9f5dbe2e6d5c296a1a515ec71298def0f090dc4"
+    },
+    "embedding-vector": {
+      "chunk_id": "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+      "chunk_version": "dd28dc21f41f04306040a0dd49d6a6a46f9f8f416a8ba3da0160301c1770b019",
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": [
+        "RAG 知识库问答 Demo 基础",
+        "Embedding 与向量检索"
+      ],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "content_sha256": "f72797684a5ddd633563d78371341d3fa700b889cdaa1388553f36a97442a807"
+    },
+    "prompt-citation": {
+      "chunk_id": "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+      "chunk_version": "ce418dd7783363665a5d8b223ab65a214823d6f698d51c95abc27a59380aea30",
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": [
+        "RAG 知识库问答 Demo 基础",
+        "Prompt 组装与引用"
+      ],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "content_sha256": "8e7be20ae4b0f58a1cdd910fd855ca2bbd54efe05473e5202b0eda1d5897b523"
+    },
+    "fastapi-acceptance": {
+      "chunk_id": "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+      "chunk_version": "f1362c494730382b014bc5d9f38dbd77e1546a6e0df425383306b5f354a0420d",
+      "source_path": "rag_knowledge_base_demo.md",
+      "heading_path": [
+        "RAG 知识库问答 Demo 基础",
+        "FastAPI 问答接口验收"
+      ],
+      "occurrence_index": 1,
+      "parser_version": "markdown-heading-v2",
+      "source_version": "rag-knowledge-base-demo-v1",
+      "content_sha256": "e19299eab2830e527a2c28376fe40ae2fd3c0ff9c5881fbfafdfb100543ba4e9"
+    }
+  },
+  "field_semantics": {
+    "canonical_selector_ids": "Foreign keys into canonical_selectors; an empty list is required for no-answer cases.",
+    "relevance_judgments": "Integer relevance grades use 3=direct, 2=supporting, 1=background, 0=not relevant.",
+    "required_points": "Evaluation truth used only after retrieval to judge expected evidence dimensions; it is never supplied to baseline or candidate retrieval.",
+    "query_tags": "Only these public tags, when present, may be supplied to the frozen keyword baseline; relevance selectors and required points must not leak into its pre-filter.",
+    "lineage": "Audit metadata only. It is not loaded into EvaluationQuery and is never supplied to a candidate.",
+    "candidate_input": "The candidate receives only case_id, query and query_tags. Required points, relevance, expected outcomes, lineage and novelty audit fields remain evaluator-only.",
+    "case_id": "Stable opaque identifier derived in a separate SHA-256 namespace; it contains no split, group or answerability label."
+  },
+  "cases": [
+    {
+      "case_id": "v3-case-b9df012d3180f75a",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "产出内容漏掉有要求的概念时，审核结果应该如何呈现覆盖缺口？",
+      "query_tags": [],
+      "required_points": [
+        "关键知识点",
+        "审核报告",
+        "知识覆盖率",
+        "缺失点"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-f9c1475746d34470",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f9c1475746d34470"
+      }
+    },
+    {
+      "case_id": "v3-case-8d202a3974c3ee67",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "Embedding 可以怎样支持相似度检索？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-78cf1b63ae9345ce",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-78cf1b63ae9345ce"
+      }
+    },
+    {
+      "case_id": "v3-case-579a239afb6ae04a",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "层级标题切段产生的定位字段，如何配合语义检索的 Top-K 记录？",
+      "query_tags": [],
+      "required_points": [
+        "标题",
+        "文件路径",
+        "Top-K",
+        "召回片段"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-1f12b8f1c9a07e46",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-1f12b8f1c9a07e46"
+      }
+    },
+    {
+      "case_id": "v3-case-3f7bd48b60953d04",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "为某一课时准备参考内容时，怎样避免把别的学习目标的材料混进来？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "章节知识点",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-a879d1c363510d85",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-a879d1c363510d85"
+      }
+    },
+    {
+      "case_id": "v3-case-8f395896c4935619",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "一个问答请求从接收问题、检索材料到返回有依据答案，要经过哪些步骤？",
+      "query_tags": [],
+      "required_points": [
+        "用户问题",
+        "知识检索",
+        "上下文",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 2
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-f7be20f1e21d77a1",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f7be20f1e21d77a1"
+      }
+    },
+    {
+      "case_id": "v3-case-0ab5558cfc055ed2",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "如何把文本变成数字表示，再按含义相近程度找到资料？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-a58f53ac5d9ed9b9",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-a58f53ac5d9ed9b9"
+      }
+    },
+    {
+      "case_id": "v3-case-899bd62b5bff6c37",
+      "split": "holdout",
+      "group": "exact_term",
+      "query": "术语核对：RAG 的全称是什么，查到的相关片段又作为何物交给模型？",
+      "query_tags": [],
+      "required_points": [
+        "检索增强生成",
+        "相关片段",
+        "上下文"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-exact-01"
+      }
+    },
+    {
+      "case_id": "v3-case-a097c0393eb4873a",
+      "split": "holdout",
+      "group": "exact_term",
+      "query": "成熟版相似度检索与当前轻量验证链路分别采用哪些机制？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "向量库",
+        "关键词检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-exact-03"
+      }
+    },
+    {
+      "case_id": "v3-case-055191e2e0fb9abb",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`knowledge_insufficient=true` 时，citation 列表为什么应该为空而非伪造？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "伪造引用"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-869ea426d2da9b7b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-869ea426d2da9b7b"
+      }
+    },
+    {
+      "case_id": "v3-case-75ac3eb4aae1ce24",
+      "split": "holdout",
+      "group": "exact_term",
+      "query": "知识覆盖率下降时，审核报告还应列出什么并说明何种依据缺失？",
+      "query_tags": [],
+      "required_points": [
+        "知识覆盖率",
+        "审核报告",
+        "缺失点",
+        "检索依据"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-exact-05"
+      }
+    },
+    {
+      "case_id": "v3-case-70dd8bae1571b81e",
+      "split": "development",
+      "group": "exact_term",
+      "query": "Embedding 与向量检索在成熟版中承担什么作用？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-d9596e8ab81aed0d",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-d9596e8ab81aed0d"
+      }
+    },
+    {
+      "case_id": "v3-case-8c0f0b66173307ad",
+      "split": "development",
+      "group": "no_answer",
+      "query": "超导量子比特的退相干时间怎样测量？",
+      "query_tags": [],
+      "required_points": [
+        "超导量子比特",
+        "退相干时间"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-95df066501d52538",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-95df066501d52538"
+      }
+    },
+    {
+      "case_id": "v3-case-7843d65ee9e5d2e9",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "问答前先查资料与接口返回出处这两项约束如何共同减少无根据生成？",
+      "query_tags": [],
+      "required_points": [
+        "知识检索",
+        "回答依据",
+        "具体来源",
+        "幻觉风险"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-4fbc58f35d228b6b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-4fbc58f35d228b6b"
+      }
+    },
+    {
+      "case_id": "v3-case-73f20be18f4eb42b",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "知识库不支持问题时，从召回层状态到 API 用户响应要传递哪些信号？",
+      "query_tags": [],
+      "required_points": [
+        "知识库不足",
+        "knowledge_insufficient",
+        "降级提示"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-81e0001c3c505e40",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-81e0001c3c505e40"
+      }
+    },
+    {
+      "case_id": "v3-case-3fc890f7ac244adc",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "端到端问答怎样将检索到的上下文、回答内容和来源说明串联起来？",
+      "query_tags": [],
+      "required_points": [
+        "知识检索",
+        "上下文",
+        "返回回答",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-12ea3b83e81ef305",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-12ea3b83e81ef305"
+      }
+    },
+    {
+      "case_id": "v3-case-009d2980f5bda7e3",
+      "split": "holdout",
+      "group": "no_answer",
+      "query": "十年期国债到期收益率与久期如何联动？",
+      "query_tags": [],
+      "required_points": [
+        "十年期国债",
+        "到期收益率",
+        "久期"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored as a clearly unsupported-domain control",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-noanswer-04"
+      }
+    },
+    {
+      "case_id": "v3-case-444d25693e9f0707",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "如何验收资料型问答服务在没有检索结果时不会装作有答案？",
+      "query_tags": [],
+      "required_points": [
+        "检索为空",
+        "降级提示"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-a6c5880a4c4c08af",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-a6c5880a4c4c08af"
+      }
+    },
+    {
+      "case_id": "v3-case-98d5ff9aec88a06d",
+      "split": "holdout",
+      "group": "exact_term",
+      "query": "FastAPI 问答验收要求在检索为空时返回哪类明确反馈？",
+      "query_tags": [],
+      "required_points": [
+        "知识检索",
+        "检索为空",
+        "降级提示"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-exact-06"
+      }
+    },
+    {
+      "case_id": "v3-case-4b825ee5a91c745f",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "FastAPI 接口收到用户问题后要执行哪些步骤？",
+      "query_tags": [],
+      "required_points": [
+        "后端接口",
+        "用户问题",
+        "知识检索"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-7c4381c3b2154f3b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-7c4381c3b2154f3b"
+      }
+    },
+    {
+      "case_id": "v3-case-d264ed2c27e03a78",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`Prompt` 的 evidence set 为空且涉及关键知识点时，审核字段如何变化？",
+      "query_tags": [],
+      "required_points": [
+        "Prompt",
+        "关键知识点",
+        "知识覆盖率",
+        "缺失点"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-2590154657ee42ef",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-2590154657ee42ef"
+      }
+    },
+    {
+      "case_id": "v3-case-004f4663fd52d8e6",
+      "split": "holdout",
+      "group": "cross_chapter",
+      "query": "本章证据进入生成上下文后，服务验收如何同时核对筛选条件、引用和回答根据？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "检索片段",
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-cross-05"
+      }
+    },
+    {
+      "case_id": "v3-case-69899beb3e2750c9",
+      "split": "holdout",
+      "group": "cross_chapter",
+      "query": "从章节切片建立身份到相似度召回，怎样同时记录原文定位和检索清单？",
+      "query_tags": [],
+      "required_points": [
+        "文件路径",
+        "片段序号",
+        "Top-K",
+        "召回片段"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-cross-02"
+      }
+    },
+    {
+      "case_id": "v3-case-8036be710d551267",
+      "split": "development",
+      "group": "no_answer",
+      "query": "近体诗的平仄和押韵规则是什么？",
+      "query_tags": [],
+      "required_points": [
+        "近体诗",
+        "平仄",
+        "押韵"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-00c33fac405e034d",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-00c33fac405e034d"
+      }
+    },
+    {
+      "case_id": "v3-case-fa8f6345f342be31",
+      "split": "holdout",
+      "group": "code_symbol",
+      "query": "`FastAPI` handler 的最小闭环由 question、retrieval、context、answer 哪些动作组成？",
+      "query_tags": [],
+      "required_points": [
+        "用户问题",
+        "知识检索",
+        "上下文",
+        "回答"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-code-05"
+      }
+    },
+    {
+      "case_id": "v3-case-ed5df58ef9dff256",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "资料没有覆盖问题时，系统应承认缺少依据还是编一个看似合理的出处？",
+      "query_tags": [],
+      "required_points": [
+        "知识库不足",
+        "伪造引用"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-bbce385cc465e794",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-bbce385cc465e794"
+      }
+    },
+    {
+      "case_id": "v3-case-95d853fd19e1d2ec",
+      "split": "development",
+      "group": "no_answer",
+      "query": "明天上海浦东的逐小时降雨概率是多少？",
+      "query_tags": [],
+      "required_points": [
+        "上海天气",
+        "降雨概率"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-406734784556df74",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-406734784556df74"
+      }
+    },
+    {
+      "case_id": "v3-case-b55a1e51af701982",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "课件里的 chunk 身份与问答响应里的 citation 如何共同指回原文？",
+      "query_tags": [],
+      "required_points": [
+        "课件",
+        "chunk id",
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-f8516b58f156132f",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f8516b58f156132f"
+      }
+    },
+    {
+      "case_id": "v3-case-c5bbb43d4086655d",
+      "split": "development",
+      "group": "no_answer",
+      "query": "卫星轨道转移的霍曼转移燃料消耗如何计算？",
+      "query_tags": [],
+      "required_points": [
+        "卫星轨道转移",
+        "霍曼转移",
+        "燃料消耗"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-61a73cffabe56e3e",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-61a73cffabe56e3e"
+      }
+    },
+    {
+      "case_id": "v3-case-8877546caa78e9fc",
+      "split": "holdout",
+      "group": "cross_chapter",
+      "query": "资料库没有答案时，检索层与 HTTP 服务应怎样共同做到不造来源且明确告知降级？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "伪造引用",
+        "检索为空",
+        "降级提示"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-cross-03"
+      }
+    },
+    {
+      "case_id": "v3-case-8260fb4e084f10ce",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`Top-K` 召回审计需记录哪些字段？",
+      "query_tags": [],
+      "required_points": [
+        "Top-K",
+        "知识标签",
+        "召回片段"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-1bcdd076f609d410",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-1bcdd076f609d410"
+      }
+    },
+    {
+      "case_id": "v3-case-1e820f87576cdd4a",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`Top-K` 记录分别包括哪些召回片段、知识标签与缺失点？",
+      "query_tags": [],
+      "required_points": [
+        "Top-K",
+        "召回片段",
+        "知识标签",
+        "缺失点"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-4e16006d90535f57",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-4e16006d90535f57"
+      }
+    },
+    {
+      "case_id": "v3-case-ee2e9f5ff950a03d",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`knowledge_insufficient` 被触发后，响应为什么不能生成虚假出处？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "伪造引用"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-c34fa205ea18574f",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-c34fa205ea18574f"
+      }
+    },
+    {
+      "case_id": "v3-case-7cdca605d966cf0b",
+      "split": "holdout",
+      "group": "cross_chapter",
+      "query": "教学产物引用某个切片后，问答接口如何继续把同一证据和回答根据交给用户？",
+      "query_tags": [],
+      "required_points": [
+        "chunk id",
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-cross-04"
+      }
+    },
+    {
+      "case_id": "v3-case-839a7c5f723023a2",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "把一篇有层级标题的长资料拆成可定位的小段时，应保存哪些定位信息？",
+      "query_tags": [],
+      "required_points": [
+        "标题",
+        "文件路径",
+        "片段序号"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-f52010a1e63cf3ec",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f52010a1e63cf3ec"
+      }
+    },
+    {
+      "case_id": "v3-case-f795061684662f06",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "生成产物中的切片身份，如何延伸为问答返回中的可核验回答依据？",
+      "query_tags": [],
+      "required_points": [
+        "chunk id",
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-fbef4d24f015bd98",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-fbef4d24f015bd98"
+      }
+    },
+    {
+      "case_id": "v3-case-fb2987b65f9b05f1",
+      "split": "holdout",
+      "group": "semantic_paraphrase",
+      "query": "必讲概念没有任何资料佐证，质检结果应如何暴露这块空白？",
+      "query_tags": [],
+      "required_points": [
+        "审核报告",
+        "知识覆盖率",
+        "缺失点"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-semantic-05"
+      }
+    },
+    {
+      "case_id": "v3-case-c618559978fb0baf",
+      "split": "holdout",
+      "group": "no_answer",
+      "query": "蝴蝶兰根腐后更换植料的消毒配比是多少？",
+      "query_tags": [],
+      "required_points": [
+        "蝴蝶兰",
+        "根腐",
+        "植料",
+        "消毒配比"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored as a clearly unsupported-domain control",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-noanswer-03"
+      }
+    },
+    {
+      "case_id": "v3-case-5c21837c424ba4bc",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "Top-K 召回需要记录什么？",
+      "query_tags": [],
+      "required_points": [
+        "Top-K",
+        "召回片段"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-a84335490774f63b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-a84335490774f63b"
+      }
+    },
+    {
+      "case_id": "v3-case-4df9c64bedb744de",
+      "split": "holdout",
+      "group": "code_symbol",
+      "query": "`Prompt` 中的 evidence 应依据哪些学习维度进行准入？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "章节知识点",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-code-06"
+      }
+    },
+    {
+      "case_id": "v3-case-98e85c88c66111a4",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "knowledge_insufficient 不能被什么行为替代？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "伪造引用"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-b96232de51f4ac9c",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-b96232de51f4ac9c"
+      }
+    },
+    {
+      "case_id": "v3-case-b68b716f4914a0c7",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "若资料未涵盖必讲概念，内容审查应怎样标注而不是默许通过？",
+      "query_tags": [],
+      "required_points": [
+        "关键知识点",
+        "审核报告",
+        "知识覆盖率",
+        "缺失点"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-f3eb3ae9b82395ad",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f3eb3ae9b82395ad"
+      }
+    },
+    {
+      "case_id": "v3-case-4bed18d610e81e97",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "Prompt 中应放入哪些检索片段？",
+      "query_tags": [],
+      "required_points": [
+        "Prompt",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-87532065d2af0503",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-87532065d2af0503"
+      }
+    },
+    {
+      "case_id": "v3-case-79656becb42ca9b5",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`Embedding` 与 `vector store` 配合时依据什么找到相近内容？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "向量库",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-0ef0a233d0b8eefa",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-0ef0a233d0b8eefa"
+      }
+    },
+    {
+      "case_id": "v3-case-72e567afb849cb26",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "当向量召回没有依据时，后端接口该如何把不足状态明确告知用户？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "知识库不足",
+        "降级提示"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-7decd656d67beea3",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-7decd656d67beea3"
+      }
+    },
+    {
+      "case_id": "v3-case-5e9b6db6a3a3b6ea",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "没有召回依据时，检索层和接口响应层分别应怎样处理？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "降级提示"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-0c90d0b1f5bb36b7",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-0c90d0b1f5bb36b7"
+      }
+    },
+    {
+      "case_id": "v3-case-fa5a85fb140c2cd5",
+      "split": "development",
+      "group": "exact_term",
+      "query": "审核报告发现关键知识点缺少检索依据时应记录什么？",
+      "query_tags": [],
+      "required_points": [
+        "审核报告",
+        "知识覆盖率",
+        "缺失点"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-5681fc102b7057ec",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-5681fc102b7057ec"
+      }
+    },
+    {
+      "case_id": "v3-case-58c250f73f07831c",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "即使用户没有使用资料里的原词，系统怎样按照含义接近程度找到对应内容？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-98bd292b710bec9f",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-98bd292b710bec9f"
+      }
+    },
+    {
+      "case_id": "v3-case-96b7f72d5d1270a4",
+      "split": "development",
+      "group": "exact_term",
+      "query": "课程实操与测评内容引用 Prompt 上下文时应围绕哪些资料展开？",
+      "query_tags": [],
+      "required_points": [
+        "实操任务",
+        "测评题",
+        "Prompt",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-c8827f7f674fc9a5",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-c8827f7f674fc9a5"
+      }
+    },
+    {
+      "case_id": "v3-case-aa7d26360b1b4b6a",
+      "split": "holdout",
+      "group": "no_answer",
+      "query": "钢筋混凝土梁的抗剪箍筋间距怎样验算？",
+      "query_tags": [],
+      "required_points": [
+        "钢筋混凝土梁",
+        "抗剪箍筋",
+        "间距",
+        "验算"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored as a clearly unsupported-domain control",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-noanswer-06"
+      }
+    },
+    {
+      "case_id": "v3-case-525b9d68da32914e",
+      "split": "development",
+      "group": "no_answer",
+      "query": "番茄炒蛋应该先炒蛋还是先炒番茄？",
+      "query_tags": [],
+      "required_points": [
+        "番茄炒蛋",
+        "烹饪步骤"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-2e0afb7799b34aff",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-2e0afb7799b34aff"
+      }
+    },
+    {
+      "case_id": "v3-case-d2933638f11efbf3",
+      "split": "development",
+      "group": "no_answer",
+      "query": "未来三天北京朝阳区的空气质量指数是多少？",
+      "query_tags": [],
+      "required_points": [
+        "北京朝阳区",
+        "空气质量指数"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-f67c506426e8d87c",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f67c506426e8d87c"
+      }
+    },
+    {
+      "case_id": "v3-case-c154acf104687a2e",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "从知识库找资料到把资料交给模型生成内容，完整链路有哪些边界？",
+      "query_tags": [],
+      "required_points": [
+        "检索相关片段",
+        "上下文",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-d0547447b7570e4d",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-d0547447b7570e4d"
+      }
+    },
+    {
+      "case_id": "v3-case-6dfad2b6d5e9a2a9",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "把长篇分层资料变成若干可定位单元时，哪些元信息可恢复其原文位置？",
+      "query_tags": [],
+      "required_points": [
+        "正文结构",
+        "文件路径",
+        "片段序号",
+        "标题"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-420416b87cfafb6c",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-420416b87cfafb6c"
+      }
+    },
+    {
+      "case_id": "v3-case-4ab3ed822a4881e1",
+      "split": "development",
+      "group": "no_answer",
+      "query": "劳动仲裁申请时效如何计算？",
+      "query_tags": [],
+      "required_points": [
+        "劳动仲裁",
+        "申请时效"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-226a45f63b3858f1",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-226a45f63b3858f1"
+      }
+    },
+    {
+      "case_id": "v3-case-9a0c1a478d5d3cd5",
+      "split": "development",
+      "group": "no_answer",
+      "query": "家用咖啡机如何调节萃取压力？",
+      "query_tags": [],
+      "required_points": [
+        "咖啡机",
+        "萃取压力"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-185e5b6cdf286950",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-185e5b6cdf286950"
+      }
+    },
+    {
+      "case_id": "v3-case-b4eba55edf33f9ef",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "两段文字用词不同但意思接近时，哪种检索机制可以把它们匹配起来？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-5cb35d281e2adc24",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-5cb35d281e2adc24"
+      }
+    },
+    {
+      "case_id": "v3-case-4a06b7f55c7c1cd0",
+      "split": "holdout",
+      "group": "semantic_paraphrase",
+      "query": "长文按章节层级拆成小段后，哪些记录能让人准确回到原处？",
+      "query_tags": [],
+      "required_points": [
+        "文件路径",
+        "片段序号",
+        "标题",
+        "摘要"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-semantic-02"
+      }
+    },
+    {
+      "case_id": "v3-case-c5cb017475e0bb92",
+      "split": "holdout",
+      "group": "semantic_paraphrase",
+      "query": "给一节课挑参考资料时，怎样防止无关章节内容混入生成上下文？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "章节知识点",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-semantic-04"
+      }
+    },
+    {
+      "case_id": "v3-case-0f0670eb84dcda82",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`chunk_id` 如何把课件、测评题和审核报告关联回原始切片？",
+      "query_tags": [],
+      "required_points": [
+        "chunk id",
+        "课件",
+        "测评题",
+        "审核报告"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-f71d04edc5c6f910",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f71d04edc5c6f910"
+      }
+    },
+    {
+      "case_id": "v3-case-8c495f0e3d918a11",
+      "split": "holdout",
+      "group": "semantic_paraphrase",
+      "query": "让生成器先阅读查到的材料再开口，主要是在控制哪一种可靠性风险并留下什么线索？",
+      "query_tags": [],
+      "required_points": [
+        "幻觉风险",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-semantic-01"
+      }
+    },
+    {
+      "case_id": "v3-case-6e18148e7b767e0f",
+      "split": "development",
+      "group": "no_answer",
+      "query": "宋代市舶司的主要职能有哪些？",
+      "query_tags": [],
+      "required_points": [
+        "宋代市舶司",
+        "主要职能"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-50b7b9c43e110ab1",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-50b7b9c43e110ab1"
+      }
+    },
+    {
+      "case_id": "v3-case-57b4f2e62d512a7c",
+      "split": "development",
+      "group": "exact_term",
+      "query": "RAG 的生成步骤为什么必须使用知识库返回的上下文？",
+      "query_tags": [],
+      "required_points": [
+        "RAG",
+        "知识库",
+        "上下文"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-7636e7678679e529",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-7636e7678679e529"
+      }
+    },
+    {
+      "case_id": "v3-case-9ae19f0504a9e2ec",
+      "split": "holdout",
+      "group": "code_symbol",
+      "query": "`knowledge_insufficient` 表明资料状态时，为什么不得补造 citation？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "伪造引用"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-code-02"
+      }
+    },
+    {
+      "case_id": "v3-case-556a55d9d6de1c72",
+      "split": "development",
+      "group": "exact_term",
+      "query": "Markdown 知识文件按标题切分时，建议记录哪些定位字段与摘要信息？",
+      "query_tags": [],
+      "required_points": [
+        "Markdown",
+        "切分",
+        "文件路径",
+        "片段序号",
+        "标题",
+        "摘要"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-e630b5de5c852aef",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-e630b5de5c852aef"
+      }
+    },
+    {
+      "case_id": "v3-case-f16a0c2bfd92669b",
+      "split": "development",
+      "group": "exact_term",
+      "query": "按二级或三级标题生成 chunk 时需同步保存哪些定位信息？",
+      "query_tags": [],
+      "required_points": [
+        "二级",
+        "三级",
+        "文件路径",
+        "片段序号"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-07dce810d2e07b7b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-07dce810d2e07b7b"
+      }
+    },
+    {
+      "case_id": "v3-case-c07f62f2ce1227fe",
+      "split": "development",
+      "group": "exact_term",
+      "query": "RAG Demo 的 HTTP 后端在检索为空时需要返回哪类提示？",
+      "query_tags": [],
+      "required_points": [
+        "后端接口",
+        "检索为空",
+        "降级提示"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-c5849538ba32cdd1",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-c5849538ba32cdd1"
+      }
+    },
+    {
+      "case_id": "v3-case-500263bcb6f56af3",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "章节化文档拆开后，系统靠什么描述每个小段来自哪里、排在第几段？",
+      "query_tags": [],
+      "required_points": [
+        "文件路径",
+        "片段序号",
+        "标题"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-3e4d4bd43dc68e15",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-3e4d4bd43dc68e15"
+      }
+    },
+    {
+      "case_id": "v3-case-38573365877ad421",
+      "split": "holdout",
+      "group": "cross_chapter",
+      "query": "为降低自由生成风险，资料查回后还要怎样围绕本节目标筛选再交给模型？",
+      "query_tags": [],
+      "required_points": [
+        "幻觉风险",
+        "相关片段",
+        "学习目标",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 2
+        },
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-cross-01"
+      }
+    },
+    {
+      "case_id": "v3-case-7db957187ab822b9",
+      "split": "holdout",
+      "group": "exact_term",
+      "query": "结构化 Markdown 知识文件要求保留领域、难度之外的哪些组成？",
+      "query_tags": [],
+      "required_points": [
+        "标题",
+        "领域",
+        "难度",
+        "知识点",
+        "正文结构"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-exact-02"
+      }
+    },
+    {
+      "case_id": "v3-case-c1180066fd131979",
+      "split": "development",
+      "group": "exact_term",
+      "query": "knowledge_insufficient 应在什么情况下输出？",
+      "query_tags": [],
+      "required_points": [
+        "knowledge_insufficient",
+        "知识库不足"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-f76340fcae309b83",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-f76340fcae309b83"
+      }
+    },
+    {
+      "case_id": "v3-case-22a8e5c68d1c6fed",
+      "split": "development",
+      "group": "exact_term",
+      "query": "Prompt 组装为何只能采用符合章节知识点的检索片段？",
+      "query_tags": [],
+      "required_points": [
+        "Prompt",
+        "章节知识点",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-099d018ea003981d",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-099d018ea003981d"
+      }
+    },
+    {
+      "case_id": "v3-case-260cb9ec6a2f778f",
+      "split": "development",
+      "group": "exact_term",
+      "query": "RAG 指什么，为什么能够降低幻觉风险？",
+      "query_tags": [],
+      "required_points": [
+        "RAG",
+        "幻觉风险",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-2e018ba82b1a26d5",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-2e018ba82b1a26d5"
+      }
+    },
+    {
+      "case_id": "v3-case-fa8c16cdb248fce2",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "检索到知识片段后，怎样把它作为上下文限制课程生成并保留来源？",
+      "query_tags": [],
+      "required_points": [
+        "检索相关片段",
+        "上下文",
+        "课程内容",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-ff7c5b3eec658d5d",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-ff7c5b3eec658d5d"
+      }
+    },
+    {
+      "case_id": "v3-case-cb0541db8e16c7e9",
+      "split": "development",
+      "group": "exact_term",
+      "query": "成熟版本的 Embedding 与向量库如何完成资料召回？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "向量库",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-89c35324f96bafaf",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-89c35324f96bafaf"
+      }
+    },
+    {
+      "case_id": "v3-case-6a23f90e542b51c4",
+      "split": "development",
+      "group": "no_answer",
+      "query": "下周深圳南山区的潮汐时间表是什么？",
+      "query_tags": [],
+      "required_points": [
+        "深圳南山区",
+        "潮汐时间表"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-236d231f0e668869",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-236d231f0e668869"
+      }
+    },
+    {
+      "case_id": "v3-case-88d22dc9134a9d3b",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "怎样让模型给出的关键结论都能回到原始资料，而不是自由发挥？",
+      "query_tags": [],
+      "required_points": [
+        "幻觉风险",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-a7c2168a373afdab",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-a7c2168a373afdab"
+      }
+    },
+    {
+      "case_id": "v3-case-66550f8286da985f",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`chunk_id` 与 `source_path`、片段序号分别解决哪类追溯问题？",
+      "query_tags": [],
+      "required_points": [
+        "chunk id",
+        "文件路径",
+        "片段序号"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-c6f0ca1b9e6c22d5",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-c6f0ca1b9e6c22d5"
+      }
+    },
+    {
+      "case_id": "v3-case-ede0d46b8a68d4c8",
+      "split": "development",
+      "group": "exact_term",
+      "query": "当前关键词链路升级到 Embedding 检索后应继续审计哪些召回字段？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "关键词检索",
+        "Top-K",
+        "知识标签"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-c3a61cff14e69099",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-c3a61cff14e69099"
+      }
+    },
+    {
+      "case_id": "v3-case-00938a8f4a4e91d9",
+      "split": "development",
+      "group": "exact_term",
+      "query": "FastAPI 问答接口验收至少检查哪些环节？",
+      "query_tags": [],
+      "required_points": [
+        "后端接口",
+        "知识检索",
+        "返回回答"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-0b6e352315aa95a8",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-0b6e352315aa95a8"
+      }
+    },
+    {
+      "case_id": "v3-case-5fbc6c6a65b34317",
+      "split": "development",
+      "group": "no_answer",
+      "query": "CRISPR-Cas9 脱靶效应怎样评估？",
+      "query_tags": [],
+      "required_points": [
+        "CRISPR-Cas9",
+        "脱靶效应"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-3e824cf8db774039",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-3e824cf8db774039"
+      }
+    },
+    {
+      "case_id": "v3-case-5ce86f38cb637bd3",
+      "split": "development",
+      "group": "no_answer",
+      "query": "单细胞 RNA 测序的批次效应怎样校正？",
+      "query_tags": [],
+      "required_points": [
+        "单细胞 RNA 测序",
+        "批次效应"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-c083215bb1598783",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-c083215bb1598783"
+      }
+    },
+    {
+      "case_id": "v3-case-a0677aafb6203bac",
+      "split": "holdout",
+      "group": "exact_term",
+      "query": "Prompt 上下文筛选必须同时贴合哪两个教学约束？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "章节知识点"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-exact-04"
+      }
+    },
+    {
+      "case_id": "v3-case-43eead1cd3a1e193",
+      "split": "holdout",
+      "group": "no_answer",
+      "query": "锂电池包液冷板的流道压降应按什么工况计算？",
+      "query_tags": [],
+      "required_points": [
+        "锂电池包",
+        "液冷板",
+        "流道压降"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored as a clearly unsupported-domain control",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-noanswer-02"
+      }
+    },
+    {
+      "case_id": "v3-case-990cd5ccefaebb28",
+      "split": "holdout",
+      "group": "code_symbol",
+      "query": "`Top-K` 审计条目要同时包含哪些召回与覆盖信息？",
+      "query_tags": [],
+      "required_points": [
+        "Top-K",
+        "召回片段",
+        "知识标签",
+        "缺失点"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-code-03"
+      }
+    },
+    {
+      "case_id": "v3-case-4530440df5b3edf6",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "知识库片段进入模型前后，怎样先按学习目标和章节知识点筛选检索片段，再用上下文约束生成并保住可追溯来源？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "章节知识点",
+        "检索片段",
+        "上下文",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-554120517376d9e9",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-554120517376d9e9"
+      }
+    },
+    {
+      "case_id": "v3-case-72cbe9200825145a",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "生成某节教学材料前，如何只挑选与本节目标相符的证据？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "章节知识点",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-4ca7aec13749afc6",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-4ca7aec13749afc6"
+      }
+    },
+    {
+      "case_id": "v3-case-df8e50a360e1a403",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "怎样把模型的自由发挥压缩到已有资料范围，并给关键结论留下可回溯线索？",
+      "query_tags": [],
+      "required_points": [
+        "幻觉风险",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-be68ca0df175d6b6",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-be68ca0df175d6b6"
+      }
+    },
+    {
+      "case_id": "v3-case-be50a17aa7094857",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`query -> retrieval -> context -> answer` 在 FastAPI 验收中对应哪些处理环节？",
+      "query_tags": [],
+      "required_points": [
+        "用户问题",
+        "知识检索",
+        "上下文",
+        "回答"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-b186c639231498f6",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-b186c639231498f6"
+      }
+    },
+    {
+      "case_id": "v3-case-e616394e84e1019e",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "从选取章节相关资料到审核知识覆盖，缺少依据的知识点怎样贯穿记录？",
+      "query_tags": [],
+      "required_points": [
+        "章节知识点",
+        "检索片段",
+        "知识覆盖率",
+        "缺失点",
+        "knowledge_insufficient"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation",
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-bd072ef08b4242e3",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-bd072ef08b4242e3"
+      }
+    },
+    {
+      "case_id": "v3-case-94c2d95e99654d18",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "课件、测评题和审核报告怎样共同维持可追溯的引用链？",
+      "query_tags": [],
+      "required_points": [
+        "课件",
+        "测评题",
+        "审核报告",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-a55f65e9f23222e9",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-a55f65e9f23222e9"
+      }
+    },
+    {
+      "case_id": "v3-case-047e509c982fbce5",
+      "split": "development",
+      "group": "exact_term",
+      "query": "FastAPI 知识问答接口验收时，引用片段和回答依据怎样检查？",
+      "query_tags": [],
+      "required_points": [
+        "后端接口",
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-d75b112550c2eea0",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-d75b112550c2eea0"
+      }
+    },
+    {
+      "case_id": "v3-case-b01a36517e807574",
+      "split": "holdout",
+      "group": "semantic_paraphrase",
+      "query": "用户换了一套说法但含义相近，系统靠什么数值表示和比对方式找回材料？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-semantic-03"
+      }
+    },
+    {
+      "case_id": "v3-case-91bf2609dd5d1767",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "资料问答接口怎样证明回答来自查到的片段而非接口自说自话？",
+      "query_tags": [],
+      "required_points": [
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-ee482735d7e42da0",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-ee482735d7e42da0"
+      }
+    },
+    {
+      "case_id": "v3-case-16251347362de9e2",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "生成课件时为什么要保留 chunk_id？",
+      "query_tags": [],
+      "required_points": [
+        "chunk id",
+        "课件"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-b1e7345803a1cb62",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-b1e7345803a1cb62"
+      }
+    },
+    {
+      "case_id": "v3-case-e231c44b5a1fe883",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "怎样同时保证切片可定位，并让接口把引用依据返回给用户？",
+      "query_tags": [],
+      "required_points": [
+        "chunk id",
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 2
+        },
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-df5f399a97fb6ca7",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-df5f399a97fb6ca7"
+      }
+    },
+    {
+      "case_id": "v3-case-2b08077c7059204d",
+      "split": "development",
+      "group": "exact_term",
+      "query": "知识覆盖率与缺失点在审核报告里如何体现无检索依据的概念？",
+      "query_tags": [],
+      "required_points": [
+        "知识覆盖率",
+        "缺失点",
+        "审核报告",
+        "检索依据"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-446de2d1d3a77854",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-446de2d1d3a77854"
+      }
+    },
+    {
+      "case_id": "v3-case-8be8e52fea461abc",
+      "split": "development",
+      "group": "no_answer",
+      "query": "个人所得税专项附加扣除如何申报？",
+      "query_tags": [],
+      "required_points": [
+        "个人所得税",
+        "专项附加扣除",
+        "申报"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-e5b80aa1dc0ca2a4",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-e5b80aa1dc0ca2a4"
+      }
+    },
+    {
+      "case_id": "v3-case-875158dc2fc012a9",
+      "split": "holdout",
+      "group": "semantic_paraphrase",
+      "query": "接口不只交付结论，还要让调用方看出材料出处；验收时该查什么？",
+      "query_tags": [],
+      "required_points": [
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-semantic-06"
+      }
+    },
+    {
+      "case_id": "v3-case-9321d530e233e749",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "给生成模型准备上下文时，怎样避免塞入与本章目标无关的材料？",
+      "query_tags": [],
+      "required_points": [
+        "学习目标",
+        "章节知识点",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-82cf94b3924a735b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-82cf94b3924a735b"
+      }
+    },
+    {
+      "case_id": "v3-case-e932604eb6c984dc",
+      "split": "development",
+      "group": "exact_term",
+      "query": "Prompt 组装与引用应遵守什么边界？",
+      "query_tags": [],
+      "required_points": [
+        "Prompt",
+        "检索片段",
+        "学习目标"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-94b8dffa43b83346",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-94b8dffa43b83346"
+      }
+    },
+    {
+      "case_id": "v3-case-7594b26cddb41b73",
+      "split": "development",
+      "group": "no_answer",
+      "query": "甲骨文中商代祭祀用语怎样释读？",
+      "query_tags": [],
+      "required_points": [
+        "甲骨文",
+        "商代祭祀",
+        "释读"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-37d20ba1b5fd0658",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-37d20ba1b5fd0658"
+      }
+    },
+    {
+      "case_id": "v3-case-7dbf29bb269cbcee",
+      "split": "holdout",
+      "group": "code_symbol",
+      "query": "`chunk id` 应怎样随课件产物保存以回指原切片？",
+      "query_tags": [],
+      "required_points": [
+        "chunk id",
+        "课件"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-code-01"
+      }
+    },
+    {
+      "case_id": "v3-case-ef9a9b0d30bf720c",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "从 Markdown 标题切片到向量相似度召回，需要保留哪些定位与检索记录？",
+      "query_tags": [],
+      "required_points": [
+        "标题",
+        "片段序号",
+        "相似度检索",
+        "Top-K"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-7669a2b615bcc8b1",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-7669a2b615bcc8b1"
+      }
+    },
+    {
+      "case_id": "v3-case-bf019a8be162ee6a",
+      "split": "holdout",
+      "group": "no_answer",
+      "query": "亚马孙河洪水季支流航道水深通常怎样变化？",
+      "query_tags": [],
+      "required_points": [
+        "亚马孙河",
+        "洪水季",
+        "支流航道",
+        "水深"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored as a clearly unsupported-domain control",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-noanswer-05"
+      }
+    },
+    {
+      "case_id": "v3-case-da2371b829ae1760",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`Prompt.context` 只允许放本章相关 evidence，这个约束如何审查？",
+      "query_tags": [],
+      "required_points": [
+        "Prompt",
+        "章节知识点",
+        "检索片段"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-17d3780b45a8aa1b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-17d3780b45a8aa1b"
+      }
+    },
+    {
+      "case_id": "v3-case-dfbe1927531271db",
+      "split": "development",
+      "group": "no_answer",
+      "query": "全基因组测序如何进行变异检测？",
+      "query_tags": [],
+      "required_points": [
+        "全基因组测序",
+        "变异检测"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-c4fe6d7a4e7b439f",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-c4fe6d7a4e7b439f"
+      }
+    },
+    {
+      "case_id": "v3-case-ff159274c6ce5920",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`embedding(text)` 得到的数值表示怎样支持 nearest-neighbor recall？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-36b8afb946d4fc4b",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-36b8afb946d4fc4b"
+      }
+    },
+    {
+      "case_id": "v3-case-2e4e9531ca608f89",
+      "split": "development",
+      "group": "exact_term",
+      "query": "Markdown 文档切分时需要保留哪些字段？",
+      "query_tags": [],
+      "required_points": [
+        "Markdown",
+        "切分",
+        "chunk id"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-fab92ceab1c079a4",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-fab92ceab1c079a4"
+      }
+    },
+    {
+      "case_id": "v3-case-270851456ca111a0",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "生成教学任务时，怎样先用 chunk id 与文件路径定位章节证据，再在审核阶段记录知识覆盖空白？",
+      "query_tags": [],
+      "required_points": [
+        "实操任务",
+        "章节知识点",
+        "审核报告",
+        "知识覆盖率",
+        "缺失点",
+        "chunk id",
+        "文件路径"
+      ],
+      "canonical_selector_ids": [
+        "prompt-citation",
+        "markdown-chunking"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "prompt-citation",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-90c44283ca2a88de",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-90c44283ca2a88de"
+      }
+    },
+    {
+      "case_id": "v3-case-ee318e7df76a7a9e",
+      "split": "holdout",
+      "group": "code_symbol",
+      "query": "`Embedding` 配合向量库执行的核心检索类型是什么？",
+      "query_tags": [],
+      "required_points": [
+        "Embedding",
+        "向量库",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-code-04"
+      }
+    },
+    {
+      "case_id": "v3-case-d3c56b3ca0d81073",
+      "split": "development",
+      "group": "no_answer",
+      "query": "无麸质面包怎样改善发酵蓬松度？",
+      "query_tags": [],
+      "required_points": [
+        "无麸质面包",
+        "发酵",
+        "蓬松度"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-dd3370da88060912",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-dd3370da88060912"
+      }
+    },
+    {
+      "case_id": "v3-case-fc6204f8ec5ba4e1",
+      "split": "development",
+      "group": "cross_chapter",
+      "query": "文档成为可检索资料之前要怎样切段，之后又怎样按相似度召回？",
+      "query_tags": [],
+      "required_points": [
+        "切分",
+        "相似度检索"
+      ],
+      "canonical_selector_ids": [
+        "markdown-chunking",
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "markdown-chunking",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-ca46fe33c430947d",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-ca46fe33c430947d"
+      }
+    },
+    {
+      "case_id": "v3-case-f4e277327afbb3f4",
+      "split": "development",
+      "group": "no_answer",
+      "query": "小规模纳税人的增值税申报规则有哪些？",
+      "query_tags": [],
+      "required_points": [
+        "增值税",
+        "纳税申报"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-0047c6379c915209",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-0047c6379c915209"
+      }
+    },
+    {
+      "case_id": "v3-case-ec880b469e5402d1",
+      "split": "holdout",
+      "group": "cross_chapter",
+      "query": "完整 RAG 闭环如何把知识库检索、Top-K 记录、上下文和可追溯结论串起来？",
+      "query_tags": [],
+      "required_points": [
+        "知识库",
+        "Top-K",
+        "上下文",
+        "具体来源"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary",
+        "embedding-vector"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        },
+        {
+          "canonical_selector_id": "embedding-vector",
+          "relevance_grade": 2
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored from the canonical five-chunk snapshot",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-cross-06"
+      }
+    },
+    {
+      "case_id": "v3-case-6de8b09902993797",
+      "split": "development",
+      "group": "code_symbol",
+      "query": "`POST /ask` 接到 question 后，retrieval、context 组装与 response 的顺序是什么？",
+      "query_tags": [],
+      "required_points": [
+        "用户问题",
+        "知识检索",
+        "上下文",
+        "返回回答"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "holdout",
+        "source_case_id": "v2-case-b9ccf2197e913e9e",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-b9ccf2197e913e9e"
+      }
+    },
+    {
+      "case_id": "v3-case-eed5e3c9e45d2dc6",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "怎样确认一个问答服务不仅返回答案，还交代了答案依据？",
+      "query_tags": [],
+      "required_points": [
+        "引用片段",
+        "回答依据"
+      ],
+      "canonical_selector_ids": [
+        "fastapi-acceptance"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "fastapi-acceptance",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-7653615a9a4f3ad3",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-7653615a9a4f3ad3"
+      }
+    },
+    {
+      "case_id": "v3-case-fb1207e5c5779502",
+      "split": "holdout",
+      "group": "no_answer",
+      "query": "十二平均律钢琴调律时，纯五度应压窄多少音分？",
+      "query_tags": [],
+      "required_points": [
+        "十二平均律",
+        "纯五度",
+        "音分"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "derivation": "new synthetic v3 holdout authored as a clearly unsupported-domain control",
+        "prior_dataset_case_id": null,
+        "prior_query_reuse": false,
+        "evaluator_case_key": "v3-holdout-new-noanswer-01"
+      }
+    },
+    {
+      "case_id": "v3-case-f7ca3303c34014dc",
+      "split": "development",
+      "group": "exact_term",
+      "query": "检索增强生成在课程或问答开始前必须先做哪项动作？",
+      "query_tags": [],
+      "required_points": [
+        "检索增强生成",
+        "检索相关片段"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-fce85310a46720a8",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-fce85310a46720a8"
+      }
+    },
+    {
+      "case_id": "v3-case-17343cae0ecf74e0",
+      "split": "development",
+      "group": "semantic_paraphrase",
+      "query": "怎样约束模型只根据先找到的资料作答，并让读者能回到出处核验？",
+      "query_tags": [],
+      "required_points": [
+        "上下文",
+        "具体来源",
+        "幻觉风险"
+      ],
+      "canonical_selector_ids": [
+        "rag-boundary"
+      ],
+      "relevance_judgments": [
+        {
+          "canonical_selector_id": "rag-boundary",
+          "relevance_grade": 3
+        }
+      ],
+      "expected_knowledge_insufficient": false,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-2832105a4e771c19",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-2832105a4e771c19"
+      }
+    },
+    {
+      "case_id": "v3-case-b0d325c5f2db4792",
+      "split": "development",
+      "group": "no_answer",
+      "query": "量子纠错中的表面码如何布置稳定子？",
+      "query_tags": [],
+      "required_points": [
+        "量子纠错",
+        "表面码",
+        "稳定子"
+      ],
+      "canonical_selector_ids": [],
+      "relevance_judgments": [],
+      "expected_knowledge_insufficient": true,
+      "source_authorization_id": "eduagent-rag-demo-derived",
+      "data_scope": "test",
+      "synthetic": true,
+      "lineage": {
+        "source_dataset_id": "retrieval-eval-v2",
+        "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+        "source_split": "development",
+        "source_case_id": "v2-case-2998988ddced6fba",
+        "query_and_truth_transformation": "none",
+        "evaluator_case_key": "v3-inherited-v2-case-2998988ddced6fba"
+      }
+    }
+  ],
+  "version_history": {
+    "source_dataset_id": "retrieval-eval-v2",
+    "source_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+    "source_freeze_sha256": "ea721299a44cf9f090ef471627e37c3743eebccdf4c9a838e1ed14f35e8b18e5",
+    "source_case_count": 90,
+    "source_development_case_count": 60,
+    "source_holdout_case_count": 30,
+    "source_evaluation_version_status": "HOLDOUT_FAIL",
+    "source_holdout_disposition": "FAIL",
+    "source_holdout_consumed": true,
+    "inherited_source_development_case_count": 60,
+    "inherited_source_holdout_case_count": 30,
+    "new_development_case_count": 0,
+    "new_holdout_case_count": 30
+  },
+  "version_query_audit": {
+    "contract_version": "knowledge.retrieval-eval-query-audit.v1",
+    "historical_dataset_id": "retrieval-eval-v2",
+    "historical_dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+    "historical_dataset_ids": [
+      "retrieval-eval-v1",
+      "retrieval-eval-v2"
+    ],
+    "historical_dataset_sha256_by_id": {
+      "retrieval-eval-v1": "f5efe477a8e8c90d456fbdda9efeed4a964dfe55cf24ff68adbcecd0286d5b40",
+      "retrieval-eval-v2": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b"
+    },
+    "historical_case_count": 150,
+    "new_development_case_count": 0,
+    "new_holdout_case_count": 30,
+    "normalized_query": {
+      "normalization": "NFKC, lowercase, remove whitespace and Unicode punctuation/symbol/separator characters",
+      "digest": "sha256",
+      "historical_collision_count": 0,
+      "internal_collision_count": 0
+    },
+    "template": {
+      "normalization": "normalized query with frozen domain terms, ASCII tokens and numbers replaced by placeholders",
+      "digest": "sha256",
+      "terms": [
+        "knowledge_insufficient",
+        "poddisruptionbudget",
+        "crispr-cas9",
+        "chunk_id",
+        "chunk id",
+        "vector store",
+        "retrieval",
+        "context",
+        "answer",
+        "evidence set",
+        "embedding",
+        "fastapi",
+        "markdown",
+        "top-k",
+        "rag",
+        "检索增强生成",
+        "相似度检索",
+        "关键词检索",
+        "知识库问答",
+        "知识覆盖率",
+        "章节知识点",
+        "关键知识点",
+        "检索相关片段",
+        "检索片段",
+        "召回片段",
+        "引用片段",
+        "回答依据",
+        "具体来源",
+        "幻觉风险",
+        "文件路径",
+        "片段序号",
+        "知识标签",
+        "缺失点",
+        "审核报告",
+        "降级提示",
+        "知识库不足",
+        "知识检索",
+        "向量检索",
+        "向量召回",
+        "向量库",
+        "用户问题",
+        "后端接口",
+        "课程内容",
+        "实操任务",
+        "测评题",
+        "学习目标",
+        "上下文",
+        "课件",
+        "摘要",
+        "标题",
+        "切分",
+        "切片",
+        "召回",
+        "检索"
+      ],
+      "term_dictionary_sha256": "f40db71aec5df2bd6e2e7e133236878c30f8157239b1c565bedc00f6baa688dc",
+      "historical_collision_count": 0,
+      "internal_collision_count": 0
+    },
+    "near_duplicate": {
+      "algorithm": "character-trigram Jaccard after normalized-query normalization",
+      "reject_at_or_above": 0.55,
+      "maximum_historical_similarity": 0.433333,
+      "maximum_historical_pair": [
+        "v3-case-9ae19f0504a9e2ec",
+        "v2-case-869ea426d2da9b7b"
+      ],
+      "maximum_internal_similarity": 0.088889,
+      "maximum_internal_pair": [
+        "v3-case-a0677aafb6203bac",
+        "v3-case-4df9c64bedb744de"
+      ],
+      "status": "PASS"
+    },
+    "cases": [
+      {
+        "case_id": "v3-case-899bd62b5bff6c37",
+        "split": "holdout",
+        "normalized_query_sha256": "90862e3cfe07434cc4f09bbf9807777d457c407bc4da18369a48e9ebf4ed5c42",
+        "template_sha256": "65bc0b4cfc54a9cc6cfb443e953ab7ce375edecae56d04acd1f8161b9e52e2d1",
+        "maximum_historical_trigram_jaccard": 0.05,
+        "maximum_historical_case_id": "holdout-exact-01"
+      },
+      {
+        "case_id": "v3-case-a097c0393eb4873a",
+        "split": "holdout",
+        "normalized_query_sha256": "48a760011e7fb95b97668bfa4aecfd6154a6d3737198639e752caf95250ad676",
+        "template_sha256": "2c5e8e9630649d260c2d073e2e7fd6da8c9301f672e3bc1a92969cbdf4efd866",
+        "maximum_historical_trigram_jaccard": 0.078947,
+        "maximum_historical_case_id": "dev-code-05"
+      },
+      {
+        "case_id": "v3-case-75ac3eb4aae1ce24",
+        "split": "holdout",
+        "normalized_query_sha256": "5156880fab011ab5343bdc271085b701d09ba2dcbb91a72e4a1a033425fd730a",
+        "template_sha256": "06a36258df0a080f844745966bb376fc7c092b6aabd88c030271f4486b9b49a3",
+        "maximum_historical_trigram_jaccard": 0.162162,
+        "maximum_historical_case_id": "holdout-exact-06"
+      },
+      {
+        "case_id": "v3-case-009d2980f5bda7e3",
+        "split": "holdout",
+        "normalized_query_sha256": "c0b3357b1ed9720d2bda3dde180672f750d4495fe4ba4520c7b0cd7a84212b2d",
+        "template_sha256": "c0b3357b1ed9720d2bda3dde180672f750d4495fe4ba4520c7b0cd7a84212b2d",
+        "maximum_historical_trigram_jaccard": 0.0,
+        "maximum_historical_case_id": "dev-exact-01"
+      },
+      {
+        "case_id": "v3-case-98d5ff9aec88a06d",
+        "split": "holdout",
+        "normalized_query_sha256": "9ace1dec2007533719ee327cb33a2d392dee1c6b095c1a9591475608f39974b8",
+        "template_sha256": "ff617d2cf9d6641efc284914bf1c24f8b511e0b766ddc42a9990d41ac1759e7f",
+        "maximum_historical_trigram_jaccard": 0.189189,
+        "maximum_historical_case_id": "dev-exact-05"
+      },
+      {
+        "case_id": "v3-case-004f4663fd52d8e6",
+        "split": "holdout",
+        "normalized_query_sha256": "2b762f9785116f8df46eedb97a3b39c642521666b08d2754d439207969c03056",
+        "template_sha256": "715c7041e8aba3f99e8c59559cbf408b7cd19dd97d5eaa1a716feb1b08f2d8a4",
+        "maximum_historical_trigram_jaccard": 0.019231,
+        "maximum_historical_case_id": "holdout-code-04"
+      },
+      {
+        "case_id": "v3-case-69899beb3e2750c9",
+        "split": "holdout",
+        "normalized_query_sha256": "d4a1bac4dd4357be4508df1d3690f9fb74f9af50cfe97e68d97c32f62666ed8a",
+        "template_sha256": "6caa6aec2324abd96e26721f5458741eb44683d636bf47d6401d150f2807b988",
+        "maximum_historical_trigram_jaccard": 0.06,
+        "maximum_historical_case_id": "dev-cross-02"
+      },
+      {
+        "case_id": "v3-case-fa8f6345f342be31",
+        "split": "holdout",
+        "normalized_query_sha256": "d6f03ff1cdd7e3726a3b73e2abfeb6acb3ed5ec10570a97b3729f2f370f9ed4b",
+        "template_sha256": "55561088bd07e7b14b5e5530badb294b507717b9b6d3c8667c9fa8df472384a7",
+        "maximum_historical_trigram_jaccard": 0.361111,
+        "maximum_historical_case_id": "v2-case-b186c639231498f6"
+      },
+      {
+        "case_id": "v3-case-8877546caa78e9fc",
+        "split": "holdout",
+        "normalized_query_sha256": "f6a27d82ab937fc53a3439fba563676aee46183805142e1e419c1db7305a2204",
+        "template_sha256": "eb3dc68b5ab9e5c54e144c4b101786a07d8d0b6800aaad96e8a872ba8d149543",
+        "maximum_historical_trigram_jaccard": 0.057692,
+        "maximum_historical_case_id": "dev-cross-03"
+      },
+      {
+        "case_id": "v3-case-7cdca605d966cf0b",
+        "split": "holdout",
+        "normalized_query_sha256": "25406b0a823036b192ef212d3264aa210efdd6cbe8f69dfa1cb286723dcc7872",
+        "template_sha256": "cf2f7088a1700e134aead88579e175d4f00692aae8e06fc898e8864436e99c72",
+        "maximum_historical_trigram_jaccard": 0.054545,
+        "maximum_historical_case_id": "v2-case-d75b112550c2eea0"
+      },
+      {
+        "case_id": "v3-case-fb2987b65f9b05f1",
+        "split": "holdout",
+        "normalized_query_sha256": "dd873c7310f20309a7ab98fd499327a82fa89594d48e906f2fb820f75370ca0b",
+        "template_sha256": "dd873c7310f20309a7ab98fd499327a82fa89594d48e906f2fb820f75370ca0b",
+        "maximum_historical_trigram_jaccard": 0.097561,
+        "maximum_historical_case_id": "holdout-semantic-06"
+      },
+      {
+        "case_id": "v3-case-c618559978fb0baf",
+        "split": "holdout",
+        "normalized_query_sha256": "1ed934e1cf5ea3c0f03f8d23dcbce227a8ecbde60ea181f3b98eaa3890bf73ad",
+        "template_sha256": "1ed934e1cf5ea3c0f03f8d23dcbce227a8ecbde60ea181f3b98eaa3890bf73ad",
+        "maximum_historical_trigram_jaccard": 0.033333,
+        "maximum_historical_case_id": "dev-noanswer-06"
+      },
+      {
+        "case_id": "v3-case-4df9c64bedb744de",
+        "split": "holdout",
+        "normalized_query_sha256": "93ce6c4b505e4377082c4ac22222e2f7f1752b5df7a11b82325c664bf19e67a1",
+        "template_sha256": "b9d2c1d9f8885a2c55eefe98bbcd7adaff9e8a724b8fb9e478a5456fd65e1979",
+        "maximum_historical_trigram_jaccard": 0.215686,
+        "maximum_historical_case_id": "v2-case-2590154657ee42ef"
+      },
+      {
+        "case_id": "v3-case-aa7d26360b1b4b6a",
+        "split": "holdout",
+        "normalized_query_sha256": "0de2dd2e94736906fba15c290a2d3d9c85c94145e8b9f517f27093aaae67b5bc",
+        "template_sha256": "0de2dd2e94736906fba15c290a2d3d9c85c94145e8b9f517f27093aaae67b5bc",
+        "maximum_historical_trigram_jaccard": 0.025,
+        "maximum_historical_case_id": "holdout-semantic-05"
+      },
+      {
+        "case_id": "v3-case-4a06b7f55c7c1cd0",
+        "split": "holdout",
+        "normalized_query_sha256": "5a0047a17ebc704248c74d9f8137f5fa59a4a4a833cc7f1c1e44da3d5bd985cc",
+        "template_sha256": "5a0047a17ebc704248c74d9f8137f5fa59a4a4a833cc7f1c1e44da3d5bd985cc",
+        "maximum_historical_trigram_jaccard": 0.021277,
+        "maximum_historical_case_id": "dev-semantic-01"
+      },
+      {
+        "case_id": "v3-case-c5cb017475e0bb92",
+        "split": "holdout",
+        "normalized_query_sha256": "843d531ba54a1363b3fc3b2250630a63d51bfe84de4bc1bef4a2736a65033fe4",
+        "template_sha256": "8b5c2c740cc06affd919eae6c78e9d64710a4b14cc4e33443c4a9259db92d470",
+        "maximum_historical_trigram_jaccard": 0.045455,
+        "maximum_historical_case_id": "holdout-semantic-04"
+      },
+      {
+        "case_id": "v3-case-8c495f0e3d918a11",
+        "split": "holdout",
+        "normalized_query_sha256": "62d384ce72643e090f00f2cddc31705bd49dc38fd6db59e1507a5e6b4475f346",
+        "template_sha256": "62d384ce72643e090f00f2cddc31705bd49dc38fd6db59e1507a5e6b4475f346",
+        "maximum_historical_trigram_jaccard": 0.017241,
+        "maximum_historical_case_id": "dev-semantic-04"
+      },
+      {
+        "case_id": "v3-case-9ae19f0504a9e2ec",
+        "split": "holdout",
+        "normalized_query_sha256": "93e794845b9f6950e39fe293cb639d190e0ef5d39c2e1e48019c82411ce82fad",
+        "template_sha256": "60b06adc28337c6f94bd4f72af4ee0825c82522cf634b17287ac01358a104811",
+        "maximum_historical_trigram_jaccard": 0.433333,
+        "maximum_historical_case_id": "v2-case-869ea426d2da9b7b"
+      },
+      {
+        "case_id": "v3-case-38573365877ad421",
+        "split": "holdout",
+        "normalized_query_sha256": "ca30afdfc7381f594cb2a002d6759129d36fa4d0149ed6eb98804fe43d293bfa",
+        "template_sha256": "ca30afdfc7381f594cb2a002d6759129d36fa4d0149ed6eb98804fe43d293bfa",
+        "maximum_historical_trigram_jaccard": 0.040816,
+        "maximum_historical_case_id": "v2-case-4ca7aec13749afc6"
+      },
+      {
+        "case_id": "v3-case-7db957187ab822b9",
+        "split": "holdout",
+        "normalized_query_sha256": "d9607a5e1d7f01811e58f2e120efb7998b1739cb85913cc7dc2879f4cb977c47",
+        "template_sha256": "7b2fdb9223997047d2115c776624105620ff44aaf960929f772ddf9f0396f93e",
+        "maximum_historical_trigram_jaccard": 0.204082,
+        "maximum_historical_case_id": "v2-case-e630b5de5c852aef"
+      },
+      {
+        "case_id": "v3-case-a0677aafb6203bac",
+        "split": "holdout",
+        "normalized_query_sha256": "a8232d63b8c8e8dba6d293d49cd12036283f3d7aeb85602527a16a3b76383c1f",
+        "template_sha256": "9fa26b3caae5c395224882056f8f3b554f0b5a4741a8aa0691c988adf41827b8",
+        "maximum_historical_trigram_jaccard": 0.162791,
+        "maximum_historical_case_id": "v2-case-c8827f7f674fc9a5"
+      },
+      {
+        "case_id": "v3-case-43eead1cd3a1e193",
+        "split": "holdout",
+        "normalized_query_sha256": "b01af93686506ce902829b0d31992296217ed71af1805938cc6ca6dbf16ffe83",
+        "template_sha256": "b01af93686506ce902829b0d31992296217ed71af1805938cc6ca6dbf16ffe83",
+        "maximum_historical_trigram_jaccard": 0.0,
+        "maximum_historical_case_id": "dev-exact-01"
+      },
+      {
+        "case_id": "v3-case-990cd5ccefaebb28",
+        "split": "holdout",
+        "normalized_query_sha256": "3f889d767d1389ce68ca11bc70898da5a99a0016b7c407d7ac212fbd42800b31",
+        "template_sha256": "4ae11009075a3c1244077d0848c8f7b9a45530768b43c5cd5f113f3446f926f2",
+        "maximum_historical_trigram_jaccard": 0.105263,
+        "maximum_historical_case_id": "v2-case-4e16006d90535f57"
+      },
+      {
+        "case_id": "v3-case-b01a36517e807574",
+        "split": "holdout",
+        "normalized_query_sha256": "887e341b3d8081c41df3668ea135d4f345122660451358662df201f137299918",
+        "template_sha256": "887e341b3d8081c41df3668ea135d4f345122660451358662df201f137299918",
+        "maximum_historical_trigram_jaccard": 0.057692,
+        "maximum_historical_case_id": "v2-case-3e4d4bd43dc68e15"
+      },
+      {
+        "case_id": "v3-case-875158dc2fc012a9",
+        "split": "holdout",
+        "normalized_query_sha256": "18f67e37c8a1eb890aa04e2678029912361cfe3a7cd62b5f56090f6b75ae4de5",
+        "template_sha256": "18f67e37c8a1eb890aa04e2678029912361cfe3a7cd62b5f56090f6b75ae4de5",
+        "maximum_historical_trigram_jaccard": 0.019608,
+        "maximum_historical_case_id": "v2-case-d75b112550c2eea0"
+      },
+      {
+        "case_id": "v3-case-7dbf29bb269cbcee",
+        "split": "holdout",
+        "normalized_query_sha256": "674055863cb0e7d2bca061b1e58213ffa81a241296a628faef5e09b5908888e2",
+        "template_sha256": "325c3845db5136f614372ac16225edfcd4ded15fa96257949e495cebe5c2ef0a",
+        "maximum_historical_trigram_jaccard": 0.176471,
+        "maximum_historical_case_id": "holdout-code-01"
+      },
+      {
+        "case_id": "v3-case-bf019a8be162ee6a",
+        "split": "holdout",
+        "normalized_query_sha256": "bc8133177e00b3d0719667b0e86a4879e7ff18c9f769899c68b2685dcaba2a42",
+        "template_sha256": "bc8133177e00b3d0719667b0e86a4879e7ff18c9f769899c68b2685dcaba2a42",
+        "maximum_historical_trigram_jaccard": 0.0,
+        "maximum_historical_case_id": "dev-exact-01"
+      },
+      {
+        "case_id": "v3-case-ee318e7df76a7a9e",
+        "split": "holdout",
+        "normalized_query_sha256": "de51e472e49f41bc9adb5ed1123ce39a9d7c0c885d57c55ac6c2bb9b5693986f",
+        "template_sha256": "e18b30bcd14d99fa8eb4477e1222106ec55139d91010e1d9b6ce5e1cacb37e7d",
+        "maximum_historical_trigram_jaccard": 0.2,
+        "maximum_historical_case_id": "dev-code-05"
+      },
+      {
+        "case_id": "v3-case-ec880b469e5402d1",
+        "split": "holdout",
+        "normalized_query_sha256": "ca6154803a2512ee26d64f0a4beaff101e6225f5a999f4a772916b90b2e1170e",
+        "template_sha256": "290d298448a57601a236607607cc7d7e0ce4c9ca8c38b4bfc6e4f04e1783b109",
+        "maximum_historical_trigram_jaccard": 0.081633,
+        "maximum_historical_case_id": "v2-case-4e16006d90535f57"
+      },
+      {
+        "case_id": "v3-case-fb1207e5c5779502",
+        "split": "holdout",
+        "normalized_query_sha256": "6af1b7e572d2b83242e9c32be543723320a697b122a5f5c51abf404a68471dc7",
+        "template_sha256": "6af1b7e572d2b83242e9c32be543723320a697b122a5f5c51abf404a68471dc7",
+        "maximum_historical_trigram_jaccard": 0.0,
+        "maximum_historical_case_id": "dev-exact-01"
+      }
+    ]
+  },
+  "opaque_case_identity_policy": {
+    "contract_version": "knowledge.retrieval-eval-case-identity.v1",
+    "id_format": "v3-case-<first 16 lowercase hex chars of SHA-256>",
+    "id_namespace": "retrieval-eval-v3-opaque-case-id-v1",
+    "order_namespace": "retrieval-eval-v3-case-order-v1",
+    "candidate_visible_fields": [
+      "case_id",
+      "query",
+      "query_tags"
+    ],
+    "prohibited_id_dimensions": [
+      "split",
+      "group",
+      "answerability",
+      "source_split"
+    ]
+  }
+}

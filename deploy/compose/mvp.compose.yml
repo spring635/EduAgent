@@ -1,0 +1,170 @@
+name: eduagent-mvp
+
+x-app-environment: &app-environment
+  APP_ENV: "production"
+  EDUAGENT_BUILD_SHA: "${EDUAGENT_BUILD_SHA:?set the frozen 40-character deployment SHA}"
+  DATABASE_URL_FILE: "/run/secrets/database_url"
+  SECRET_KEY_FILE: "/run/secrets/jwt_secret"
+  FORMAL_V2_RECEIPT_SIGNING_KEY_FILE: "/run/secrets/formal_v2_receipt_signing_key"
+  FORMAL_V2_RECEIPT_PUBLIC_KEY: "${FORMAL_V2_RECEIPT_PUBLIC_KEY:?set the non-secret Ed25519 public key}"
+  FORMAL_V2_EXECUTION_TICKET_SECRET_FILE: "/run/secrets/formal_v2_execution_ticket_secret"
+  FORMAL_PROVIDER_SESSION_TICKET_SECRET_FILE: "/run/secrets/formal_provider_session_ticket_secret"
+  OPENAI_COMPATIBLE_API_KEY_FILE: "/run/secrets/provider_api_key"
+  LLM_PROVIDER: "${LLM_PROVIDER:-openai_compatible}"
+  OPENAI_COMPATIBLE_BASE_URL: "${OPENAI_COMPATIBLE_BASE_URL:?set the provider base URL}"
+  OPENAI_COMPATIBLE_MODEL: "${OPENAI_COMPATIBLE_MODEL:?set the provider model}"
+  LLM_MAX_ATTEMPTS: "${LLM_MAX_ATTEMPTS:-2}"
+  LLM_TASK_MAX_SECONDS: "${LLM_TASK_MAX_SECONDS:-1200}"
+  LLM_STRUCTURED_MAX_MODEL_REPAIRS: "${LLM_STRUCTURED_MAX_MODEL_REPAIRS:-1}"
+  FORMAL_GENERATION_PRICING_VERSION: "${FORMAL_GENERATION_PRICING_VERSION:?set the reviewed pricing snapshot version}"
+  FORMAL_GENERATION_INPUT_CNY_MICROS_PER_MILLION_TOKENS: "${FORMAL_GENERATION_INPUT_CNY_MICROS_PER_MILLION_TOKENS:?set provider input pricing}"
+  FORMAL_GENERATION_OUTPUT_CNY_MICROS_PER_MILLION_TOKENS: "${FORMAL_GENERATION_OUTPUT_CNY_MICROS_PER_MILLION_TOKENS:?set provider output pricing}"
+  KNOWLEDGE_RETRIEVAL_MODE: "keyword"
+  EMBEDDING_PROVIDER: "none"
+  RETRIEVAL_ALLOW_KEYWORD_FALLBACK: "false"
+  VOICE_PROVIDER: "none"
+  TTS_ENABLED: "false"
+  TTS_PROVIDER: "none"
+  GENERATION_WORKER_EXTERNAL: "false"
+  ARTIFACT_STORAGE_ROOT: "/var/lib/eduagent/artifacts"
+  CORS_ORIGINS: "https://${EDUAGENT_PUBLIC_HOST:?set the public DNS name}"
+
+x-app-secrets: &app-secrets
+  - database_url
+  - jwt_secret
+  - formal_v2_receipt_signing_key
+  - formal_v2_execution_ticket_secret
+  - formal_provider_session_ticket_secret
+  - provider_api_key
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-eduagent}"
+      POSTGRES_USER: "${POSTGRES_USER:-eduagent}"
+      POSTGRES_PASSWORD_FILE: "/run/secrets/postgres_password"
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    security_opt:
+      - no-new-privileges:true
+
+  migrate:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    environment:
+      <<: *app-environment
+      GENERATION_WORKER_ENABLED: "false"
+    secrets: *app-secrets
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - private
+    restart: "no"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1"]
+    restart: unless-stopped
+    environment:
+      <<: *app-environment
+      GENERATION_WORKER_ENABLED: "true"
+    secrets: *app-secrets
+    volumes:
+      - artifacts:/var/lib/eduagent/artifacts
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - app
+      - private
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/health/ready', timeout=5)\""]
+      interval: 10s
+      timeout: 8s
+      retries: 18
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "443:8443"
+    secrets:
+      - tls_certificate
+      - tls_private_key
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - edge
+      - app
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  edge: {}
+  app: {}
+  private:
+    internal: true
+
+volumes:
+  postgres_data: {}
+  artifacts: {}
+
+secrets:
+  database_url:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/database_url"
+  postgres_password:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/postgres_password"
+  jwt_secret:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/jwt_secret"
+  formal_v2_receipt_signing_key:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/formal_v2_receipt_signing_key"
+  formal_v2_execution_ticket_secret:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/formal_v2_execution_ticket_secret"
+  formal_provider_session_ticket_secret:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/formal_provider_session_ticket_secret"
+  provider_api_key:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/provider_api_key"
+  tls_certificate:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/tls_certificate.pem"
+  tls_private_key:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/tls_private_key.pem"

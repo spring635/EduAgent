@@ -1,0 +1,61 @@
+$record-ink: #071947;
+$record-muted: #53627f;
+$record-primary: #1268f3;
+$record-card-border: rgba(214, 226, 246, 0.92);
+$record-card-shadow: 0 16px 34px rgba(55, 101, 171, 0.08);
+
+@mixin glass-panel($radius: 16px, $padding: 20px) {
+  padding: $padding;
+  border: 1px solid $record-card-border;
+  border-radius: $radius;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: $record-card-shadow;
+  backdrop-filter: blur(18px);
+}
+
+@mixin subtle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  color: $record-primary;
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px solid rgba(201, 218, 244, 0.95);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: rgba(18, 104, 243, 0.42);
+    box-shadow: 0 10px 22px rgba(38, 103, 190, 0.1);
+    transform: translateY(-1px);
+  }
+}
+
+@mixin section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $record-ink;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+@mixin gradient-icon($bg, $color: #ffffff) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: $color;
+  background: $bg;
+  box-shadow: 0 12px 24px rgba(41, 104, 203, 0.12);
+}

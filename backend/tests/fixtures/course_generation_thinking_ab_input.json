@@ -1,0 +1,91 @@
+{
+  "identity": {
+    "domain": "artificial intelligence",
+    "topic": "RAG application development",
+    "learner_profile": "questionnaire-authored Python/backend learner",
+    "learner_segment": "backend_developer",
+    "course_mode": "full/formal",
+    "generation_unit_id": "phase4.content.chapter.01.v1",
+    "chapter_id": "d-architecture",
+    "chapter_title": "RAG 服务边界与请求生命周期"
+  },
+  "course_content_request": {
+    "course_title": "Python/后端开发者：可调试、可测试、可部署的 RAG API",
+    "module_title": "RAG 个性化模块",
+    "chapter_title": "RAG 服务边界与请求生命周期",
+    "chapter_goal": "描述 /ask 从请求到响应的调用链",
+    "key_points": [
+      "描述 /ask 从请求到响应的调用链",
+      "为加载、检索和生成定义可替换接口"
+    ],
+    "knowledge_tags": [
+      "rag_overview"
+    ],
+    "difficulty": "intermediate",
+    "profile_diagnosis_result": {
+      "baseline_level": "Python/backend learner",
+      "weaknesses": [
+        "RAG service boundaries",
+        "provider output validation"
+      ],
+      "recommended_difficulty": "intermediate",
+      "learning_style_suggestions": [
+        "Use API contracts and failure-injection tests"
+      ],
+      "diagnosis_summary": "The learner can implement FastAPI services and needs a compact RAG API chapter.",
+      "confidence": 0.82
+    },
+    "content_type": "full",
+    "lecture_note_requirements": [
+      "Keep notes compact and implementation-oriented"
+    ],
+    "slide_requirements": [],
+    "hands_on_requirements": [
+      "Include API boundary and failure handling"
+    ],
+    "tiered_practice_requirements": [],
+    "quiz_requirements": [],
+    "expected_deliverable": "A documented FastAPI /ask lifecycle sketch",
+    "acceptance_criteria": [
+      "Boundaries are named",
+      "Failure types are mapped"
+    ],
+    "learner_segment": "backend_developer"
+  },
+  "grounding": {
+    "task_id": 1,
+    "knowledge_base_id": "diagnostic-phase4-rag",
+    "knowledge_base_version": "2026-07-24",
+    "source_version": "diagnostic-v1",
+    "artifact_selector": "course_generation.chapter_contents[0]",
+    "artifact_intent": "phase4_rag_single_chapter_course_content",
+    "required_points": [
+      {
+        "required_point_id": "rag_service_lifecycle",
+        "text": "Describe the /ask request lifecycle from API request to generated response.",
+        "supporting_chunks": [
+          "service-boundary"
+        ]
+      },
+      {
+        "required_point_id": "replaceable_boundaries",
+        "text": "Name replaceable loader, retriever, prompt builder, and generator boundaries.",
+        "supporting_chunks": [
+          "service-boundary"
+        ]
+      }
+    ],
+    "chunks": [
+      {
+        "local_id": "service-boundary",
+        "source_path": "diagnostic://phase4-rag/backend/service-boundary.md",
+        "heading_path": [
+          "RAG API",
+          "Service boundary"
+        ],
+        "occurrence_index": 1,
+        "content": "A compact RAG API should keep the FastAPI route separate from loading, splitting, embedding, retrieval, prompt assembly, and generation. The /ask request should carry a request_id and map each boundary failure to an explicit response."
+      }
+    ]
+  }
+}

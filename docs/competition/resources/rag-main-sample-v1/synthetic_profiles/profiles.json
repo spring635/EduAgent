@@ -1,0 +1,95 @@
+{
+  "contract_version": "eduagent.competition.synthetic-profiles.v1",
+  "data_classification": "synthetic_only",
+  "profiles": [
+    {
+      "profile_id": "competition-rag-beginner-v1",
+      "persona": "beginner_student",
+      "display_label": "零基础学生（合成）",
+      "prior_knowledge": {
+        "python": "none",
+        "http_api": "none",
+        "rag": "none",
+        "document_operations": "basic_office_only"
+      },
+      "learning_goal": "理解 RAG 的检索—生成—引用链路，并在本机完成最小问答 Demo。",
+      "constraints": [
+        "只使用本地提供的示例资料",
+        "步骤必须可复制",
+        "每个术语附简短解释"
+      ],
+      "target_knowledge_points": [
+        "RAG 基本链路",
+        "检索候选与实际引用的区别",
+        "knowledge_insufficient",
+        "最小 FastAPI 启动"
+      ],
+      "resource_preferences": {
+        "difficulty": "introductory",
+        "format_order": ["概念讲义", "最小实操", "基础练习"],
+        "estimated_session_minutes": 35
+      },
+      "feedback_rule": "若基础引用题错误，则生成降维解释和一项复习任务；若连续正确，则进入最小 API 实操。"
+    },
+    {
+      "profile_id": "competition-rag-backend-v1",
+      "persona": "backend_developer",
+      "display_label": "Python/后端开发者（合成）",
+      "prior_knowledge": {
+        "python": "intermediate",
+        "http_api": "intermediate",
+        "rag": "introductory",
+        "document_operations": "basic"
+      },
+      "learning_goal": "实现可测试、可追溯的 FastAPI RAG 问答服务，并理解关键词/向量/混合检索取舍。",
+      "constraints": [
+        "接口必须有输入校验和失败状态",
+        "引用与任务状态可追溯",
+        "不得把密钥写入源码或日志"
+      ],
+      "target_knowledge_points": [
+        "FastAPI 请求和响应模型",
+        "任务状态与异步 I/O 边界",
+        "检索元数据与过滤",
+        "混合检索评测",
+        "审核拒绝与回归测试"
+      ],
+      "resource_preferences": {
+        "difficulty": "intermediate",
+        "format_order": ["架构讲义", "接口实操", "调试与测试题"],
+        "estimated_session_minutes": 65
+      },
+      "feedback_rule": "若接口返回无引用或跨作用域资料，安排证据链调试任务；若通过基础验收，进入混合检索取舍挑战。"
+    },
+    {
+      "profile_id": "competition-rag-operator-v1",
+      "persona": "knowledge_operator",
+      "display_label": "企业知识运营人员（合成）",
+      "prior_knowledge": {
+        "python": "none",
+        "http_api": "basic",
+        "rag": "introductory",
+        "document_operations": "intermediate"
+      },
+      "learning_goal": "建立资料登记、切分、索引激活、引用抽查和回滚的知识库运营流程。",
+      "constraints": [
+        "不直接修改生产资料",
+        "每次发布必须保留版本与审核记录",
+        "资料不足必须标记而非补写"
+      ],
+      "target_knowledge_points": [
+        "资料许可与版本登记",
+        "切片来源定位",
+        "索引激活和回滚",
+        "引用抽查",
+        "风险审核与运营审计"
+      ],
+      "resource_preferences": {
+        "difficulty": "role_oriented",
+        "format_order": ["运营流程图", "核对清单", "风险处置情景题"],
+        "estimated_session_minutes": 50
+      },
+      "feedback_rule": "若发现过期资料或错误引用，安排回滚与重新审核演练；若审核完整，进入版本发布和指标看板任务。"
+    }
+  ]
+}

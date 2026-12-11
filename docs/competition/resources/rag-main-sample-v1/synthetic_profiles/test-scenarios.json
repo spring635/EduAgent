@@ -1,0 +1,39 @@
+{
+  "contract_version": "eduagent.competition.synthetic-scenarios.v1",
+  "data_classification": "synthetic_only",
+  "scenarios": [
+    {
+      "scenario_id": "beginner-rag-minimum-demo",
+      "profile_id": "competition-rag-beginner-v1",
+      "input_goal": "解释 RAG 的完整链路，并给出最小本地 Demo 的学习顺序。",
+      "required_agent_stages": ["diagnosis", "retrieval", "generation", "review", "arbitration"],
+      "required_resources": ["概念讲义", "最小实操指南", "基础测试题"],
+      "required_evidence": ["至少两条来源摘要", "术语解释", "审核结论", "来源状态标签"],
+      "feedback_event": {"event_type": "practice_result", "result": "citation_question_incorrect"},
+      "expected_follow_up": "生成降维解释、引用复习卡和一项低门槛复习任务。",
+      "negative_case": "询问资料库中没有涵盖的商业定价细节，预期返回 knowledge_insufficient。"
+    },
+    {
+      "scenario_id": "backend-fastapi-rag-service",
+      "profile_id": "competition-rag-backend-v1",
+      "input_goal": "设计一个可校验输入、返回引用摘要并可轮询任务状态的 RAG API。",
+      "required_agent_stages": ["diagnosis", "retrieval", "generation", "review", "arbitration"],
+      "required_resources": ["架构讲义", "接口实操指南", "调试与测试题"],
+      "required_evidence": ["请求/响应字段说明", "引用与版本字段", "审核拒绝负例", "任务状态时间线"],
+      "feedback_event": {"event_type": "practice_result", "result": "api_contract_passed"},
+      "expected_follow_up": "推荐混合检索取舍与回归测试挑战，不重放相同基础任务。",
+      "negative_case": "构造跨作用域资料引用，预期审核拒绝且不发布成品。"
+    },
+    {
+      "scenario_id": "operator-knowledge-release-audit",
+      "profile_id": "competition-rag-operator-v1",
+      "input_goal": "完成一份资料从登记、切分、候选索引到激活与回滚的运营核对。",
+      "required_agent_stages": ["diagnosis", "retrieval", "generation", "review", "arbitration"],
+      "required_resources": ["运营流程图", "发布核对清单", "风险处置情景题"],
+      "required_evidence": ["资料版本/哈希", "切片来源定位", "索引状态", "审核与仲裁记录"],
+      "feedback_event": {"event_type": "audit_finding", "result": "stale_source_detected"},
+      "expected_follow_up": "推荐回滚、重新索引和引用抽查任务，并保留旧版本审计记录。",
+      "negative_case": "尝试使用无许可或无来源的资料，预期拒绝入库并给出合规原因。"
+    }
+  ]
+}

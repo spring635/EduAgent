@@ -1,0 +1,297 @@
+{
+  "contract_version": "eduagent.competition.rag-resource-manifest.v1",
+  "bundle_id": "eduagent-competition-rag-main-sample",
+  "bundle_version": "v1",
+  "retrieved_on": "2026-08-09",
+  "scope": "competition_resource_preparation_only",
+  "runtime_import_status": "runtime_mirror_present",
+  "runtime_mirror": {
+    "status": "present",
+    "path": "backend/app/data/knowledge_base/competition_rag_v1",
+    "source_map_contract": "eduagent.competition.runtime-source-map.v1",
+    "import_policy": "Only the four project-written Chinese guides may be mirrored after byte/hash/provenance validation; third-party source snapshots remain runtime-import-forbidden."
+  },
+  "database_provision_evidence_status": "not_created",
+  "live_provider_evidence_status": "not_created",
+  "data_classification": "public_open_license_and_synthetic_only",
+  "source_snapshot_policy": {
+    "reference_only": true,
+    "execution": "forbidden",
+    "runtime_import": "forbidden",
+    "remote_media_rendering": "forbidden",
+    "reason": "Snapshots may contain illustrative commands, links, badges, or remote media that are not part of this competition resource package's executable surface."
+  },
+  "bundle_integrity": {
+    "hash_algorithm": "SHA-256",
+    "scope": "Every package file other than SOURCE_MANIFEST.json has an explicit path and hash entry below.",
+    "manifest_self_hash": "intentionally_omitted_to_avoid_recursive_mutation",
+    "final_seal": "The local Git commit SHA and clean worktree state freeze SOURCE_MANIFEST.json together with the files it describes."
+  },
+  "distribution_rules": [
+    "Preserve every included upstream license and attribution notice.",
+    "Do not include model weights, API keys, .env files, private prompts, private evaluation data, or real-user data.",
+    "Original Chinese guides are project-written summaries and retain source IDs; they are not verbatim translations unless a source snapshot says so.",
+    "Link-only references are not copied into the bundle because their distribution status or selected scope does not justify inclusion."
+  ],
+  "included_sources": [
+    {
+      "source_id": "SRC-AZURE-RAG-OVERVIEW",
+      "publisher": "MicrosoftDocs",
+      "upstream_repository": "https://github.com/MicrosoftDocs/azure-ai-docs",
+      "upstream_commit": "cdfa5ec32e61ed1d10d356537becc199b80b3f47",
+      "upstream_url": "https://raw.githubusercontent.com/MicrosoftDocs/azure-ai-docs/cdfa5ec32e61ed1d10d356537becc199b80b3f47/articles/search/retrieval-augmented-generation-overview.md",
+      "license_spdx": "CC-BY-4.0",
+      "license_url": "https://raw.githubusercontent.com/MicrosoftDocs/azure-ai-docs/cdfa5ec32e61ed1d10d356537becc199b80b3f47/LICENSE",
+      "attribution": "MicrosoftDocs Azure AI documentation; retrieved without modification as an upstream source snapshot.",
+      "local_path": "source_snapshots/azure_ai_docs/retrieval-augmented-generation-overview.md",
+      "local_sha256": "5245adbcd79084b1b977e0c13bc662464a9efd9530780fc0553f07aec5b5032c",
+      "license_local_path": "source_snapshots/azure_ai_docs/LICENSE.md",
+      "license_local_sha256": "7183ef9749eb9b75e710a81a4c812a9405cc184f087500581a973e5929ac3f5e",
+      "role": "RAG fundamentals, retrieval, citation, governance",
+      "included_verbatim": true
+    },
+    {
+      "source_id": "SRC-FASTAPI-FIRST-STEPS-ZH",
+      "publisher": "FastAPI",
+      "upstream_repository": "https://github.com/fastapi/fastapi",
+      "upstream_tag": "0.115.12",
+      "upstream_commit": "628c34e0cae200564d191c95d7edea78c88c4b5e",
+      "upstream_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/docs/zh/docs/tutorial/first-steps.md",
+      "license_spdx": "MIT",
+      "license_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/LICENSE",
+      "attribution": "FastAPI documentation, Chinese source snapshot; unmodified except for local filename.",
+      "local_path": "source_snapshots/fastapi/first-steps.zh.md",
+      "local_sha256": "12dcbd1710cda18b8937c8efc153e00e26955810dd95e05aeefe737eea94f24f",
+      "license_local_path": "source_snapshots/fastapi/LICENSE.md",
+      "license_local_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "role": "Chinese FastAPI endpoint and OpenAPI foundations",
+      "included_verbatim": true
+    },
+    {
+      "source_id": "SRC-FASTAPI-SQL-DATABASES-ZH",
+      "publisher": "FastAPI",
+      "upstream_repository": "https://github.com/fastapi/fastapi",
+      "upstream_tag": "0.115.12",
+      "upstream_commit": "628c34e0cae200564d191c95d7edea78c88c4b5e",
+      "upstream_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/docs/zh/docs/tutorial/sql-databases.md",
+      "license_spdx": "MIT",
+      "license_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/LICENSE",
+      "attribution": "FastAPI documentation, Chinese source snapshot; unmodified except for local filename.",
+      "local_path": "source_snapshots/fastapi/sql-databases.zh.md",
+      "local_sha256": "b0b39c7ca3038b0fbde3038898f8df4f74ea85b53258abffbfc22dbd7bae6cc8",
+      "license_local_path": "source_snapshots/fastapi/LICENSE.md",
+      "license_local_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "role": "database session, DTO and testing reference",
+      "included_verbatim": true
+    },
+    {
+      "source_id": "SRC-FASTAPI-ASYNC-ZH",
+      "publisher": "FastAPI",
+      "upstream_repository": "https://github.com/fastapi/fastapi",
+      "upstream_tag": "0.115.12",
+      "upstream_commit": "628c34e0cae200564d191c95d7edea78c88c4b5e",
+      "upstream_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/docs/zh/docs/async.md",
+      "license_spdx": "MIT",
+      "license_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/LICENSE",
+      "attribution": "FastAPI documentation, Chinese source snapshot; unmodified except for local filename.",
+      "local_path": "source_snapshots/fastapi/async.zh.md",
+      "local_sha256": "bf775a5734b1493d5480e7b93d721b515bfa2010db63e0e6066e1eb3240689f4",
+      "license_local_path": "source_snapshots/fastapi/LICENSE.md",
+      "license_local_sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "role": "Chinese FastAPI asynchronous I/O and concurrency reference",
+      "included_verbatim": true
+    },
+    {
+      "source_id": "SRC-PGVECTOR-PYTHON-RAG",
+      "publisher": "pgvector-python",
+      "upstream_repository": "https://github.com/pgvector/pgvector-python",
+      "upstream_commit": "60739dfd6cb9d674f32afa4184d43e6aff9dfbcf",
+      "upstream_url": "https://raw.githubusercontent.com/pgvector/pgvector-python/60739dfd6cb9d674f32afa4184d43e6aff9dfbcf/examples/rag/example.py",
+      "license_spdx": "MIT",
+      "license_url": "https://raw.githubusercontent.com/pgvector/pgvector-python/60739dfd6cb9d674f32afa4184d43e6aff9dfbcf/LICENSE.txt",
+      "attribution": "pgvector-python example source; unmodified except for local filename.",
+      "local_path": "source_snapshots/pgvector_python/rag-example.py",
+      "local_sha256": "cc207abdbf9fbea14ff4d9e620ad94b9b769581d7fe9186339fbc3edcc49455b",
+      "license_local_path": "source_snapshots/pgvector_python/LICENSE.txt",
+      "license_local_sha256": "8a631592536e9967bae49aaa121c1312c1571eab9544ab288ff96b08c21d5893",
+      "role": "optional vector RAG implementation reference",
+      "included_verbatim": true
+    },
+    {
+      "source_id": "SRC-PGVECTOR-PYTHON-HYBRID-RRF",
+      "publisher": "pgvector-python",
+      "upstream_repository": "https://github.com/pgvector/pgvector-python",
+      "upstream_commit": "60739dfd6cb9d674f32afa4184d43e6aff9dfbcf",
+      "upstream_url": "https://raw.githubusercontent.com/pgvector/pgvector-python/60739dfd6cb9d674f32afa4184d43e6aff9dfbcf/examples/hybrid_search/rrf.py",
+      "license_spdx": "MIT",
+      "license_url": "https://raw.githubusercontent.com/pgvector/pgvector-python/60739dfd6cb9d674f32afa4184d43e6aff9dfbcf/LICENSE.txt",
+      "attribution": "pgvector-python example source; unmodified except for local filename.",
+      "local_path": "source_snapshots/pgvector_python/hybrid-search-rrf.py",
+      "local_sha256": "32338de94e7085327e8a7c73f2cae998609149e2cd0ffcff4bd24502a342d48d",
+      "license_local_path": "source_snapshots/pgvector_python/LICENSE.txt",
+      "license_local_sha256": "8a631592536e9967bae49aaa121c1312c1571eab9544ab288ff96b08c21d5893",
+      "role": "optional hybrid retrieval/RRF experiment reference",
+      "included_verbatim": true
+    },
+    {
+      "source_id": "SRC-HAYSTACK-DOCUMENT-SPLITTER",
+      "publisher": "deepset Haystack",
+      "upstream_repository": "https://github.com/deepset-ai/haystack",
+      "upstream_tag": "v2.18.1",
+      "upstream_commit": "f190c6d2d6e596edb8a3025c3f0ecfd5065f8a08",
+      "upstream_url": "https://raw.githubusercontent.com/deepset-ai/haystack/f190c6d2d6e596edb8a3025c3f0ecfd5065f8a08/haystack/components/preprocessors/document_splitter.py",
+      "license_spdx": "Apache-2.0",
+      "license_url": "https://raw.githubusercontent.com/deepset-ai/haystack/f190c6d2d6e596edb8a3025c3f0ecfd5065f8a08/LICENSE",
+      "attribution": "deepset Haystack source snapshot; unmodified except for local filename.",
+      "local_path": "source_snapshots/haystack/document-splitter.py",
+      "local_sha256": "60b1e121aa227ef687d477197c9203e53a10cb7f7538d0a02696a9cc7873f489",
+      "license_local_path": "source_snapshots/haystack/LICENSE.txt",
+      "license_local_sha256": "3f0a3af7e9b0f3b6358aaa3c7501ab522a67dc5483b870e9a8b3db41ea42e249",
+      "role": "document chunking, source metadata and traceability reference",
+      "included_verbatim": true
+    },
+    {
+      "source_id": "SRC-QDRANT-README",
+      "publisher": "Qdrant",
+      "upstream_repository": "https://github.com/qdrant/qdrant",
+      "upstream_tag": "v1.14.1",
+      "upstream_commit": "530430fac2a3ca872504f276d2c91a5c91f43fa0",
+      "upstream_url": "https://raw.githubusercontent.com/qdrant/qdrant/530430fac2a3ca872504f276d2c91a5c91f43fa0/README.md",
+      "license_spdx": "Apache-2.0",
+      "license_url": "https://raw.githubusercontent.com/qdrant/qdrant/530430fac2a3ca872504f276d2c91a5c91f43fa0/LICENSE",
+      "attribution": "Qdrant README source snapshot; unmodified except for local filename.",
+      "local_path": "source_snapshots/qdrant/README.md",
+      "local_sha256": "52228101cdfbe33ed475bc1124aab5409c466a56c546433388c1f6915e25b9e4",
+      "license_local_path": "source_snapshots/qdrant/LICENSE.txt",
+      "license_local_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "role": "vector search, filtering and deployment comparison reference",
+      "included_verbatim": true
+    }
+  ],
+  "link_only_references": [
+    {
+      "source_id": "REF-LEWIS-2020",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "url": "https://doi.org/10.48550/arXiv.2005.11401",
+      "identifier": "arXiv:2005.11401",
+      "reference_integrity": "publication_identifier_metadata_only",
+      "accessed_on": "2026-08-09",
+      "reason_not_copied": "The resource package keeps bibliographic attribution only; it does not treat the arXiv submission record as a package-wide redistribution license."
+    },
+    {
+      "source_id": "REF-GOOGLE-RAG-TRANSFORMATIONS",
+      "title": "Fine-tune RAG transformations",
+      "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/fine-tune-rag-transformations",
+      "license_reference": "https://developers.google.com/terms/site-policies",
+      "claimed_license": "CC-BY-4.0 for page content; Apache-2.0 for code samples",
+      "reference_integrity": "metadata_only_non_frozen",
+      "accessed_on": "2026-08-09",
+      "reason_not_copied": "Reference only; no vendor page assets or service configuration are included."
+    },
+    {
+      "source_id": "REF-APACHE-TIKA",
+      "title": "Apache Tika Parser",
+      "url": "https://tika.apache.org/2.0.0/parser.html",
+      "upstream_repository": "https://github.com/apache/tika",
+      "upstream_commit": "348908214476f466565ea5d770c79f5e1ba55851",
+      "license_reference": "https://github.com/apache/tika/blob/main/LICENSE.txt",
+      "claimed_license": "Apache-2.0",
+      "reference_integrity": "commit_pinned_metadata_only",
+      "reason_not_copied": "Reference for document parsing and metadata only; no parser dependency is added."
+    },
+    {
+      "source_id": "REF-OPENSEARCH-ISM",
+      "title": "OpenSearch Index State Management",
+      "url": "https://docs.opensearch.org/3.1/im-plugin/ism/index/",
+      "upstream_repository": "https://github.com/opensearch-project/documentation-website",
+      "upstream_commit": "cb28b71dc5911cb55231239c5d906fda5e0ee478",
+      "license_reference": "https://github.com/opensearch-project/documentation-website",
+      "claimed_license": "Apache-2.0",
+      "reference_integrity": "commit_pinned_metadata_only",
+      "reason_not_copied": "Reference for index lifecycle only; no OpenSearch dependency is added."
+    },
+    {
+      "source_id": "REF-RAGAS",
+      "title": "Ragas documentation and repository",
+      "url": "https://github.com/vibrantlabsai/ragas",
+      "upstream_repository": "https://github.com/vibrantlabsai/ragas",
+      "upstream_commit": "298b68274234c060deacab3cf5fb52aa3a20e885",
+      "license_reference": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE",
+      "claimed_license": "Apache-2.0",
+      "reference_integrity": "commit_pinned_metadata_only",
+      "reason_not_copied": "Reference for evaluation design only; no third-party evaluation dependency or Provider call is added."
+    },
+    {
+      "source_id": "REF-NIST-AI-RMF",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+      "identifier": "NIST.AI.100-1",
+      "license_reference": "https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications",
+      "reference_integrity": "publication_identifier_metadata_only",
+      "accessed_on": "2026-08-09",
+      "reason_not_copied": "Reference for governance and audit terminology only; the official PDF is not duplicated in this bundle."
+    }
+  ],
+  "project_metadata_documents": [
+    {
+      "path": ".gitattributes",
+      "local_sha256": "94648445d56ac704f9b38f3cc4cdbc40a47bba87bc8f3ca62ead1b76ff21f626",
+      "purpose": "Pins package text to LF for cross-platform hash stability and preserves the byte-for-byte upstream Azure license while limiting its trailing-space diff-check exception to that one source file."
+    },
+    {
+      "path": "README.md",
+      "local_sha256": "5be6419f5535c0fc8a0141f60f119752423719ca880ac1d6fb18c0d941e66f74"
+    },
+    {
+      "path": "synthetic_profiles/README.md",
+      "local_sha256": "db0fac87ac4aaa3b8d9bbc302ed3f3171bef62a4d35d3f1b9d655ef37281df73"
+    }
+  ],
+  "original_project_documents": [
+    {
+      "path": "original_chinese_guides/01-rag-foundations-and-citations.md",
+      "local_sha256": "c22e35c8caded82996f5890acbe9b35169777e1c6012ab66c6b1c77e3560fba6",
+      "source_ids": ["SRC-AZURE-RAG-OVERVIEW", "SRC-QDRANT-README", "REF-LEWIS-2020"]
+    },
+    {
+      "path": "original_chinese_guides/02-fastapi-rag-practice.md",
+      "local_sha256": "99b551e94594283e42da8664ba14a23e126147c27e320d9e70482a6c6f11426a",
+      "source_ids": ["SRC-FASTAPI-FIRST-STEPS-ZH", "SRC-FASTAPI-ASYNC-ZH", "SRC-FASTAPI-SQL-DATABASES-ZH", "SRC-PGVECTOR-PYTHON-RAG", "SRC-PGVECTOR-PYTHON-HYBRID-RRF"]
+    },
+    {
+      "path": "original_chinese_guides/03-knowledge-base-operations.md",
+      "local_sha256": "72c07f1115cd50c93e88b048ccc1dd0dfa2172260ca0efd4dcfda3379a1d4c01",
+      "source_ids": ["SRC-HAYSTACK-DOCUMENT-SPLITTER", "SRC-AZURE-RAG-OVERVIEW", "REF-APACHE-TIKA", "REF-OPENSEARCH-ISM", "REF-NIST-AI-RMF"]
+    },
+    {
+      "path": "original_chinese_guides/04-evaluation-and-three-persona-acceptance.md",
+      "local_sha256": "c095f4891cfb285026ec5d3b710aa643f3a855935eb351a1b2e617eac725ee7d",
+      "source_ids": ["SRC-PGVECTOR-PYTHON-HYBRID-RRF", "REF-RAGAS", "REF-NIST-AI-RMF"]
+    }
+  ],
+  "synthetic_data": [
+    {
+      "path": "synthetic_profiles/profiles.json",
+      "local_sha256": "2f43de3e6fe314f7eb92935ac7d86197869ef5f5554943b2ef548f71def4d063",
+      "contains_real_personal_data": false
+    },
+    {
+      "path": "synthetic_profiles/test-scenarios.json",
+      "local_sha256": "3e8cce3d1a1d5794da2d37baca0958dd9aba65e2bc7d8fdbc5c72dfd017b27dd",
+      "contains_real_personal_data": false
+    },
+    {
+      "path": "synthetic_profiles/development_cases/competition-rag-dev-v1.json",
+      "local_sha256": "8504eaf8c8a34b617635d2c9182194a74483c4303e395d95e0961f70a2769914",
+      "contains_real_personal_data": false,
+      "data_classification": "synthetic_only",
+      "visibility": "public_development_only",
+      "not_benchmark": true,
+      "not_formal": true,
+      "metric_status": "not_measured",
+      "source_scope": "project_written_chinese_guides_only",
+      "case_count": 60,
+      "cases_per_persona": 20
+    }
+  ]
+}

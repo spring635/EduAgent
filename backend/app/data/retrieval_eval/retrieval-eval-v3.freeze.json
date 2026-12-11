@@ -1,0 +1,271 @@
+{
+  "contract_version": "knowledge.retrieval-eval-freeze.v1",
+  "dataset_id": "retrieval-eval-v3",
+  "dataset_version": "3",
+  "dataset_path": "retrieval-eval-v3.json",
+  "dataset_bytes": 150520,
+  "dataset_sha256": "53a35bad532fdf12bdf3fc9f3d215612748d1d7b0e08cae2937cc8a2bded941b",
+  "initial_data_freeze_sha256": "0405585d54b19b9ecbd6bf98a703ced81d6cbe6958a00032bc4a91f6804b7a04",
+  "source_path": "../knowledge_base/rag_knowledge_base_demo.md",
+  "source_version": "rag-knowledge-base-demo-v1",
+  "source_sha256": "d332aac920c59d02efb8101654b5ed793c97fd608620a8556f1189f2139aad9d",
+  "scope": {
+    "data_scope": "test",
+    "synthetic": true,
+    "formal_knowledge_quality_evidence": false,
+    "competition_scale_claim_allowed": false,
+    "document_count": 1,
+    "canonical_chunk_count": 5,
+    "query_case_count": 120,
+    "cumulative_public_development_case_count": 90,
+    "newly_authored_development_case_count": 0,
+    "new_programmatic_holdout_case_count": 30,
+    "programmatic_holdout_only": true,
+    "cryptographic_seal_claim_allowed": false,
+    "independent_third_party_blind_test_claim_allowed": false
+  },
+  "partition_policy": {
+    "development_case_count": 90,
+    "holdout_case_count": 30,
+    "groups_by_split": {
+      "development": {
+        "exact_term": 18,
+        "code_symbol": 18,
+        "semantic_paraphrase": 18,
+        "cross_chapter": 18,
+        "no_answer": 18
+      },
+      "holdout": {
+        "exact_term": 6,
+        "code_symbol": 6,
+        "semantic_paraphrase": 6,
+        "cross_chapter": 6,
+        "no_answer": 6
+      }
+    },
+    "development_lineage": {
+      "v2_public_development_case_count": 60,
+      "v2_consumed_failed_holdout_case_count": 30,
+      "new_v3_development_case_count": 0,
+      "query_or_truth_transformations": 0
+    },
+    "development_use": "cumulative authoritative candidate calibration; inherits all 90 v2 development and consumed holdout queries and truth records",
+    "holdout_use": "single candidate execution only after v3 development PASS and full pre-holdout regression",
+    "holdout_novelty_policy": "all 30 newly authored v3 holdout queries have zero normalized-query hash collisions, zero frozen-template collisions and character-trigram Jaccard below 0.55 against all 150 v1/v2 historical records and one another",
+    "post_holdout_change_policy": "preserve the consumed v3 report and create retrieval-eval-v4; never rerun v3 holdout",
+    "case_identity_policy": {
+      "contract_version": "knowledge.retrieval-eval-case-identity.v1",
+      "id_format": "v3-case-<first 16 lowercase hex chars of SHA-256>",
+      "id_namespace": "retrieval-eval-v3-opaque-case-id-v1",
+      "order_namespace": "retrieval-eval-v3-case-order-v1",
+      "label_dimensions_in_candidate_visible_id": []
+    }
+  },
+  "metric_definitions": {
+    "answerable_population": "Cases where expected_knowledge_insufficient=false; no-answer cases are excluded from MRR, recall and citation accuracy.",
+    "fallback_policy": "A keyword fallback observation has an empty effective hit list for hybrid-success metrics.",
+    "mrr_at_5": "Mean reciprocal rank of the first grade>0 canonical hit in ranks 1 through 5.",
+    "recall_at_3": "Macro average of grade>0 canonical selectors present in ranks 1 through 3.",
+    "citation_accuracy": "Fraction of answerable cases whose rank-1 effective canonical hit has relevance grade>0.",
+    "canonical_selector_resolution": "Both frozen truth selectors and returned chunk identities must resolve against the canonical five-chunk snapshot.",
+    "strict_abstention": "knowledge_insufficient=true and zero returned chunks.",
+    "latency_p95_ms": "Nearest-rank p95 over every case in the evaluated split after caller-controlled warmup.",
+    "external_activity": "Adapter-asserted runtime network dispatch count, external call count and external cost."
+  },
+  "candidate_parameters": {
+    "strategy": "bm25-exact-cosine-rrf",
+    "config_canonical_sha256": "b5efbdebabb3648d5b2ead77a8931e365a053b7ddfe87a29643dd5b0d55b8169",
+    "keyword": {
+      "algorithm": "pure-python-bm25",
+      "k1": 1.2,
+      "b": 0.75
+    },
+    "vector": {
+      "algorithm": "exact-cosine",
+      "dimensions": 512,
+      "dtype": "float32",
+      "normalized": true,
+      "model": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "weights_bytes": 95827648,
+      "pooling": "CLS",
+      "query_instruction": "为这个句子生成表示以用于检索相关文章："
+    },
+    "fusion": {
+      "algorithm": "RRF",
+      "k": 60,
+      "stable_tie_break": "keyword rank ascending (nulls last), then vector score descending, then canonical source locator and chunk identity ascending"
+    },
+    "evaluation_top_k": 5,
+    "low_confidence_calibration": {
+      "allowed_split": "development",
+      "holdout_labels_allowed": false,
+      "metric": "max_vector_cosine",
+      "candidate_minimum": 0.475,
+      "status": "FROZEN_AFTER_DEVELOPMENT_CALIBRATION"
+    },
+    "reranker": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "Stage 6 fixes two-route RRF and does not authorize an external or local reranker."
+    },
+    "query_rewrite": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "Query rewriting would introduce another model decision surface before retrieval truth is frozen."
+    },
+    "graphrag": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "One document and five chunks do not justify a graph retrieval subsystem."
+    },
+    "confidence_decision": {
+      "metric": "max_vector_cosine",
+      "comparison_value": "raw_unrounded_float",
+      "reject_when": "value < 0.475",
+      "accept_at_boundary": "value == 0.475",
+      "reporting_rounding_must_not_affect_decision": true
+    },
+    "candidate_binding": {
+      "status": "PENDING_FIRST_AUTHORITATIVE_V3_DEVELOPMENT",
+      "input_fields": [
+        "case_id",
+        "query",
+        "query_tags"
+      ],
+      "forbidden_input_fields": [
+        "required_points",
+        "canonical_selector_ids",
+        "relevance_judgments",
+        "expected_knowledge_insufficient",
+        "lineage",
+        "version_query_audit"
+      ],
+      "freeze_on_first_pass": [
+        "candidate_signature",
+        "retrieval_config_canonical_sha256",
+        "embedding_model_and_revision",
+        "dependency_sbom_sha256",
+        "active_index_signature",
+        "evaluation_definition_sha256"
+      ]
+    }
+  },
+  "gates": {
+    "canonical_selector_resolution": 1,
+    "global_mrr_at_5_minimum_delta": 0.1,
+    "global_recall_at_3_minimum_delta": 0.05,
+    "semantic_mrr_at_5_minimum_delta": 0.2,
+    "semantic_recall_at_3_minimum_delta": 0.15,
+    "cross_chapter_recall_at_3_minimum_delta": 0.1,
+    "exact_term_non_regression": true,
+    "code_symbol_non_regression": true,
+    "citation_accuracy_non_regression": true,
+    "holdout_no_answer_strict_abstention": "6/6",
+    "holdout_answerable_not_false_insufficient": "at least 23/24",
+    "cpu_warm_latency_p95_ms_maximum": 500,
+    "five_chunk_index_build_seconds_maximum": 60,
+    "runtime_network_dispatch_count": 0,
+    "external_call_count": 0,
+    "external_cost": 0
+  },
+  "prior_version_history": {
+    "retrieval_eval_v1": {
+      "dataset_sha256": "f5efe477a8e8c90d456fbdda9efeed4a964dfe55cf24ff68adbcecd0286d5b40",
+      "freeze_sha256": "38d5d899a06d1b3217cda9c869ec36564be427ce3ef5f1cca6fc8f5f38818458",
+      "development_case_count": 30,
+      "evaluation_version_status": "CLOSED_PRE_HOLDOUT",
+      "blocked_before_reservation_unconsumed_public_holdout_case_count": 30,
+      "inherited_unconsumed_holdout_case_count": 0,
+      "holdout_execution_claim": "NOT_EXECUTED_AS_V1_CANDIDATE_HOLDOUT",
+      "blocker_report_path": "evidence/retrieval-eval-v1-pre-holdout-regression-blocker.json",
+      "blocker_report_sha256": "64e24b89856ddccf84d74ba7863de71ca9ea45b27dd1f1cfb06635b0acc2a93b"
+    },
+    "retrieval_eval_v2": {
+      "dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+      "freeze_sha256": "ea721299a44cf9f090ef471627e37c3743eebccdf4c9a838e1ed14f35e8b18e5",
+      "development_case_count": 60,
+      "consumed_holdout_case_count": 30,
+      "evaluation_version_status": "HOLDOUT_FAIL",
+      "holdout_status": "FAIL",
+      "holdout_consumed": true,
+      "holdout_report_path": "evidence/retrieval-eval-v2-holdout-once.json",
+      "holdout_report_sha256": "ab453abb9545f7e7a8e40118f2f215c2678ad23cd91f85bc8882cd004e94df78"
+    }
+  },
+  "development_attempts": [
+    {
+      "attempt_number": 1,
+      "status": "PASS",
+      "candidate_signature": "sha256:7cd3660e5ab6184a9ec3bde4becfdd3fa458d2c0d7ed10c985d5463fa7f17e0d",
+      "report_path": "evidence/retrieval-eval-v3-development-attempt-01.json",
+      "report_sha256": "cc71f284a3ba6f7b998e776eabb309949aff3beb5bf840243a1e93f3bba2d4c4",
+      "report_canonical_json_sha256": "fa1731b5f7458cdd77e60d8333fe79621627ed7913adef13f65f519492e3c712",
+      "failed_gates": []
+    }
+  ],
+  "development_result": {
+    "status": "PASS",
+    "holdout_status": "FAIL",
+    "candidate_signature_at_execution": "sha256:7cd3660e5ab6184a9ec3bde4becfdd3fa458d2c0d7ed10c985d5463fa7f17e0d",
+    "evaluation_definition_sha256": "f620bbec2a728b1f6803ee819c94a7e4f8d125650214ea001bd935a96474b963",
+    "development_attempt_number": 1,
+    "report_path": "evidence/retrieval-eval-v3-development-attempt-01.json",
+    "report_sha256": "cc71f284a3ba6f7b998e776eabb309949aff3beb5bf840243a1e93f3bba2d4c4",
+    "report_canonical_json_sha256": "fa1731b5f7458cdd77e60d8333fe79621627ed7913adef13f65f519492e3c712",
+    "state_path": "retrieval-eval-v3.state.json",
+    "state_sha256": "f66e898c22ad37244076d3e54a7162e00ad5d4e60451a97007ac613a515ac3b5",
+    "failed_gates": [],
+    "candidate_freeze": {
+      "retrieval_config_canonical_sha256": "66946722d5bf21a29a07547ddf71fa14160c5b447005920e3683b6e14436e5fe",
+      "embedding_model": "BAAI/bge-small-zh-v1.5",
+      "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "embedding_weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "query_serialization_version": "eduagent-bge-query-v2",
+      "query_code_token_emphasis": "repeat-inline-code-literals-twice-v1",
+      "dependency_sbom_path": "retrieval-sbom-v1.json",
+      "dependency_sbom_sha256": "1d63dc80897cc868c02f91ae405a237e5d524be443af12c41e415ac74eff5772",
+      "active_index_signature_sha256": "e122b0367d64e26bb737d23908132dea5578ce8b883830cd5331003db9ce2296",
+      "evaluation_definition_sha256": "f620bbec2a728b1f6803ee819c94a7e4f8d125650214ea001bd935a96474b963"
+    }
+  },
+  "holdout_result": {
+    "status": "FAIL",
+    "consumed": true,
+    "candidate_signature_at_execution": "sha256:7cd3660e5ab6184a9ec3bde4becfdd3fa458d2c0d7ed10c985d5463fa7f17e0d",
+    "evaluation_definition_sha256": "f620bbec2a728b1f6803ee819c94a7e4f8d125650214ea001bd935a96474b963",
+    "development_attempt_number": 1,
+    "reservation_id": "043b75dbdb742ea3229638b8934be705a15c2b92102e69ca4b26fd0890f8f7f8",
+    "report_path": "evidence/retrieval-eval-v3-holdout-once.json",
+    "report_sha256": "bd5257b97f8c346d9a2d8f31a57f0eb33d09ddf1b2f4d51ed41c2b33cee3204f",
+    "report_canonical_json_sha256": "6e09c4349df3786e4cb5041ddc248b6181facc44550c8b17840dee46bcfd047c",
+    "state_path": "retrieval-eval-v3.state.json",
+    "state_sha256": "bda8776c5784d0614eae027baa6947d71b37e230a33ad867ced67f26ed5e7f80",
+    "failed_gates": [
+      "exact_term_mrr_at_5_non_regression",
+      "exact_term_citation_accuracy_non_regression",
+      "code_symbol_mrr_at_5_non_regression",
+      "code_symbol_recall_at_3_non_regression",
+      "code_symbol_citation_accuracy_non_regression",
+      "answerable_not_false_insufficient"
+    ],
+    "no_answer_strict_abstention": "6/6",
+    "answerable_not_false_insufficient": "22/24",
+    "runtime_network_dispatch_count": 0,
+    "external_call_count": 0,
+    "external_cost_usd": 0.0
+  },
+  "version_disposition": {
+    "status": "HOLDOUT_FAIL",
+    "holdout": {
+      "status": "FAIL",
+      "consumed": true,
+      "reservation_id": "043b75dbdb742ea3229638b8934be705a15c2b92102e69ca4b26fd0890f8f7f8",
+      "report_path": "evidence/retrieval-eval-v3-holdout-once.json"
+    }
+  },
+  "keyword_baseline": {
+    "strategy": "knowledge.keyword-baseline.v1",
+    "path": "retrieval-eval-v3-keyword-baseline.json",
+    "sha256": "864c304ec2a7f832903fb18ff922876d0adb251286d63a6a0ef55b00d39eb3fb",
+    "status": "FROZEN"
+  }
+}

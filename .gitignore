@@ -1,0 +1,126 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db
+*.db-journal
+zhixue.db
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+.trae/
+.worktrees/
+.competition-runtime/
+backend/.venv/
+
+# Stage 14 local runtimes & generated artifacts (never commit)
+backend/.tts_venv/
+backend/app/data/models/
+backend/app/data/audio/
+backend/app/data/export/
+backend/app/data/artifacts/
+backend/app/data/graph_index/
+deploy/tts-wheelhouse/*
+!deploy/tts-wheelhouse/.gitkeep
+
+# One-off debug/temp scripts (never commit)
+backend/_*.py
+backend/tmp_*
+backend/backend_test_*.txt
+tmp_*.json
+# Temp/docs tracking files
+docs_tracked.txt
+temp_pathspec.txt
+
+# Local dev screenshots / snapshots / reference images
+.picture/
+.playwright-screenshots/
+.snapshots/
+snapshots/
+# Local dev scratch / harness outputs
+.test/
+# TTS / API one-off smoke tests (may contain plaintext API keys)
+backend/test_mimo*.py
+backend/test_mimo*.mp3
+backend/run_server_logged.py
+# Benchmark / evaluation logs
+backend/benchmark_results/
+backend/scripts/benchmark_results/
+# Stray / transfer artifacts
+backend/^
+feat-plan-v1-handoff.bundle
+# Empty placeholder docs
+项目分析报告.md
+
+# =====================================================================
+# 发布审查版增补规则（供简历支撑仓库使用）
+# 目的：只发布可公开的源代码、文档、配置模板与示例资源
+# =====================================================================
+
+# 竞赛提交材料汇总：含报名表 PDF（个人信息）、PPT、演示视频、
+# 源代码整包副本（其内含完整 backend/.env 真实密钥）
+提交材料汇总/
+
+# 根目录提交类二进制与一次性产物
+598098-*.pdf
+*.pptx
+*.mp4
+popup-first-chapter-55pct.png
+slides-chapter1-directory.png
+
+# 内部交接 / 本地环境对齐文档：含个人姓名、提供方信息与演示口令
+HANDOFF.md
+SETUP-MATCH-LOCAL.md
+
+# 基准测试脚本：内嵌与演示账号相同的口令字面量
+backend/scripts/benchmark_direct.py
+backend/scripts/benchmark_mimo.py
+backend/scripts/benchmark_run.py
+backend/scripts/benchmark_simple.py
+backend/scripts/course_generation_benchmark.py
+
+# 绑定本机虚拟环境绝对路径的启动器
+backend/start_backend.ps1
+
+# 第三方版权内容快照：rag-main-sample-v1 引用的是上游项目原文
+docs/competition/resources/rag-main-sample-v1/source_snapshots/
+
+# SQLite 运行时副产物与备份
+*.db-shm
+*.db-wal
+*.db.bak*
+eduagent.db
+
+# 本地 AI 代理 / IDE 扩展缓存与浏览器抓取产物
+.claude/
+.workbuddy/
+.playwright-mcp/
+page-*.yml
+
+# =====================================================================
+# 展示无关 / 本机绑定 / 授权不明文件（不进审查仓库，本地保留）
+# =====================================================================
+# 前端零引用图片资源（源码无任何 import / url() / 模板引用）
+frontend/src/assets/
+# 一次性本地截图脚本（零引用）
+frontend/scripts/screenshot_immersive*.cjs
+# 内部改版计划（仅被已排除的交接文档引用）
+docs/plan-continue-learning-redesign.md
+# 运行期试点状态快照（含本机 worktree 绝对路径）
+backend/app/data/stage14/stage14-pilot-state.json
+# 一次性线上覆盖配置（含真实公网 IP 与站点域名）
+deploy/compose/mvp.http.override.yml
+
+# =====================================================================
+# 首次上传（V 0.1.0）审查补强
+# =====================================================================
+*.bundle
+*.tsbuildinfo
+backend/e2e_runtime_*.db
+backend/handoff_local.db

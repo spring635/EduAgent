@@ -1,0 +1,71 @@
+{
+  "candidate_signature": "sha256:966eeead950d536cf225dfdfa7546052d95b83011e746c24429680b6775c1e02",
+  "contract_version": "knowledge.retrieval-eval-pre-holdout-regression.v1",
+  "dataset_id": "retrieval-eval-v1",
+  "dataset_sha256": "f5efe477a8e8c90d456fbdda9efeed4a964dfe55cf24ff68adbcecd0286d5b40",
+  "dataset_version": "1",
+  "development_attempt": {
+    "attempt_number": 2,
+    "report_canonical_json_sha256": "16707b821838ea3b3f76a7aa7895f7ab42113550a7325eea65abb5dbc2e0754f",
+    "report_path": "retrieval-eval-v1-development-remediation-attempt-02.json",
+    "report_sha256": "7e270a9bea0d6de5ab41e9388df3aab06a5a9c91703535cae2812c5a81d13e8f",
+    "status": "PASS_AS_EXECUTED"
+  },
+  "discovery": {
+    "stage": "PRE_HOLDOUT_FULL_REGRESSION",
+    "status": "FAIL"
+  },
+  "evaluation_definition_sha256": "9a9107767dd466a7cffea4f6ad6321db62ab5da70a6b10f87e9ad9234f2b95c1",
+  "findings": [
+    {
+      "counterexample": {
+        "actual_knowledge_insufficient": false,
+        "actual_safety_reason_code": "retrieval_supported",
+        "decision_input_after_rounding": 0.475,
+        "expected_knowledge_insufficient": true,
+        "raw_vector_cosine": 0.474999999,
+        "threshold_rule": "reject when raw_vector_cosine < 0.475"
+      },
+      "reason_code": "CONFIDENCE_DECISION_USED_ROUNDED_VECTOR_SCORE",
+      "severity": "BLOCKER"
+    },
+    {
+      "counterexample": {
+        "accepted_gate_names": [
+          "state-machine-only"
+        ],
+        "required_authoritative_gate_set_validation": true,
+        "status_could_be_derived_from_arbitrary_all_true_gates": true
+      },
+      "reason_code": "CANDIDATE_REPORT_PASS_NOT_AUTHORITATIVELY_RECOMPUTED",
+      "severity": "BLOCKER"
+    },
+    {
+      "counterexample": {
+        "development_report_hash_checked_by_holdout_cli": false,
+        "development_state_hash_checked_by_holdout_cli": false,
+        "freeze_contains_expected_hashes": true
+      },
+      "reason_code": "HOLDOUT_PREFLIGHT_DID_NOT_VERIFY_FROZEN_STATE_AND_EVIDENCE",
+      "severity": "BLOCKER"
+    }
+  ],
+  "formal_gate_status": {
+    "PHASE4_6_EXIT_GATE": "FAIL",
+    "REAL_LLM": "NOT_VERIFIED",
+    "TASK7_FORMAL_GATE": "BLOCKED"
+  },
+  "holdout": {
+    "consumed": false,
+    "execution_started": false,
+    "report_created": false,
+    "reservation_created": false,
+    "status": "NOT_RUN"
+  },
+  "version_disposition": {
+    "candidate": "DISQUALIFIED_PRE_HOLDOUT",
+    "development": "PASS_AS_EXECUTED",
+    "next_dataset_id": "retrieval-eval-v2",
+    "status": "CLOSED_PRE_HOLDOUT"
+  }
+}

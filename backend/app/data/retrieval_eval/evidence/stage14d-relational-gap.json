@@ -1,0 +1,427 @@
+{
+  "contract_version": "retrieval.eval.relational.v1",
+  "dataset_id": "retrieval-eval-relational",
+  "dataset_version": "v1",
+  "execution_mode": "offline_rule",
+  "retriever": "keyword_tokenize_baseline_v1",
+  "case_total": 22,
+  "multi_hop_total": 20,
+  "no_answer_total": 2,
+  "recall_at_3": 1.0,
+  "mrr_at_5": 0.975,
+  "missing_cases_top3_zero": 0,
+  "no_answer_false_hits": 1,
+  "threshold": {
+    "recall_at_3": 0.7,
+    "min_missing_cases": 3
+  },
+  "gap_confirmed": false,
+  "conclusion": "RELATIONAL_GAP_NOT_CONFIRMED: keyword baseline covers relational queries -> 14D=DEFERRED",
+  "per_case": [
+    {
+      "case_id": "rel-01",
+      "query": "为什么在生成或问答前要先从知识库检索相关片段，再把它作为上下文交给模型？",
+      "expected": [
+        "rag-boundary",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-02",
+      "query": "Markdown 切分时保留标题和摘要，对后续 Prompt 组装有什么作用？",
+      "expected": [
+        "markdown-chunking",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-03",
+      "query": "向量检索成熟版与当前轻量关键词验证链路是什么关系？",
+      "expected": [
+        "embedding-vector",
+        "rag-boundary"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-04",
+      "query": "FastAPI 接口验收时如何检查引用返回与检索为空时的降级提示？",
+      "expected": [
+        "fastapi-acceptance",
+        "embedding-vector"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-05",
+      "query": "降低模型自由发挥造成幻觉风险的机制有哪些？",
+      "expected": [
+        "rag-boundary",
+        "embedding-vector"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-06",
+      "query": "课程内容、实操任务和测评题应优先围绕什么生成？",
+      "expected": [
+        "prompt-citation",
+        "markdown-chunking"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-07",
+      "query": "审核报告中知识覆盖率被降低并给出缺失点的条件是什么？",
+      "expected": [
+        "prompt-citation",
+        "markdown-chunking"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-08",
+      "query": "知识库问答 Demo 的后端接口需要接收什么、执行什么、返回什么？",
+      "expected": [
+        "fastapi-acceptance",
+        "rag-boundary"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-09",
+      "query": "当知识库不足时系统应输出什么而不是伪造引用？",
+      "expected": [
+        "embedding-vector",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-10",
+      "query": "生成课件、测评题和审核报告时应保留使用过的什么标识？",
+      "expected": [
+        "markdown-chunking",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-11",
+      "query": "检索为空时接口应给出什么提示，这对应知识链的哪个机制？",
+      "expected": [
+        "fastapi-acceptance",
+        "embedding-vector"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-12",
+      "query": "让关键结论追溯到具体来源，需要检索与引用的哪两个环节配合？",
+      "expected": [
+        "rag-boundary",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-13",
+      "query": "为什么测评题要优先围绕与学习目标相关的检索片段展开？",
+      "expected": [
+        "prompt-citation",
+        "rag-boundary"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-14",
+      "query": "Top-K、召回片段、知识标签和缺失点在哪个阶段被记录？",
+      "expected": [
+        "embedding-vector",
+        "markdown-chunking"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-15",
+      "query": "接口验收时如何说明回答依据来自哪些片段？",
+      "expected": [
+        "fastapi-acceptance",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-16",
+      "query": "课件生成时保留 chunk id 与审核报告缺失点有什么关联？",
+      "expected": [
+        "markdown-chunking",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-17",
+      "query": "相似度检索与关键词检索在验证链路中的关系如何？",
+      "expected": [
+        "embedding-vector",
+        "rag-boundary"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-18",
+      "query": "接口执行知识检索后如何组装上下文并返回回答？",
+      "expected": [
+        "fastapi-acceptance",
+        "prompt-citation"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-19",
+      "query": "缺失点如何从知识不足场景进入审核报告？",
+      "expected": [
+        "prompt-citation",
+        "embedding-vector"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8"
+      ],
+      "rank_of_first_hit": 1
+    },
+    {
+      "case_id": "rel-20",
+      "query": "按标题生成 chunk 与知识覆盖率降低条件之间的关系？",
+      "expected": [
+        "markdown-chunking",
+        "embedding-vector"
+      ],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "hits_at_3": [
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd"
+      ],
+      "rank_of_first_hit": 2
+    },
+    {
+      "case_id": "rel-21",
+      "query": "量子计算在 RAG 课程中的具体应用步骤是什么？",
+      "expected": [],
+      "top5": [
+        "knowledge://rag_knowledge_base_demo.md#40574a270df5b1a6c80a5022",
+        "knowledge://rag_knowledge_base_demo.md#8a3693b8983acfd8acf38248",
+        "knowledge://rag_knowledge_base_demo.md#30b004e67d5270dc158929dd",
+        "knowledge://rag_knowledge_base_demo.md#bb5688f2538634a2762706f8",
+        "knowledge://rag_knowledge_base_demo.md#a74d06f9e95f3ffb07e54bf7"
+      ],
+      "false_hit": true
+    },
+    {
+      "case_id": "rel-22",
+      "query": "全国高考数学卷的设计原则是什么？",
+      "expected": [],
+      "top5": [],
+      "false_hit": false
+    }
+  ],
+  "frozen_date": "2026-08-05"
+}

@@ -1,0 +1,324 @@
+name: eduagent-preprod
+
+x-app-environment: &app-environment
+  APP_ENV: "formal"
+  EDUAGENT_BUILD_SHA: "${EDUAGENT_BUILD_SHA:?set the frozen 40-character implementation SHA}"
+  DATABASE_URL_FILE: "/run/secrets/database_url"
+  SECRET_KEY_FILE: "/run/secrets/jwt_secret"
+  FORMAL_V2_RECEIPT_SIGNING_KEY_FILE: "/run/secrets/formal_v2_receipt_signing_key"
+  FORMAL_V2_RECEIPT_PUBLIC_KEY: "${FORMAL_V2_RECEIPT_PUBLIC_KEY:?set the non-secret base64 Ed25519 public key}"
+  FORMAL_V2_EXECUTION_TICKET_SECRET_FILE: "/run/secrets/formal_v2_execution_ticket_secret"
+  FORMAL_PROVIDER_SESSION_TICKET_SECRET_FILE: "/run/secrets/formal_provider_session_ticket_secret"
+  OPENAI_COMPATIBLE_API_KEY_FILE: "/run/secrets/provider_api_key"
+  LLM_PROVIDER: "${LLM_PROVIDER:-none}"
+  OPENAI_COMPATIBLE_BASE_URL: "${OPENAI_COMPATIBLE_BASE_URL:-}"
+  OPENAI_COMPATIBLE_MODEL: "${OPENAI_COMPATIBLE_MODEL:-}"
+  # Formal sessions never auto-retry: a retry leaves billability ambiguous and
+  # must end in a sealed FAIL rather than silently consume extra budget.
+  LLM_MAX_ATTEMPTS: "1"
+  LLM_STRUCTURED_MAX_MODEL_REPAIRS: "0"
+  FORMAL_GENERATION_PRICING_VERSION: "${FORMAL_GENERATION_PRICING_VERSION:-}"
+  FORMAL_GENERATION_INPUT_CNY_MICROS_PER_MILLION_TOKENS: "${FORMAL_GENERATION_INPUT_CNY_MICROS_PER_MILLION_TOKENS:-}"
+  FORMAL_GENERATION_OUTPUT_CNY_MICROS_PER_MILLION_TOKENS: "${FORMAL_GENERATION_OUTPUT_CNY_MICROS_PER_MILLION_TOKENS:-}"
+  KNOWLEDGE_RETRIEVAL_MODE: "keyword"
+  EMBEDDING_PROVIDER: "none"
+  RETRIEVAL_ALLOW_KEYWORD_FALLBACK: "false"
+  ARTIFACT_STORAGE_ROOT: "/var/lib/eduagent/artifacts"
+  CORS_ORIGINS: "https://${EDUAGENT_PUBLIC_HOST:?set the pre-production DNS name}"
+  TTS_ENABLED: "${TTS_ENABLED:-false}"
+  TTS_PROVIDER: "${TTS_PROVIDER:-none}"
+  KOKORO_TTS_URL: "http://tts:8088"
+  KOKORO_TTS_INTERNAL_TOKEN_FILE: "/run/secrets/tts_internal_token"
+  KOKORO_MODEL_DIR: "/models"
+  KOKORO_MODEL_REVISION: "${KOKORO_MODEL_REVISION:-}"
+  KOKORO_MODEL_MANIFEST_SHA256: "${KOKORO_MODEL_MANIFEST_SHA256:-}"
+  ARTIFACT_REAPER_INTERVAL_SECONDS: "86400"
+
+x-app-secrets: &app-secrets
+  - database_url
+  - jwt_secret
+  - formal_v2_receipt_signing_key
+  - formal_v2_execution_ticket_secret
+  - formal_provider_session_ticket_secret
+  - provider_api_key
+  - tts_internal_token
+  - worker_health_token
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-eduagent}"
+      POSTGRES_USER: "${POSTGRES_USER:-eduagent}"
+      POSTGRES_PASSWORD_FILE: "/run/secrets/postgres_password"
+    secrets:
+      - postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    security_opt:
+      - no-new-privileges:true
+
+  migrate:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    environment:
+      <<: *app-environment
+      GENERATION_WORKER_ENABLED: "false"
+      GENERATION_WORKER_EXTERNAL: "false"
+    secrets: *app-secrets
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - private
+    restart: "no"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "2"]
+    restart: unless-stopped
+    environment:
+      <<: *app-environment
+      GENERATION_WORKER_ENABLED: "false"
+      GENERATION_WORKER_EXTERNAL: "true"
+      GENERATION_WORKER_HEALTH_URL: "http://worker:8091/internal/v1/health"
+      GENERATION_WORKER_HEALTH_TOKEN_FILE: "/run/secrets/worker_health_token"
+    secrets: *app-secrets
+    volumes:
+      - artifact_data:/var/lib/eduagent/artifacts
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      worker:
+        condition: service_healthy
+      tts:
+        condition: service_healthy
+    networks:
+      - app
+      - private
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/health/ready', timeout=5)\""]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  worker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    command: ["python", "-m", "scripts.run_generation_worker", "--health-port", "8091"]
+    restart: unless-stopped
+    environment:
+      <<: *app-environment
+      GENERATION_WORKER_ENABLED: "true"
+      GENERATION_WORKER_EXTERNAL: "false"
+      GENERATION_WORKER_HEALTH_TOKEN_FILE: "/run/secrets/worker_health_token"
+    secrets: *app-secrets
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - app
+      - private
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; token=open('/run/secrets/worker_health_token').read().strip(); request=urllib.request.Request('http://127.0.0.1:8091/internal/v1/health', headers={'X-EduAGent-Worker-Token': token}); urllib.request.urlopen(request, timeout=5)\""]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  tts:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/tts.Dockerfile
+    command: ["uvicorn", "app.services.kokoro_tts_sidecar:app", "--host", "0.0.0.0", "--port", "8088"]
+    restart: unless-stopped
+    environment:
+      APP_ENV: "tts_sidecar"
+      TTS_ENABLED: "${TTS_ENABLED:-false}"
+      TTS_PROVIDER: "${TTS_PROVIDER:-none}"
+      KOKORO_TTS_INTERNAL_TOKEN_FILE: "/run/secrets/tts_internal_token"
+      KOKORO_MODEL_DIR: "/models"
+      KOKORO_MODEL_REVISION: "${KOKORO_MODEL_REVISION:-}"
+      KOKORO_MODEL_MANIFEST_SHA256: "${KOKORO_MODEL_MANIFEST_SHA256:-}"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_DATASETS_OFFLINE: "1"
+      NO_PROXY: "*"
+    secrets:
+      - tts_internal_token
+    volumes:
+      - kokoro_models:/models:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - private
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; token=open('/run/secrets/tts_internal_token').read().strip(); request=urllib.request.Request('http://127.0.0.1:8088/internal/v1/health', headers={'X-EduAGent-TTS-Token': token, 'X-EduAGent-TTS-Protocol': 'eduagent.kokoro.sidecar.v1'}); urllib.request.urlopen(request, timeout=5)\""]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  artifact-reaper:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/backend.Dockerfile
+    command: ["python", "-m", "scripts.run_artifact_reaper"]
+    restart: unless-stopped
+    environment:
+      <<: *app-environment
+      GENERATION_WORKER_ENABLED: "false"
+      GENERATION_WORKER_EXTERNAL: "false"
+    secrets: *app-secrets
+    volumes:
+      - artifact_data:/var/lib/eduagent/artifacts
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - private
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  backup:
+    image: postgres:16.6-alpine
+    command: ["/bin/sh", "/opt/eduagent/backup.sh"]
+    restart: unless-stopped
+    environment:
+      PGHOST: "postgres"
+      PGPORT: "5432"
+      PGDATABASE: "${POSTGRES_DB:-eduagent}"
+      PGUSER: "${POSTGRES_USER:-eduagent}"
+      PGPASSFILE: "/run/secrets/pgpass"
+      ARTIFACT_ROOT: "/var/lib/eduagent/artifacts"
+      BACKUP_ROOT: "/var/lib/eduagent/backups"
+      BACKUP_RETENTION_DAYS: "7"
+    secrets:
+      - pgpass
+    volumes:
+      - artifact_data:/var/lib/eduagent/artifacts:ro
+      - backup_data:/var/lib/eduagent/backups
+      - ../scripts/backup.sh:/opt/eduagent/backup.sh:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - private
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  frontend-nginx:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/frontend.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "443:8443"
+    secrets:
+      - tls_certificate
+      - tls_private_key
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - edge
+      - app
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  edge: {}
+  app: {}
+  private:
+    internal: true
+
+volumes:
+  postgres_data: {}
+  artifact_data: {}
+  backup_data: {}
+  kokoro_models:
+    external: true
+    name: "${KOKORO_MODEL_VOLUME:?provision the verified read-only Kokoro model volume}"
+
+secrets:
+  database_url:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/database_url"
+  postgres_password:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/postgres_password"
+  jwt_secret:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/jwt_secret"
+  formal_v2_receipt_signing_key:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/formal_v2_receipt_signing_key"
+  formal_v2_execution_ticket_secret:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/formal_v2_execution_ticket_secret"
+  formal_provider_session_ticket_secret:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/formal_provider_session_ticket_secret"
+  provider_api_key:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/provider_api_key"
+  tts_internal_token:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/tts_internal_token"
+  worker_health_token:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/worker_health_token"
+  pgpass:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/pgpass"
+  tls_certificate:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/tls_certificate.pem"
+  tls_private_key:
+    file: "${EDUAGENT_SECRETS_DIR:?set an absolute deployment-secret directory}/tls_private_key.pem"

@@ -1,0 +1,74 @@
+/**
+ * 智学工坊全局主题变量
+ * 依据《智学工坊 UI 设计规范 v1.0》定义
+ */
+:root {
+  /* ========== 主色系统（与 eduagent-tokens 对齐） ========== */
+  --primary-color: #0754fe;
+  --primary-container: #4e83fe;
+  --secondary-color: #6b38d4;
+  --secondary-container: #8455ef;
+  --tertiary-color: #006574;
+  --tertiary-container: #008092;
+
+  /* ========== 背景色 ========== */
+  --bg-page: #fefefe;
+  --bg-subtle: #fafbfc;
+  --bg-card: #ffffff;
+  --bg-light-blue: #eef4ff;
+  --bg-blue-gray: #e5eeff;
+  --bg-highlight: #dce9ff;
+
+  /* ========== 文字色 ========== */
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* ========== 边框色 ========== */
+  --border-normal: #e4e8ee;
+  --border-light: #edf0f3;
+  --border-focus: #0754fe;
+
+  /* ========== 功能色 ========== */
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --info-color: #0754fe;
+
+  /* ========== 圆角 ========== */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* ========== 间距（8px 体系） ========== */
+  --space-xs: 4px;
+  --space-base: 8px;
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  /* ========== 字体 ========== */
+  --font-zh: PingFang SC, Microsoft YaHei, Noto Sans SC, Source Han Sans SC, sans-serif;
+  --font-en: Inter, Plus Jakarta Sans, Arial, sans-serif;
+
+  /* ========== 布局尺寸 ========== */
+  --sidebar-width-user: 240px;
+  --sidebar-width-admin: 260px;
+  --header-height: 64px;
+  --content-max-width: 1180px;
+  --content-max-width-admin: 1440px;
+  --user-shell-max-width: 1768px;
+  --user-shell-gutter: clamp(32px, 3.8vw, 68px);
+  --user-hero-gradient: linear-gradient(112deg, #f6fbff 0%, #edf6ff 48%, #dcecff 100%);
+  --user-page-gradient: linear-gradient(180deg, rgba(238, 246, 255, 0.94) 0%, rgba(247, 251, 255, 0.98) 45%, #f8fbff 100%);
+
+  /* ========== 阴影 ========== */
+  --shadow-card: 0 4px 12px rgba(7, 84, 254, 0.08);
+  --shadow-dialog: 0 12px 24px rgba(7, 84, 254, 0.15);
+  --shadow-user-card: 0 16px 34px rgba(55, 101, 171, 0.08);
+}

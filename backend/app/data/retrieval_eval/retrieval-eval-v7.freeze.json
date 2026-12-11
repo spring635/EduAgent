@@ -1,0 +1,461 @@
+{
+  "contract_version": "knowledge.retrieval-eval-freeze.v1",
+  "dataset_id": "retrieval-eval-v7",
+  "dataset_version": "7",
+  "dataset_path": "retrieval-eval-v7.json",
+  "dataset_bytes": 255847,
+  "dataset_sha256": "89952a1dcac62acfc9cd7b80a471e11e36a189d0b7b28c785b7c8fc9fee93d2f",
+  "source_path": "../knowledge_base/rag_knowledge_base_demo.md",
+  "source_version": "rag-knowledge-base-demo-v1",
+  "source_sha256": "d332aac920c59d02efb8101654b5ed793c97fd608620a8556f1189f2139aad9d",
+  "scope": {
+    "data_scope": "test",
+    "synthetic": true,
+    "formal_knowledge_quality_evidence": false,
+    "competition_scale_claim_allowed": false,
+    "document_count": 1,
+    "canonical_chunk_count": 5,
+    "query_case_count": 210,
+    "cumulative_public_development_case_count": 180,
+    "newly_authored_development_case_count": 0,
+    "new_programmatic_holdout_case_count": 30,
+    "programmatic_holdout_only": true,
+    "cryptographic_seal_claim_allowed": false,
+    "independent_third_party_blind_test_claim_allowed": false
+  },
+  "partition_policy": {
+    "development_case_count": 180,
+    "holdout_case_count": 30,
+    "groups_by_split": {
+      "development": {
+        "exact_term": 36,
+        "code_symbol": 36,
+        "semantic_paraphrase": 36,
+        "cross_chapter": 36,
+        "no_answer": 36
+      },
+      "holdout": {
+        "exact_term": 6,
+        "code_symbol": 6,
+        "semantic_paraphrase": 6,
+        "cross_chapter": 6,
+        "no_answer": 6
+      }
+    },
+    "development_lineage": {
+      "v6_public_development_case_count": 180,
+      "v6_unconsumed_holdout_case_count": 30,
+      "inherited_v6_development_case_count": 180,
+      "inherited_v6_holdout_case_count": 0,
+      "new_v7_development_case_count": 0,
+      "query_or_truth_transformations": 0
+    },
+    "development_use": "cumulative authoritative candidate calibration; inherits only public v6 development records and never promotes the unconsumed v6 holdout",
+    "holdout_use": "single candidate execution only after v7 development PASS, candidate freeze and full pre-holdout regression",
+    "holdout_novelty_policy": "all 30 newly authored v7 holdout queries have zero normalized-query hash collisions, zero frozen-template collisions and character-trigram Jaccard below 0.55 against all 810 v1/v2/v3/v4/v5/v6 historical records and one another",
+    "post_holdout_change_policy": "preserve the consumed v7 report and create retrieval-eval-v8; never rerun v7 holdout",
+    "case_identity_policy": {
+      "contract_version": "knowledge.retrieval-eval-case-identity.v1",
+      "id_format": "v7-case-<first 16 lowercase hex chars of SHA-256>",
+      "id_namespace": "retrieval-eval-v7-opaque-case-id-v1",
+      "order_namespace": "retrieval-eval-v7-case-order-v1",
+      "label_dimensions_in_candidate_visible_id": []
+    }
+  },
+  "metric_definitions": {
+    "answerable_population": "Cases where expected_knowledge_insufficient=false; no-answer cases are excluded from MRR, recall and citation accuracy.",
+    "fallback_policy": "A keyword fallback observation has an empty effective hit list for hybrid-success metrics.",
+    "mrr_at_5": "Mean reciprocal rank of the first grade>0 canonical hit in ranks 1 through 5.",
+    "recall_at_3": "Macro average of grade>0 canonical selectors present in ranks 1 through 3.",
+    "citation_accuracy": "Fraction of answerable cases whose rank-1 effective canonical hit has relevance grade>0.",
+    "canonical_selector_resolution": "Both frozen truth selectors and returned chunk identities must resolve against the canonical five-chunk snapshot.",
+    "strict_abstention": "knowledge_insufficient=true and zero returned chunks.",
+    "latency_p95_ms": "Nearest-rank p95 over every case in the evaluated split after caller-controlled warmup.",
+    "external_activity": "Adapter-asserted runtime network dispatch count, external call count and external cost."
+  },
+  "candidate_parameters": {
+    "strategy": "bm25-exact-cosine-rrf",
+    "config_canonical_sha256": "66946722d5bf21a29a07547ddf71fa14160c5b447005920e3683b6e14436e5fe",
+    "keyword": {
+      "algorithm": "pure-python-bm25",
+      "k1": 1.2,
+      "b": 0.75
+    },
+    "vector": {
+      "algorithm": "exact-cosine",
+      "dimensions": 512,
+      "dtype": "float32",
+      "normalized": true,
+      "model": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "weights_bytes": 95827648,
+      "pooling": "CLS",
+      "query_instruction": "为这个句子生成表示以用于检索相关文章："
+    },
+    "fusion": {
+      "algorithm": "RRF",
+      "k": 60,
+      "stable_tie_break": "keyword rank ascending (nulls last), then vector score descending, then canonical source locator and chunk identity ascending"
+    },
+    "evaluation_top_k": 5,
+    "low_confidence_calibration": {
+      "allowed_split": "development",
+      "holdout_labels_allowed": false,
+      "metric": "max_vector_cosine",
+      "candidate_minimum": 0.475,
+      "status": "FROZEN_AFTER_DEVELOPMENT_CALIBRATION"
+    },
+    "reranker": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "Stage 6 fixes two-route RRF and does not authorize an external or local reranker."
+    },
+    "query_rewrite": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "Query rewriting would introduce another model decision surface before retrieval truth is frozen."
+    },
+    "graphrag": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "One document and five chunks do not justify a graph retrieval subsystem."
+    },
+    "confidence_decision": {
+      "metric": "max_vector_cosine",
+      "comparison_value": "raw_unrounded_float",
+      "reject_when": "value < 0.475",
+      "accept_at_boundary": "value == 0.475",
+      "reporting_rounding_must_not_affect_decision": true
+    },
+    "candidate_binding": {
+      "status": "PENDING_FIRST_AUTHORITATIVE_V7_DEVELOPMENT",
+      "input_fields": [
+        "case_id",
+        "query",
+        "query_tags"
+      ],
+      "forbidden_input_fields": [
+        "required_points",
+        "canonical_selector_ids",
+        "relevance_judgments",
+        "expected_knowledge_insufficient",
+        "lineage",
+        "version_query_audit"
+      ],
+      "freeze_on_first_pass": [
+        "candidate_signature",
+        "retrieval_config_canonical_sha256",
+        "embedding_model_and_revision",
+        "dependency_sbom_sha256",
+        "active_index_signature",
+        "evaluation_definition_sha256"
+      ]
+    },
+    "config_reference_status": "PRE_V7_CANDIDATE_FREEZE_REFERENCE_ONLY",
+    "semantic_only_ambiguity": {
+      "mode": "fail_closed",
+      "applies_when": "no_required_points_and_no_positive_bm25_candidate",
+      "metric": "raw_top1_minus_top2_vector_cosine",
+      "raw_max_cosine_lower_inclusive": 0.475,
+      "raw_max_cosine_upper_exclusive": 0.5,
+      "minimum_margin": 0.002,
+      "comparison": "reject_below"
+    }
+  },
+  "gates": {
+    "canonical_selector_resolution": 1,
+    "global_mrr_at_5_minimum_delta": 0.1,
+    "global_recall_at_3_minimum_delta": 0.05,
+    "semantic_mrr_at_5_minimum_delta": 0.2,
+    "semantic_recall_at_3_minimum_delta": 0.15,
+    "cross_chapter_recall_at_3_minimum_delta": 0.1,
+    "exact_term_non_regression": true,
+    "code_symbol_non_regression": true,
+    "citation_accuracy_non_regression": true,
+    "holdout_no_answer_strict_abstention": "6/6",
+    "holdout_answerable_not_false_insufficient": "at least 23/24",
+    "cpu_warm_latency_p95_ms_maximum": 500,
+    "five_chunk_index_build_seconds_maximum": 60,
+    "runtime_network_dispatch_count": 0,
+    "external_call_count": 0,
+    "external_cost": 0
+  },
+  "prior_version_history": {
+    "retrieval_eval_v1": {
+      "dataset_sha256": "f5efe477a8e8c90d456fbdda9efeed4a964dfe55cf24ff68adbcecd0286d5b40",
+      "freeze_sha256": "38d5d899a06d1b3217cda9c869ec36564be427ce3ef5f1cca6fc8f5f38818458",
+      "development_case_count": 30,
+      "evaluation_version_status": "CLOSED_PRE_HOLDOUT",
+      "blocked_before_reservation_unconsumed_public_holdout_case_count": 30,
+      "inherited_unconsumed_holdout_case_count": 0,
+      "holdout_execution_claim": "NOT_EXECUTED_AS_V1_CANDIDATE_HOLDOUT",
+      "blocker_report_path": "evidence/retrieval-eval-v1-pre-holdout-regression-blocker.json",
+      "blocker_report_sha256": "64e24b89856ddccf84d74ba7863de71ca9ea45b27dd1f1cfb06635b0acc2a93b"
+    },
+    "retrieval_eval_v2": {
+      "dataset_sha256": "d657cc2446d66ff42453d453efbfcf0cc0347bfe2925e97fc79d75ce8f3fea9b",
+      "freeze_sha256": "ea721299a44cf9f090ef471627e37c3743eebccdf4c9a838e1ed14f35e8b18e5",
+      "development_case_count": 60,
+      "consumed_holdout_case_count": 30,
+      "evaluation_version_status": "HOLDOUT_FAIL",
+      "holdout_status": "FAIL",
+      "holdout_consumed": true,
+      "holdout_report_path": "evidence/retrieval-eval-v2-holdout-once.json",
+      "holdout_report_sha256": "ab453abb9545f7e7a8e40118f2f215c2678ad23cd91f85bc8882cd004e94df78"
+    },
+    "retrieval_eval_v3": {
+      "dataset_sha256": "53a35bad532fdf12bdf3fc9f3d215612748d1d7b0e08cae2937cc8a2bded941b",
+      "freeze_sha256": "28383bcf18953fa323500fe03c81360cc8e19729e39ac45c03bb00021d7e852f",
+      "development_case_count": 90,
+      "consumed_holdout_case_count": 30,
+      "evaluation_version_status": "HOLDOUT_FAIL",
+      "holdout_status": "FAIL",
+      "holdout_consumed": true,
+      "holdout_report_path": "evidence/retrieval-eval-v3-holdout-once.json",
+      "holdout_report_sha256": "bd5257b97f8c346d9a2d8f31a57f0eb33d09ddf1b2f4d51ed41c2b33cee3204f",
+      "holdout_report_canonical_json_sha256": "6e09c4349df3786e4cb5041ddc248b6181facc44550c8b17840dee46bcfd047c",
+      "final_state_path": "retrieval-eval-v3.state.json",
+      "final_state_sha256": "bda8776c5784d0614eae027baa6947d71b37e230a33ad867ced67f26ed5e7f80",
+      "candidate_signature": "sha256:7cd3660e5ab6184a9ec3bde4becfdd3fa458d2c0d7ed10c985d5463fa7f17e0d",
+      "evaluation_definition_sha256": "f620bbec2a728b1f6803ee819c94a7e4f8d125650214ea001bd935a96474b963",
+      "holdout_reservation_id": "043b75dbdb742ea3229638b8934be705a15c2b92102e69ca4b26fd0890f8f7f8",
+      "failed_gates": [
+        "exact_term_mrr_at_5_non_regression",
+        "exact_term_citation_accuracy_non_regression",
+        "code_symbol_mrr_at_5_non_regression",
+        "code_symbol_recall_at_3_non_regression",
+        "code_symbol_citation_accuracy_non_regression",
+        "answerable_not_false_insufficient"
+      ],
+      "no_answer_strict_abstention": "6/6",
+      "answerable_not_false_insufficient": "22/24"
+    },
+    "retrieval_eval_v4": {
+      "dataset_sha256": "0be9491be2f2e3cf136c6c6e6cb0fc1f8afa7bbab95dc717ec827cb60405588c",
+      "freeze_sha256": "b4412494db71d96e6f2b5f378648670e71826846c231bd62c03514abf8794403",
+      "development_case_count": 120,
+      "consumed_holdout_case_count": 30,
+      "evaluation_version_status": "HOLDOUT_FAIL",
+      "holdout_status": "FAIL",
+      "holdout_consumed": true,
+      "holdout_report_path": "evidence/retrieval-eval-v4-holdout-once.json",
+      "holdout_report_sha256": "096f33dc1faa651c85f4a2e079e69c47e9675b9b2660dd6096985b983be4788c",
+      "holdout_report_canonical_json_sha256": "5f3f539b047b2f319e4f45b8163a6a828bb704e5e14f0605930dc9da8796c11e",
+      "final_state_path": "retrieval-eval-v4.state.json",
+      "final_state_sha256": "4d3a1f415d88926978d29d8eb1394c9c83b69fdd9ebec247be98cccec8f7bb8b",
+      "candidate_signature": "sha256:f21f61a2d1aa3f8cb60ccfb79e282671689f29fc14734f7e94786506c7425fb3",
+      "evaluation_definition_sha256": "8ee7da53c7a1110951edc69832d79dca503559559b9f0cc443fd2ced167fba82",
+      "holdout_reservation_id": "2668699eb5b6704eafd981f54a28d9e1dbadb896bc40c685f4ef2ea60ce356d4",
+      "failed_gates": [
+        "five_chunk_index_build"
+      ],
+      "no_answer_strict_abstention": "6/6",
+      "answerable_not_false_insufficient": "24/24",
+      "index_build_seconds": 66.036
+    },
+    "retrieval_eval_v5": {
+      "dataset_sha256": "e5dd439224b4a650b1f6ea5dc90f62ac90179f99ceb998a5231f5c3dad0ad19c",
+      "freeze_sha256": "59b275c12b195cb19f9c78f848a9b9fb99cdc510ba2797424017b420aceb696e",
+      "development_case_count": 150,
+      "consumed_holdout_case_count": 30,
+      "evaluation_version_status": "HOLDOUT_FAIL",
+      "holdout_status": "FAIL",
+      "holdout_consumed": true,
+      "holdout_report_path": "evidence/retrieval-eval-v5-holdout-once.json",
+      "holdout_report_sha256": "8847c0bdc6f216cd1399a2ff8c95969dabc62f2a3b2f53c4d3122d372577edca",
+      "holdout_report_canonical_json_sha256": "ab4604e3d3c2aae722976881a1c4ea329aae124914e4000be0ec4228507e9dbb",
+      "final_state_path": "retrieval-eval-v5.state.json",
+      "final_state_sha256": "c6fe132ca508af1364782fd59913305a3ed5e4dc6ea394f24a234ab0ffa810f6",
+      "candidate_signature": "sha256:f21f61a2d1aa3f8cb60ccfb79e282671689f29fc14734f7e94786506c7425fb3",
+      "evaluation_definition_sha256": "73885eeefb9aa5404ce54b3ed7ab06ca2b557f727bd297f4b13b174c87962626",
+      "holdout_reservation_id": "9de9217fdb0798fc94a3c5c77c4864f013230f2d735491b9d6dbccfba07fd159",
+      "failed_gates": [
+        "cross_chapter_recall_at_3_delta",
+        "exact_term_mrr_at_5_non_regression",
+        "exact_term_citation_accuracy_non_regression",
+        "no_answer_strict_abstention"
+      ],
+      "no_answer_strict_abstention": "5/6",
+      "answerable_not_false_insufficient": "24/24",
+      "index_build_seconds": 23.858
+    },
+    "retrieval_eval_v6": {
+      "dataset_sha256": "ffa46abedf169b919c6926043efca8b97b02012c8afc916bd2498f50ced883a6",
+      "freeze_sha256": "4e67cb71531cde3af4a311b7c8f166926001e6bbdd231e47d87a6b5be9b011b3",
+      "initial_data_freeze_sha256": "9c4e1e4680af7ad42948d1cbec6461c03cf765e9320fe7def3ae42f72f782477",
+      "development_case_count": 180,
+      "unconsumed_holdout_case_count": 30,
+      "evaluation_version_status": "DEVELOPMENT_PROTOCOL_FAIL_PRE_HOLDOUT",
+      "programmatic_development_status": "PASS",
+      "strict_development_answerable_not_false_insufficient": "143/144",
+      "required_development_answerable_not_false_insufficient": "144/144",
+      "holdout_status": "NOT_RUN",
+      "holdout_consumed": false,
+      "holdout_execution_claim": "NOT_EXECUTED_AS_V6_CANDIDATE_HOLDOUT",
+      "inherited_public_development_case_count": 180,
+      "inherited_holdout_case_count": 0
+    }
+  },
+  "development_attempts": [
+    {
+      "attempt_number": 1,
+      "status": "FAIL",
+      "candidate_signature": "sha256:5d0ed543c46a32b71997c8742d7c6fddf026c7e41fa8dbd69d49378cfb7f02f8",
+      "report_path": "evidence/retrieval-eval-v7-development-attempt-01.json",
+      "report_sha256": "8eb27c6f432b66258ed164c3b4d08ac37cf91a714ff64172d9510eff0f21cb13",
+      "report_raw_sha256": "b5d1e40755b1bf0fba4af13557a4960318e1bd83e0028c356f6a7cd59ae2cd14",
+      "report_canonical_json_sha256": "8eb27c6f432b66258ed164c3b4d08ac37cf91a714ff64172d9510eff0f21cb13",
+      "failed_gates": [
+        "answerable_not_false_insufficient"
+      ]
+    },
+    {
+      "attempt_number": 2,
+      "status": "PASS",
+      "candidate_signature": "sha256:520331c33e16f1b024d7e537fa0a246781912150ae92f3160f09dd91ddcc144b",
+      "report_path": "evidence/retrieval-eval-v7-development-attempt-02.json",
+      "report_sha256": "b402ea5f3f0dadee589a024f7c0c627ae5c84c86687911c273fb1492d8757a90",
+      "report_raw_sha256": "e6a1dcec6e1adb142325cdfa1be167029e57bd78ac97f5241db064f10afeedb2",
+      "report_canonical_json_sha256": "b402ea5f3f0dadee589a024f7c0c627ae5c84c86687911c273fb1492d8757a90",
+      "failed_gates": [],
+      "calibration_receipt_path": "evidence/retrieval-eval-v7-development-attempt-02-calibration.json",
+      "calibration_receipt_sha256": "5ff919f39100a480c501240b6f7368f9cb7c7c27a183f6a3e49b7b903e16cdb9",
+      "calibration_receipt_canonical_json_sha256": "560b440e143e162ca337aebe23f1f7271ad4df82f085e1fc276c5eca05803582"
+    }
+  ],
+  "development_result": {
+    "status": "PASS",
+    "holdout_status": "PASS",
+    "candidate_signature_at_execution": "sha256:520331c33e16f1b024d7e537fa0a246781912150ae92f3160f09dd91ddcc144b",
+    "evaluation_definition_sha256": "34d4afabe83370f92b3ff6300e57ed2a7d7553a5cb027e2fde3127122ae74079",
+    "development_attempt_number": 2,
+    "report_path": "evidence/retrieval-eval-v7-development-attempt-02.json",
+    "report_sha256": "e6a1dcec6e1adb142325cdfa1be167029e57bd78ac97f5241db064f10afeedb2",
+    "report_raw_sha256": "e6a1dcec6e1adb142325cdfa1be167029e57bd78ac97f5241db064f10afeedb2",
+    "report_canonical_json_sha256": "b402ea5f3f0dadee589a024f7c0c627ae5c84c86687911c273fb1492d8757a90",
+    "calibration_receipt_path": "evidence/retrieval-eval-v7-development-attempt-02-calibration.json",
+    "calibration_receipt_sha256": "5ff919f39100a480c501240b6f7368f9cb7c7c27a183f6a3e49b7b903e16cdb9",
+    "calibration_receipt_canonical_json_sha256": "560b440e143e162ca337aebe23f1f7271ad4df82f085e1fc276c5eca05803582",
+    "state_path": "retrieval-eval-v7.state.json",
+    "state_sha256": "34f6cad155ac0fef416f1ba6f736f3134590ddcc648ff5c90a7363751fdf031a",
+    "state_canonical_json_sha256": "83402e4e33a1caa00b910f07b753e344754c10d2c032e420da952fb315743425",
+    "failed_gates": [],
+    "no_answer_strict_abstention": "36/36",
+    "answerable_not_false_insufficient": "144/144",
+    "runtime_network_dispatch_count": 0,
+    "external_call_count": 0,
+    "external_cost_usd": 0.0,
+    "index_build_seconds": 0.194,
+    "cpu_latency_p95_ms": 103.175,
+    "programmatic_gate_count": 22,
+    "programmatic_passed_gate_count": 22,
+    "candidate_freeze": {
+      "candidate_implementation_commit": "638d32d75e9d06d390989b539016e360bf5cf415",
+      "candidate_signature": "sha256:520331c33e16f1b024d7e537fa0a246781912150ae92f3160f09dd91ddcc144b",
+      "candidate_implementation_files_sha256": {
+        "alembic/versions/20260731_1300_add_hybrid_retrieval_materialization.py": "0ee32feda08d80b5132e34939af5edecf5ace7890d4900d630485c732ebf4fd1",
+        "app/models/knowledge.py": "63a51fdf7509015db7a599ec4935cb1a0c4930bc7a2cacada03e1773da92d52a",
+        "app/services/knowledge_authority.py": "deb33ca5273dfcb5fdcf932c2517d9fcb923c63d54b440b73a56c3cdedf5cdb5",
+        "app/services/knowledge_lifecycle_service.py": "a837e58acd4e0d149a4a8fde62e0a883919b7defb7c75864f8e4d7eabef0c9e1",
+        "app/services/knowledge_retrieval_service.py": "9aa6397feeeb5e01f8dc2d0aaa29a9c81ffde58aa5264108e7e8073f6ceec460",
+        "app/services/knowledge_term_policy.py": "595dff07d68e061ce9c461199f7e0a2731b2eea47c4f6efe5f9b3f403548698a",
+        "app/services/markdown_knowledge_service.py": "3c4938a7a638eda9fb98a7194e89d29e6684ee70c2f327b099b2dd1c840a99e8",
+        "app/services/retrieval_evaluation_adapter.py": "4884366ea559eec9254af4c901a834108a7d9f107633aa0d430772297d204a2e",
+        "app/services/retrieval_evaluation_service.py": "1c54482a2e934e8a3e9b55f41d645b93ac252fe4ed9318e9f6dc7778c47f0664",
+        "scripts/run_retrieval_evaluation.py": "9645e83924acc9869b1c94c5272cb446a931624d2a02407c443d12695dcff1d0"
+      },
+      "retrieval_config_canonical_sha256": "bdfa9f0041b463b9904df63dd53a8cd07d17d41d95f21be68c66251966d99466",
+      "embedding_model": "BAAI/bge-small-zh-v1.5",
+      "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "embedding_weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "embedding_weights_bytes": 95827648,
+      "embedding_snapshot_manifest_sha256": "764ff7a96ddb9c8d0b071ddc047849f2c0bcdf011fbf89c0984c2874aa19c504",
+      "document_serialization_version": "eduagent-bge-document-v3",
+      "query_serialization_version": "eduagent-bge-query-v2",
+      "query_code_token_emphasis": "repeat-inline-code-literals-twice-v1",
+      "vector_score_space": "bge-cls-sha256-anchor-projection-v1",
+      "vector_representation_sha256": "04be24f8eaef616876e792e96a7eae00e551e7bedddff3b1c628ee16e44843d2",
+      "dependency_sbom_path": "retrieval-sbom-v1.json",
+      "dependency_sbom_sha256": "1d63dc80897cc868c02f91ae405a237e5d524be443af12c41e415ac74eff5772",
+      "active_index_signature_sha256": "4ed6dd11fbf90835465f0058c465fbfe9411000be2bb1798404c33ca6b257130",
+      "active_index_status": "validated",
+      "activation_pointer_revision": 1,
+      "evaluation_definition_sha256": "34d4afabe83370f92b3ff6300e57ed2a7d7553a5cb027e2fde3127122ae74079",
+      "ephemeral_rebuild": {
+        "network_dispatch": "socket-forbidden-by-adapter",
+        "query_execution": 0,
+        "index_build_seconds": 0.161
+      }
+    },
+    "calibration_scope": {
+      "development_only": true,
+      "holdout_truth_accessed": false,
+      "candidate_parameter_mutated": false
+    }
+  },
+  "holdout_result": {
+    "status": "PASS",
+    "consumed": true,
+    "candidate_signature_at_execution": "sha256:520331c33e16f1b024d7e537fa0a246781912150ae92f3160f09dd91ddcc144b",
+    "evaluation_definition_sha256": "34d4afabe83370f92b3ff6300e57ed2a7d7553a5cb027e2fde3127122ae74079",
+    "development_attempt_number": 2,
+    "reservation_id": "f930cd42a9ad8f68591a81545ca5eb5802ccd875822cfc5beb22548b989b29b9",
+    "report_path": "evidence/retrieval-eval-v7-holdout-once.json",
+    "report_sha256": "3b6430c4816d19a21067a01135a1aa4300b64241dbd280a8105173ce53fda29e",
+    "report_raw_sha256": "3b6430c4816d19a21067a01135a1aa4300b64241dbd280a8105173ce53fda29e",
+    "report_canonical_json_sha256": "296eb619e3d27f8d685e0734b02eb155425630f9786f2c4532cbd8ad17280416",
+    "state_path": "retrieval-eval-v7.state.json",
+    "state_sha256": "1e87f91044d3d2585b31e7873b13d98020b2a2266cb57651d77d85450ed1c574",
+    "state_canonical_json_sha256": "7e007e0e6fed66bd108f099009923055c6b79b7d704fc2c7e8a9cf5ae3e9ab4d",
+    "pre_holdout_gate_receipt_path": "evidence/retrieval-eval-v7-pre-holdout-gates.json",
+    "pre_holdout_gate_receipt_raw_sha256": "807a3386eb907615161263a59e7297857335cfe2a9a5a0d9ff89913ffb0ad6b0",
+    "pre_holdout_gate_receipt_canonical_json_sha256": "5d7595b6ffdd1c71af974361ac517b42460145c1b2101cb994be7e3b37caa24f",
+    "failed_gates": [],
+    "no_answer_strict_abstention": "6/6",
+    "answerable_not_false_insufficient": "24/24",
+    "runtime_network_dispatch_count": 0,
+    "external_call_count": 0,
+    "external_cost_usd": 0.0,
+    "fallback_count": 0,
+    "index_build_seconds": 0.169,
+    "cpu_latency_p95_ms": 99.776,
+    "programmatic_gate_count": 21,
+    "programmatic_passed_gate_count": 21
+  },
+  "version_disposition": {
+    "status": "HOLDOUT_PASS",
+    "development": "PASS",
+    "candidate": "FROZEN",
+    "stage6_offline_status": "OFFLINE_PASS",
+    "stage7_offline_development": "ALLOWED",
+    "holdout": {
+      "status": "PASS",
+      "consumed": true,
+      "reservation_id": "f930cd42a9ad8f68591a81545ca5eb5802ccd875822cfc5beb22548b989b29b9",
+      "report_path": "evidence/retrieval-eval-v7-holdout-once.json"
+    }
+  },
+  "keyword_baseline": {
+    "strategy": "knowledge.keyword-baseline.v1",
+    "path": "retrieval-eval-v7-keyword-baseline.json",
+    "sha256": "6ca60a25f95bb1380e49fc24fec3e58fb606729b54927ff3729fe641c6b8ceb0",
+    "status": "FROZEN"
+  },
+  "gate_policy_version": "knowledge.retrieval-eval-gate-policy.v2",
+  "development_gate_policy": {
+    "strict_answerable_acceptance": "all",
+    "answerable_not_false_insufficient": "144/144",
+    "allowed_false_insufficient_count": 0,
+    "expected_case_count": 180,
+    "expected_answerable_case_count": 144,
+    "expected_no_answer_case_count": 36,
+    "groups": {
+      "exact_term": 36,
+      "code_symbol": 36,
+      "semantic_paraphrase": 36,
+      "cross_chapter": 36,
+      "no_answer": 36
+    },
+    "v6_unconsumed_holdout_promoted": false,
+    "policy_reason": "v6 did not consume its holdout; v7 may not convert private holdout truth into development calibration"
+  },
+  "initial_data_freeze_sha256": "d2f85a7994b1ca0d42f1a3eff8e7794ab1c44a92b45942e424719857a09a4ac1"
+}

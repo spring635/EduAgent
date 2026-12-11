@@ -1,0 +1,99 @@
+:root {
+  --ea-primary: #0754fe;
+  --ea-primary-hover: #0648e8;
+  --ea-primary-active: #053fd0;
+  --ea-primary-soft: #eef4ff;
+  --ea-primary-soft-2: #f4f7ff;
+
+  --ea-text-primary: #0f172a;
+  --ea-text-secondary: #64748b;
+  --ea-text-tertiary: #94a3b8;
+  --ea-text-disabled: #b7c0cc;
+
+  --ea-bg-page: #fefefe;
+  --ea-bg-white: #ffffff;
+  --ea-bg-subtle: #fafbfc;
+  --ea-bg-muted: #f5f7fa;
+  --ea-bg-placeholder: #f1f3f5;
+
+  --ea-border: #e4e8ee;
+  --ea-border-light: #edf0f3;
+  --ea-border-strong: #d8dee8;
+
+  --ea-success: #22c55e;
+  --ea-success-soft: #ecfdf3;
+  --ea-warning: #f59e0b;
+  --ea-danger: #ef4444;
+  --ea-progress-track: #e8ecf1;
+  --ea-skeleton: #f1f3f5;
+  --ea-skeleton-highlight: #f7f8f9;
+
+  --ea-radius-xs: 6px;
+  --ea-radius-control: 8px;
+  --ea-radius-md: 12px;
+  --ea-radius-card: 14px;
+  --ea-radius-lg: 16px;
+
+  --ea-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.025);
+  --ea-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.035);
+  --ea-shadow-card: 0 3px 12px rgba(15, 23, 42, 0.035);
+
+  --ea-font-family: Inter, "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ea-font-hero-title: 40px;
+  --ea-font-page-title: 34px;
+  --ea-font-section-title: 20px;
+  --ea-font-card-title: 17px;
+  --ea-font-body: 14px;
+  --ea-font-body-large: 15px;
+  --ea-font-caption: 13px;
+  --ea-font-nav: 14px;
+
+  --ea-header-height: 68px;
+  --ea-footer-min-height: 150px;
+  --ea-user-page-max-width: 1228px;
+  --ea-home-max-width: var(--ea-user-page-max-width);
+  --ea-generation-initial-max-width: var(--ea-user-page-max-width);
+  --ea-generation-running-max-width: var(--ea-user-page-max-width);
+  --ea-my-courses-max-width: var(--ea-user-page-max-width);
+  --ea-learning-center-max-width: var(--ea-user-page-max-width);
+
+  --el-color-primary: var(--ea-primary);
+  --el-color-primary-light-3: #6b9afe;
+  --el-color-primary-light-5: #9db9ff;
+  --el-color-primary-light-7: #c5d7ff;
+  --el-color-primary-light-8: #e2ecff;
+  --el-color-primary-light-9: var(--ea-primary-soft);
+  --el-color-primary-dark-2: var(--ea-primary-active);
+}
+
+.ea-user-page-intro {
+  box-sizing: border-box;
+  height: 159px;
+  padding-top: 41px;
+}
+
+.ea-user-page-intro h1 {
+  margin: 0;
+  color: var(--ea-text-primary);
+  font-size: var(--ea-font-page-title);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 46px;
+}
+
+.ea-user-page-intro p {
+  margin: 5px 0 0;
+  color: var(--ea-text-secondary);
+  font-size: var(--ea-font-body-large);
+  letter-spacing: normal;
+  line-height: 24px;
+}
+
+@media (max-width: 480px) {
+  .ea-user-page-intro {
+    height: auto;
+    min-height: 126px;
+    padding-top: 28px;
+  }
+}

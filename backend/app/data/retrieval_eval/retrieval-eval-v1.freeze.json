@@ -1,0 +1,177 @@
+{
+  "contract_version": "knowledge.retrieval-eval-freeze.v1",
+  "dataset_id": "retrieval-eval-v1",
+  "dataset_version": "1",
+  "dataset_path": "retrieval-eval-v1.json",
+  "dataset_bytes": 41082,
+  "dataset_sha256": "f5efe477a8e8c90d456fbdda9efeed4a964dfe55cf24ff68adbcecd0286d5b40",
+  "source_path": "../knowledge_base/rag_knowledge_base_demo.md",
+  "source_version": "rag-knowledge-base-demo-v1",
+  "source_sha256": "d332aac920c59d02efb8101654b5ed793c97fd608620a8556f1189f2139aad9d",
+  "scope": {
+    "data_scope": "test",
+    "synthetic": true,
+    "formal_knowledge_quality_evidence": false,
+    "competition_scale_claim_allowed": false,
+    "document_count": 1,
+    "canonical_chunk_count": 5
+  },
+  "partition_policy": {
+    "development_case_count": 30,
+    "holdout_case_count": 30,
+    "groups_per_split": {
+      "exact_term": 6,
+      "code_symbol": 6,
+      "semantic_paraphrase": 6,
+      "cross_chapter": 6,
+      "no_answer": 6
+    },
+    "development_use": "candidate calibration and low-confidence threshold selection",
+    "holdout_use": "single execution after development PASS",
+    "post_holdout_change_policy": "preserve the failed report and create retrieval-eval-v2"
+  },
+  "metric_definitions": {
+    "answerable_population": "Cases where expected_knowledge_insufficient=false; no-answer cases are excluded from MRR, recall and citation accuracy.",
+    "fallback_policy": "A keyword fallback observation has an empty effective hit list for hybrid-success metrics.",
+    "mrr_at_5": "Mean reciprocal rank of the first grade>0 canonical hit in ranks 1 through 5.",
+    "recall_at_3": "Macro average of grade>0 canonical selectors present in ranks 1 through 3.",
+    "citation_accuracy": "Fraction of answerable cases whose rank-1 effective canonical hit has relevance grade>0.",
+    "canonical_selector_resolution": "Both frozen truth selectors and returned chunk identities must resolve against the canonical five-chunk snapshot.",
+    "strict_abstention": "knowledge_insufficient=true and zero returned chunks.",
+    "latency_p95_ms": "Nearest-rank p95 over all 30 cases after caller-controlled warmup.",
+    "external_activity": "Adapter-asserted runtime network dispatch count, external call count and external cost."
+  },
+  "candidate_parameters": {
+    "strategy": "bm25-exact-cosine-rrf",
+    "config_canonical_sha256": "b5efbdebabb3648d5b2ead77a8931e365a053b7ddfe87a29643dd5b0d55b8169",
+    "keyword": {
+      "algorithm": "pure-python-bm25",
+      "k1": 1.2,
+      "b": 0.75
+    },
+    "vector": {
+      "algorithm": "exact-cosine",
+      "dimensions": 512,
+      "dtype": "float32",
+      "normalized": true,
+      "model": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "weights_bytes": 95827648,
+      "pooling": "CLS",
+      "query_instruction": "为这个句子生成表示以用于检索相关文章："
+    },
+    "fusion": {
+      "algorithm": "RRF",
+      "k": 60,
+      "stable_tie_break": "keyword rank ascending (nulls last), then vector score descending, then canonical source locator and chunk identity ascending"
+    },
+    "evaluation_top_k": 5,
+    "low_confidence_calibration": {
+      "allowed_split": "development",
+      "holdout_labels_allowed": false,
+      "metric": "max_vector_cosine",
+      "candidate_minimum": 0.475,
+      "status": "FROZEN_AFTER_DEVELOPMENT_CALIBRATION"
+    },
+    "reranker": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "Stage 6 fixes two-route RRF and does not authorize an external or local reranker."
+    },
+    "query_rewrite": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "Query rewriting would introduce another model decision surface before retrieval truth is frozen."
+    },
+    "graphrag": {
+      "status": "DEFERRED_WITH_REASON",
+      "reason": "One document and five chunks do not justify a graph retrieval subsystem."
+    }
+  },
+  "gates": {
+    "canonical_selector_resolution": 1.0,
+    "global_mrr_at_5_minimum_delta": 0.1,
+    "global_recall_at_3_minimum_delta": 0.05,
+    "semantic_mrr_at_5_minimum_delta": 0.2,
+    "semantic_recall_at_3_minimum_delta": 0.15,
+    "cross_chapter_recall_at_3_minimum_delta": 0.1,
+    "exact_term_non_regression": true,
+    "code_symbol_non_regression": true,
+    "citation_accuracy_non_regression": true,
+    "holdout_no_answer_strict_abstention": "6/6",
+    "holdout_answerable_not_false_insufficient": "at least 23/24",
+    "cpu_warm_latency_p95_ms_maximum": 500,
+    "five_chunk_index_build_seconds_maximum": 60,
+    "runtime_network_dispatch_count": 0,
+    "external_call_count": 0,
+    "external_cost": 0
+  },
+  "development_attempts": [
+    {
+      "attempt_number": 1,
+      "status": "FAIL",
+      "candidate_signature": "sha256:70f1b261c619e00154ff82c725cc026a69d25374c2e5edc1ccfd14f35fe7c855",
+      "report_path": "evidence/retrieval-eval-v1-development-final-candidate.json",
+      "report_sha256": "a8cee4c2bd1aba9e1e081a79cbcee313842d5dd77ca1c36744dbf20707024e04",
+      "report_canonical_json_sha256": "a09a284412b3372866a3e3da7e30d6fa3dec7fea1919c0ad3aed72243372d06e",
+      "failed_gates": [
+        "code_symbol_mrr_at_5_non_regression",
+        "code_symbol_citation_accuracy_non_regression",
+        "no_answer_strict_abstention"
+      ]
+    },
+    {
+      "attempt_number": 2,
+      "status": "PASS",
+      "candidate_signature": "sha256:966eeead950d536cf225dfdfa7546052d95b83011e746c24429680b6775c1e02",
+      "report_path": "evidence/retrieval-eval-v1-development-remediation-attempt-02.json",
+      "report_sha256": "7e270a9bea0d6de5ab41e9388df3aab06a5a9c91703535cae2812c5a81d13e8f",
+      "report_canonical_json_sha256": "16707b821838ea3b3f76a7aa7895f7ab42113550a7325eea65abb5dbc2e0754f",
+      "failed_gates": []
+    }
+  ],
+  "development_result": {
+    "status": "PASS",
+    "candidate_signature_at_execution": "sha256:966eeead950d536cf225dfdfa7546052d95b83011e746c24429680b6775c1e02",
+    "retrieval_config_canonical_sha256_at_execution": "b5efbdebabb3648d5b2ead77a8931e365a053b7ddfe87a29643dd5b0d55b8169",
+    "evaluation_definition_sha256": "9a9107767dd466a7cffea4f6ad6321db62ab5da70a6b10f87e9ad9234f2b95c1",
+    "report_path": "evidence/retrieval-eval-v1-development-remediation-attempt-02.json",
+    "report_sha256": "7e270a9bea0d6de5ab41e9388df3aab06a5a9c91703535cae2812c5a81d13e8f",
+    "report_canonical_json_sha256": "16707b821838ea3b3f76a7aa7895f7ab42113550a7325eea65abb5dbc2e0754f",
+    "state_path": "retrieval-eval-v1.state.json",
+    "state_sha256": "0e0784c3665dde90732a89a72a7bebf22d6ccd04bd59813468f18bea594b226a",
+    "calibration_decision": {
+      "minimum_before": 0.45,
+      "minimum_after": 0.475,
+      "status": "FROZEN_AFTER_DEVELOPMENT_CALIBRATION",
+      "ranking_parameters_changed": true
+    },
+    "failed_gates": [],
+    "holdout_status": "NOT_RUN"
+  },
+  "keyword_baseline": {
+    "strategy": "knowledge.keyword-baseline.v1",
+    "path": "retrieval-eval-v1-keyword-baseline.json",
+    "sha256": "8aeac4deed04d3624d39a3d162418c3aa561d4b92f1d1ccd39ae05f48225b48d"
+  },
+  "version_disposition": {
+    "blocker_report_canonical_json_sha256": "83cacd2f306b29af6b3ffa378646a1a70c60008ddfe038ac2f7ae937e13e0371",
+    "blocker_report_path": "evidence/retrieval-eval-v1-pre-holdout-regression-blocker.json",
+    "blocker_report_sha256": "64e24b89856ddccf84d74ba7863de71ca9ea45b27dd1f1cfb06635b0acc2a93b",
+    "candidate": "DISQUALIFIED_PRE_HOLDOUT",
+    "closed_state_canonical_json_sha256": "670fde4fb7939410f9a035248159d3502dc0fe85c975f4b15cb2d03f3879cf69",
+    "closed_state_path": "retrieval-eval-v1.state.json",
+    "closed_state_sha256": "4a2294cf74222112e02a9b3a32de76dcc7f1527b7df5b580355baf805e197358",
+    "development": "PASS_AS_EXECUTED",
+    "development_pass_state_path": "evidence/retrieval-eval-v1-development-pass-state.json",
+    "development_pass_state_sha256": "0e0784c3665dde90732a89a72a7bebf22d6ccd04bd59813468f18bea594b226a",
+    "holdout": {
+      "consumed": false,
+      "execution_started": false,
+      "report_created": false,
+      "reservation_created": false,
+      "status": "NOT_RUN"
+    },
+    "next_dataset_id": "retrieval-eval-v2",
+    "status": "CLOSED_PRE_HOLDOUT"
+  }
+}

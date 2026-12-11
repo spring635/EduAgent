@@ -1,0 +1,10 @@
+{
+  "candidate_signature": "sha256:d1b4b90e5c054a2855d6b91dee3ae8b47f315c12605965a9d93901e8c39944c3",
+  "contract_version": "knowledge.retrieval-eval-state.v1",
+  "dataset_id": "retrieval-eval-v1",
+  "dataset_sha256": "aef4791924e0fc89ea7c65474b5b6df2b71f8130f950dc30e97243ecb2c6904f",
+  "dataset_version": "1",
+  "development_report_sha256": "7cf6a5952dc5ea01e360a9640f1b154b827f96f6541bab0ee91c4974994b0683",
+  "development_status": "FAIL",
+  "superseded_reason": "pre-freeze candidate lacked the final label-blind input and implementation-signature hardening"
+}

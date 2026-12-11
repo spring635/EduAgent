@@ -1,0 +1,26 @@
+{
+  "contract_version": "eduagent.competition.runtime-source-map.v1",
+  "knowledge_base_id": "eduagent-competition-rag-demo",
+  "manifest_version": "competition-rag-v1",
+  "resource_package_path": "docs/competition/resources/rag-main-sample-v1",
+  "resource_manifest_path": "SOURCE_MANIFEST.json",
+  "resource_manifest_sha256": "24114d36ac800dbae8b9a0c1d869d84688f558e511c0cde57cba1dfc9d284db1",
+  "mirrors": {
+    "01-rag-foundations-and-citations.md": {
+      "resource_path": "original_chinese_guides/01-rag-foundations-and-citations.md",
+      "resource_sha256": "c22e35c8caded82996f5890acbe9b35169777e1c6012ab66c6b1c77e3560fba6"
+    },
+    "02-fastapi-rag-practice.md": {
+      "resource_path": "original_chinese_guides/02-fastapi-rag-practice.md",
+      "resource_sha256": "99b551e94594283e42da8664ba14a23e126147c27e320d9e70482a6c6f11426a"
+    },
+    "03-knowledge-base-operations.md": {
+      "resource_path": "original_chinese_guides/03-knowledge-base-operations.md",
+      "resource_sha256": "72c07f1115cd50c93e88b048ccc1dd0dfa2172260ca0efd4dcfda3379a1d4c01"
+    },
+    "04-evaluation-and-three-persona-acceptance.md": {
+      "resource_path": "original_chinese_guides/04-evaluation-and-three-persona-acceptance.md",
+      "resource_sha256": "c095f4891cfb285026ec5d3b710aa643f3a855935eb351a1b2e617eac725ee7d"
+    }
+  }
+}

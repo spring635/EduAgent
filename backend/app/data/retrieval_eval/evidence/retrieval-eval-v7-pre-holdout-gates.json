@@ -1,0 +1,179 @@
+{
+  "contract_version": "knowledge.retrieval-eval-pre-holdout-gate-receipt.v1",
+  "purpose": "Record all completed non-holdout gates authorizing the one-time retrieval-eval-v7 candidate holdout reservation.",
+  "receipt_revision": 2,
+  "binding_correction": {
+    "reason": "The generic state-machine preflight expects development_result.report_sha256 to carry the report's raw SHA-256, while the first v7 development-freeze writer recorded its canonical JSON SHA-256 there.",
+    "correction": "The append-only development evidence now stores the existing report raw SHA-256 in that compatibility field and retains report_canonical_json_sha256 separately.",
+    "holdout_reservation_created": false,
+    "holdout_report_created": false,
+    "holdout_truth_accessed": false
+  },
+  "evaluation": {
+    "dataset_id": "retrieval-eval-v7",
+    "dataset_version": "7",
+    "dataset_sha256": "89952a1dcac62acfc9cd7b80a471e11e36a189d0b7b28c785b7c8fc9fee93d2f",
+    "baseline_path": "retrieval-eval-v7-keyword-baseline.json",
+    "baseline_sha256": "6ca60a25f95bb1380e49fc24fec3e58fb606729b54927ff3729fe641c6b8ceb0",
+    "evaluation_definition_sha256": "34d4afabe83370f92b3ff6300e57ed2a7d7553a5cb027e2fde3127122ae74079"
+  },
+  "candidate": {
+    "commit": "638d32d75e9d06d390989b539016e360bf5cf415",
+    "signature": "sha256:520331c33e16f1b024d7e537fa0a246781912150ae92f3160f09dd91ddcc144b",
+    "implementation_diff_from_commit": 0,
+    "implementation_change_after_candidate_freeze_allowed": false
+  },
+  "development_freeze": {
+    "freeze_commit": "a3d055d2bb5af9143c46f6dff9d93aeb99c76a1f",
+    "freeze_path": "retrieval-eval-v7.freeze.json",
+    "freeze_raw_sha256": "53e703119fcd4cd50e4311394b1daced4cd8b3020088c4479b52d5a686ac91ba",
+    "freeze_canonical_json_sha256": "24a8ddb3f041e6c2896890da54fbefbe66ebd9ae435efbcde5457d564c8bf36e",
+    "state_path": "retrieval-eval-v7.state.json",
+    "state_raw_sha256": "34f6cad155ac0fef416f1ba6f736f3134590ddcc648ff5c90a7363751fdf031a",
+    "state_canonical_json_sha256": "83402e4e33a1caa00b910f07b753e344754c10d2c032e420da952fb315743425",
+    "development_attempt": 2,
+    "development_report_path": "evidence/retrieval-eval-v7-development-attempt-02.json",
+    "development_report_raw_sha256": "e6a1dcec6e1adb142325cdfa1be167029e57bd78ac97f5241db064f10afeedb2",
+    "development_report_canonical_json_sha256": "b402ea5f3f0dadee589a024f7c0c627ae5c84c86687911c273fb1492d8757a90",
+    "development_status": "PASS",
+    "development_case_count": 180,
+    "development_answerable_not_false_insufficient": "144/144",
+    "development_no_answer_strict_abstention": "36/36",
+    "development_gate_count": 22,
+    "development_passed_gate_count": 22
+  },
+  "frozen_identity": {
+    "candidate_implementation_commit": "638d32d75e9d06d390989b539016e360bf5cf415",
+    "candidate_signature": "sha256:520331c33e16f1b024d7e537fa0a246781912150ae92f3160f09dd91ddcc144b",
+    "candidate_implementation_files_sha256": {
+      "alembic/versions/20260731_1300_add_hybrid_retrieval_materialization.py": "0ee32feda08d80b5132e34939af5edecf5ace7890d4900d630485c732ebf4fd1",
+      "app/models/knowledge.py": "63a51fdf7509015db7a599ec4935cb1a0c4930bc7a2cacada03e1773da92d52a",
+      "app/services/knowledge_authority.py": "deb33ca5273dfcb5fdcf932c2517d9fcb923c63d54b440b73a56c3cdedf5cdb5",
+      "app/services/knowledge_lifecycle_service.py": "a837e58acd4e0d149a4a8fde62e0a883919b7defb7c75864f8e4d7eabef0c9e1",
+      "app/services/knowledge_retrieval_service.py": "9aa6397feeeb5e01f8dc2d0aaa29a9c81ffde58aa5264108e7e8073f6ceec460",
+      "app/services/knowledge_term_policy.py": "595dff07d68e061ce9c461199f7e0a2731b2eea47c4f6efe5f9b3f403548698a",
+      "app/services/markdown_knowledge_service.py": "3c4938a7a638eda9fb98a7194e89d29e6684ee70c2f327b099b2dd1c840a99e8",
+      "app/services/retrieval_evaluation_adapter.py": "4884366ea559eec9254af4c901a834108a7d9f107633aa0d430772297d204a2e",
+      "app/services/retrieval_evaluation_service.py": "1c54482a2e934e8a3e9b55f41d645b93ac252fe4ed9318e9f6dc7778c47f0664",
+      "scripts/run_retrieval_evaluation.py": "9645e83924acc9869b1c94c5272cb446a931624d2a02407c443d12695dcff1d0"
+    },
+    "retrieval_config_canonical_sha256": "bdfa9f0041b463b9904df63dd53a8cd07d17d41d95f21be68c66251966d99466",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "embedding_revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "embedding_weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+    "embedding_weights_bytes": 95827648,
+    "embedding_snapshot_manifest_sha256": "764ff7a96ddb9c8d0b071ddc047849f2c0bcdf011fbf89c0984c2874aa19c504",
+    "document_serialization_version": "eduagent-bge-document-v3",
+    "query_serialization_version": "eduagent-bge-query-v2",
+    "query_code_token_emphasis": "repeat-inline-code-literals-twice-v1",
+    "vector_score_space": "bge-cls-sha256-anchor-projection-v1",
+    "vector_representation_sha256": "04be24f8eaef616876e792e96a7eae00e551e7bedddff3b1c628ee16e44843d2",
+    "dependency_sbom_path": "retrieval-sbom-v1.json",
+    "dependency_sbom_sha256": "1d63dc80897cc868c02f91ae405a237e5d524be443af12c41e415ac74eff5772",
+    "active_index_signature_sha256": "4ed6dd11fbf90835465f0058c465fbfe9411000be2bb1798404c33ca6b257130",
+    "active_index_status": "validated",
+    "activation_pointer_revision": 1,
+    "evaluation_definition_sha256": "34d4afabe83370f92b3ff6300e57ed2a7d7553a5cb027e2fde3127122ae74079",
+    "ephemeral_rebuild": {
+      "network_dispatch": "socket-forbidden-by-adapter",
+      "query_execution": 0,
+      "index_build_seconds": 0.161
+    }
+  },
+  "holdout_precondition": {
+    "status": "NOT_RUN",
+    "consumed": false,
+    "reservation_exists": false,
+    "report_exists": false,
+    "one_time_execution_authorized_after_this_receipt": true
+  },
+  "gates": [
+    {
+      "id": "stage5_6_focused_regression",
+      "command": "python -B -m pytest -q -p no:cacheprovider [21 Stage 5/6 regression files plus v7 holdout tool tests]",
+      "environment": "isolated remediation worktree; offline test fixtures",
+      "result": "PASS",
+      "detail": "427 passed in 92.03s after the compatibility correction"
+    },
+    {
+      "id": "backend_full_provider_disabled",
+      "command": "python -B -m pytest -q -p no:cacheprovider tests --deselect tests/test_course_generation_thinking_ab.py::test_python_i_preflight_starts_from_unrelated_cwd_with_shadow_module",
+      "environment": "fresh temporary SQLite; LLM/Tutor/Voice providers none; keyword retrieval; embedding none; offline dependencies; proxies cleared",
+      "result": "PASS",
+      "detail": "1939 passed, 1 deselected, 3 non-failing warnings in 291.80s after the compatibility correction"
+    },
+    {
+      "id": "provider_configuration_zero_dispatch",
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_course_generation_thinking_ab.py::test_python_i_preflight_starts_from_unrelated_cwd_with_shadow_module",
+      "environment": "independent process with outer Provider and proxy variables cleared",
+      "result": "PASS",
+      "detail": "1 passed in 2.01s; test asserts provider_called=false and http_dispatches=0"
+    },
+    {
+      "id": "retrieval_dependency_and_sbom",
+      "command": "python -B -m pip check; python -B -m pip install --dry-run --no-index -r requirements-retrieval.txt; targeted SBOM test",
+      "environment": "offline dependency resolution; no package installation",
+      "result": "PASS",
+      "detail": "pip check found no broken requirements; six locked retrieval packages already satisfied; SBOM test 1 passed in 0.90s"
+    },
+    {
+      "id": "python_compile_and_dataset_generators",
+      "command": "python -m compileall -q app scripts tests; generators v3/v4/v5/v6/v7 --check; v7 development freeze --check",
+      "environment": "bytecode redirected outside repository; generator checks are read-only",
+      "result": "PASS",
+      "detail": "compileall completed; all versioned generator checks and frozen v7 development identity check passed"
+    },
+    {
+      "id": "local_bge_socket_forbidden",
+      "command": "local BGE document and query embedding probe under socket connect/connect_ex/create_connection denial",
+      "environment": "CPU; float32; existing local cache only; HF/Transformers offline; local_files_only=true; trust_remote_code=false",
+      "result": "PASS",
+      "detail": "512 dimensions; L2-normalized document/query vectors; locked revision and weights matched; network dispatch=0"
+    },
+    {
+      "id": "temporary_sqlite_migration_roundtrip",
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_retrieval_models.py::test_stage6_migration_roundtrip_and_sqlite_immutability",
+      "environment": "fresh temporary SQLite only",
+      "result": "PASS",
+      "detail": "1 passed in 8.64s; verifies 1200 to 1300 to 1200 to 1300, foreign keys, quick check and immutable constraints"
+    },
+    {
+      "id": "frontend_full_gates",
+      "command": "npm test; vue-tsc -b --pretty false; vite build",
+      "environment": "existing locked frontend dependency tree; production build output is ignored",
+      "result": "PASS",
+      "detail": "174 tests in 35 files passed; type check passed; production build passed in 21.09s with only non-failing existing bundle warnings"
+    },
+    {
+      "id": "v7_holdout_evidence_tools",
+      "command": "python -B -m pytest -q -p no:cacheprovider tests/test_retrieval_evaluation_v7_holdout_tools.py tests/test_retrieval_evaluation_v7_data.py; py_compile holdout tools",
+      "environment": "read-only NOT_RUN state; no candidate invocation",
+      "result": "PASS",
+      "detail": "16 passed in 7.54s; missing receipt/report paths refuse without changing state or freeze"
+    },
+    {
+      "id": "git_and_root_protection",
+      "command": "candidate implementation diff; git diff --check; protected root SHA-256 verification",
+      "environment": "isolated remediation worktree with known dirty root retained",
+      "result": "PASS",
+      "detail": "candidate implementation diff=0; git diff --check passed; all protected root files and the exact backup inventory matched their retained hashes"
+    }
+  ],
+  "protected_root_tree": {
+    "learning_center_vue_sha256": "47874D2A6EF131A810F34F7D7C07505A5E9FB3A9C457033F32761899ADDF0AE2",
+    "subsequent_development_plan_sha256": "F36F0A7389BD50D7228D23C72CB7B34F910227939024C384A55B78511D02E10E",
+    "subsequent_development_implementation_plan_sha256": "467AB072EC21A5DC119B59589A8CA4738ADDC6FB7B9D52C9C92C64834D35B7F9",
+    "backups_untouched": true
+  },
+  "scope_and_boundaries": {
+    "document_count": 1,
+    "canonical_chunk_count": 5,
+    "synthetic_test_evaluation": true,
+    "production_quality_claim_allowed": false,
+    "competition_scale_claim_allowed": false,
+    "real_llm": "NOT_VERIFIED",
+    "phase4_6_exit_gate": "FAIL",
+    "task7_formal_gate": "BLOCKED"
+  },
+  "overall_status": "PASS"
+}

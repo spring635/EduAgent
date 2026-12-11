@@ -1,0 +1,5 @@
+.gitattributes text eol=lf
+backend/**/*.py text eol=lf
+backend/app/data/retrieval_eval/*.json text eol=lf
+backend/app/data/retrieval_eval/evidence/*.json text eol=lf
+backend/app/data/knowledge_base/competition_rag_v1/* text eol=lf

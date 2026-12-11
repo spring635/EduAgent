@@ -1,0 +1,9 @@
+# Keep the manifest's byte hashes stable across Windows and Unix checkouts.
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+.gitattributes text eol=lf
+
+# Preserve the upstream CC-BY license byte-for-byte; its source text contains a trailing space.
+source_snapshots/azure_ai_docs/LICENSE.md whitespace=-trailing-space

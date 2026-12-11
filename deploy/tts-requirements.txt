@@ -1,0 +1,8 @@
+# Supplied through a separately provisioned, audited local wheelhouse.
+# The sidecar image installs with --no-index and must not contact PyPI/HF.
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+kokoro==0.9.4
+misaki[zh]==0.9.4
+numpy==1.26.4
+torch==2.5.1
